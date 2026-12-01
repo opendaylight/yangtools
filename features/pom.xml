@@ -19,7 +19,7 @@
 
     <groupId>org.opendaylight.yangtools</groupId>
     <artifactId>features</artifactId>
-    <version>14.0.26</version>
+    <version>14.0.27-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <properties>
