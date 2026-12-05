@@ -12,6 +12,7 @@ import java.util.Optional;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.QNameModule;
+import org.opendaylight.yangtools.yang.common.RevisionUnion;
 import org.opendaylight.yangtools.yang.common.UnresolvedQName.Unqualified;
 import org.opendaylight.yangtools.yang.common.XMLNamespace;
 import org.opendaylight.yangtools.yang.model.api.Module;
@@ -79,6 +80,11 @@ public non-sealed interface ModuleEffectiveStatement
     @Override
     Module toDataNodeContainer();
 
+    @Override
+    default RevisionUnion effectiveRevision() {
+        return localQNameModule().revisionUnion();
+    }
+
     /**
      * {@return the equivalent of {@code namespaceStatement().argument()}}
      *
@@ -100,9 +106,7 @@ public non-sealed interface ModuleEffectiveStatement
     }
 
     /**
-     * Get the local QNameModule of this module. All implementations need to override this default method.
-     *
-     * @return Local QNameModule
+     * {@return the local QNameModule}
      */
     @NonNull QNameModule localQNameModule();
 

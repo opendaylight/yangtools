@@ -21,6 +21,7 @@ import org.opendaylight.yangtools.yang.common.Revision;
 import org.opendaylight.yangtools.yang.common.UnresolvedQName.Unqualified;
 import org.opendaylight.yangtools.yang.common.XMLNamespace;
 import org.opendaylight.yangtools.yang.common.YangNames;
+import org.opendaylight.yangtools.yang.model.api.stmt.RootEffectiveStatement;
 
 /**
  * The identifier of a schema source. This class is designed to carry the bare minimum information to look up a YANG
@@ -126,6 +127,17 @@ public record SourceIdentifier(Unqualified name, @Nullable Revision revision)
      */
     public SourceIdentifier(final String name, final @Nullable String revision) {
         this(name, revision != null ? Revision.of(revision) : null);
+    }
+
+    /**
+     * Creates new YANG Schema source identifier for specified {@link RootEffectiveStatement}.
+     *
+     * @param stmt the {@link RootEffectiveStatement}
+     * @throws NullPointerException if {@code stmt} is {@code null}
+     * @since 16.2.0
+     */
+    public SourceIdentifier(final RootEffectiveStatement<?> stmt) {
+        this(stmt.argument(), stmt.effectiveRevision().revision());
     }
 
     public static SourceIdentifier ofYangFileName(final String fileName) {

@@ -9,6 +9,8 @@ package org.opendaylight.yangtools.yang.model.api.stmt;
 
 import com.google.common.base.VerifyException;
 import org.eclipse.jdt.annotation.NonNull;
+import org.eclipse.jdt.annotation.NonNullByDefault;
+import org.opendaylight.yangtools.yang.common.RevisionUnion;
 import org.opendaylight.yangtools.yang.common.UnresolvedQName.Unqualified;
 import org.opendaylight.yangtools.yang.model.api.Submodule;
 import org.opendaylight.yangtools.yang.model.api.meta.DataContainerCompat;
@@ -29,6 +31,13 @@ public non-sealed interface SubmoduleEffectiveStatement
 
     @Override
     Submodule toDataNodeContainer();
+
+    @Override
+    @NonNullByDefault
+    default RevisionUnion effectiveRevision() {
+        return findNewestRevisionStatement().<RevisionUnion>map(RevisionEffectiveStatement::argument)
+            .orElseGet(RevisionUnion::none);
+    }
 
     /**
      * Return this statement's {@code belongs-to} substatement.
