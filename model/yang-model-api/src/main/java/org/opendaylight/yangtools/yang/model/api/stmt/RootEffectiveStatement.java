@@ -15,6 +15,7 @@ import java.util.Optional;
 import java.util.Set;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QNameModule;
+import org.opendaylight.yangtools.yang.common.RevisionUnion;
 import org.opendaylight.yangtools.yang.common.UnresolvedQName.Unqualified;
 
 /**
@@ -27,7 +28,8 @@ public sealed interface RootEffectiveStatement<D extends RootDeclaredStatement>
                 DescriptionEffectiveStatement.OptionalIn<Unqualified, D>,
                 ImportEffectiveStatement.MultipleIn<Unqualified, D>,
                 OrganizationEffectiveStatement.OptionalIn<Unqualified, D>,
-                ReferenceEffectiveStatement.OptionalIn<Unqualified, D>
+                ReferenceEffectiveStatement.OptionalIn<Unqualified, D>,
+                RevisionEffectiveStatement.MultipleIn<Unqualified, D>
         permits ModuleEffectiveStatement, SubmoduleEffectiveStatement {
     /**
      * Find the preferred prefix to use with a particular namespace.
@@ -43,4 +45,12 @@ public sealed interface RootEffectiveStatement<D extends RootDeclaredStatement>
      * do not want to be bogged down by a {@link Set}.
      */
     Collection<Entry<QNameModule, String>> namespacePrefixes();
+
+    /**
+     * {@return the {@link RevisionUnion} to {@link #newestRevisionStatement()}'s argument or
+     * {@link RevisionUnion#none()}}
+     *
+     * @since 16.2.0
+     */
+    @NonNull RevisionUnion effectiveRevision();
 }
