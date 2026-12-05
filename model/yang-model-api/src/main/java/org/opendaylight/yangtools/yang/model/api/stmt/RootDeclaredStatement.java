@@ -8,6 +8,8 @@
 package org.opendaylight.yangtools.yang.model.api.stmt;
 
 import com.google.common.annotations.Beta;
+import org.eclipse.jdt.annotation.NonNullByDefault;
+import org.opendaylight.yangtools.yang.common.RevisionUnion;
 import org.opendaylight.yangtools.yang.common.UnresolvedQName.Unqualified;
 
 /**
@@ -27,4 +29,16 @@ public sealed interface RootDeclaredStatement extends DataDefinitionStatement.Mu
         YangVersionStatement.OptionalIn<Unqualified> permits ModuleStatement, SubmoduleStatement {
     @Override
     Unqualified argument();
+
+    /**
+     * {@return the {@link RevisionUnion} to {@link #newestRevisionStatement()}'s argument or
+     * {@link RevisionUnion#none()}}
+     *
+     * @since 16.2.0
+     */
+    @NonNullByDefault
+    default RevisionUnion declaredRevision() {
+        return findNewestRevisionStatement().<RevisionUnion>map(RevisionStatement::argument)
+            .orElseGet(RevisionUnion::none);
+    }
 }
