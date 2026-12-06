@@ -19,12 +19,12 @@ import java.util.Map.Entry;
 import java.util.Optional;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QNameModule;
+import org.opendaylight.yangtools.yang.common.RevisionUnion;
 import org.opendaylight.yangtools.yang.common.UnresolvedQName.Unqualified;
 import org.opendaylight.yangtools.yang.model.api.Submodule;
 import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.BelongsToEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.ModuleEffectiveStatement;
-import org.opendaylight.yangtools.yang.model.api.stmt.RevisionEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.SubmoduleEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.SubmoduleStatement;
 import org.opendaylight.yangtools.yang.parser.rfc7950.stmt.AbstractEffectiveModule;
@@ -40,7 +40,7 @@ final class SubmoduleEffectiveStatementImpl
         implements Submodule, SubmoduleEffectiveStatement, MutableStatement {
     private final ImmutableMap<String, ModuleEffectiveStatement> prefixToModule;
     private final ImmutableMap<QNameModule, String> namespaceToPrefix;
-    private final QNameModule qnameModule;
+    private final @NonNull QNameModule qnameModule;
 
     private ImmutableSet<StmtContext<Unqualified, SubmoduleStatement, SubmoduleEffectiveStatement>> submoduleContexts;
     private ImmutableSet<Submodule> submodules;
@@ -49,7 +49,6 @@ final class SubmoduleEffectiveStatementImpl
     SubmoduleEffectiveStatementImpl(final Current<Unqualified, SubmoduleStatement> stmt,
             final ImmutableList<? extends EffectiveStatement<?, ?>> substatements) {
         super(stmt, substatements, findSubmodulePrefix(stmt, substatements));
-
 
         final var prefixToModuleBuilder = ImmutableMap.<String, ModuleEffectiveStatement>builder();
         appendPrefixes(stmt, prefixToModuleBuilder);
@@ -61,8 +60,8 @@ final class SubmoduleEffectiveStatementImpl
         }
         namespaceToPrefix = ImmutableMap.copyOf(tmp);
 
-        final var submoduleRevision = findFirstEffectiveSubstatementArgument(RevisionEffectiveStatement.class);
-        qnameModule = QNameModule.ofRevision(stmt.currentModule().namespace(), submoduleRevision.orElse(null)).intern();
+        qnameModule = QNameModule.of(stmt.currentModule().namespace(),
+            SubmoduleEffectiveStatement.super.effectiveRevision()).intern();
 
         /*
          * Because of possible circular chains of includes between submodules we can
@@ -84,6 +83,11 @@ final class SubmoduleEffectiveStatementImpl
     @Override
     public QNameModule getQNameModule() {
         return qnameModule;
+    }
+
+    @Override
+    public RevisionUnion effectiveRevision() {
+        return qnameModule.revisionUnion();
     }
 
     @Override

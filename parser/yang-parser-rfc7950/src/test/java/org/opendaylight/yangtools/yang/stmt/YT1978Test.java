@@ -16,14 +16,12 @@ import static org.opendaylight.yangtools.yang.parser.rfc7950.reactor.YangAsserti
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.junit.jupiter.api.Test;
 import org.opendaylight.yangtools.yang.common.QName;
-import org.opendaylight.yangtools.yang.common.RevisionUnion;
 
 @NonNullByDefault
 class YT1978Test {
     private static final QName FOO = QName.create("foo", "3456-11-11", "foo");
     private static final QName BAR = QName.create("foo", "bar");
-    // FIXME: should be 5678-11-11
-    private static final QName BAZ = QName.create("foo", "4567-08-08", "baz");
+    private static final QName BAZ = QName.create("foo", "5678-11-11", "baz");
 
     @Test
     void submoduleReportsNewestRevision() {
@@ -77,8 +75,8 @@ class YT1978Test {
         assertEquals(BAZ.unbind(), baz.argument());
         final var bazRev = baz.newestRevisionStatement();
         assertNotNull(bazRev);
-        assertEquals(RevisionUnion.of("5678-11-11"), bazRev.argument());
-        assertEquals(RevisionUnion.of("5678-11-11"), baz.effectiveRevision());
+        assertEquals(BAZ.getModule().revision(), bazRev.argument());
+        assertEquals(BAZ.getModule().revisionUnion(), baz.effectiveRevision());
         final var bazLegacy = baz.toDataNodeContainer();
         assertEquals(BAZ.getLocalName(), bazLegacy.getName());
         assertEquals(BAZ.getModule(), bazLegacy.getQNameModule());
