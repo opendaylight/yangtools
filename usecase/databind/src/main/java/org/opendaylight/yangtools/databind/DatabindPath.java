@@ -35,11 +35,14 @@ import org.opendaylight.yangtools.yang.model.util.SchemaInferenceStack.Inference
  * @since 15.0.0
  */
 @NonNullByDefault
-public sealed interface DatabindPath {
-    /**
-     * {@return the associated {@link DatabindContext}}
-     */
+public sealed interface DatabindPath extends DatabindContract {
+    @Override
     DatabindContext databind();
+
+    @Override
+    default Class<DatabindPath> databindContract() {
+        return DatabindPath.class;
+    }
 
     /**
      * {@return the {@link EffectiveStatementInference} made by this path}
