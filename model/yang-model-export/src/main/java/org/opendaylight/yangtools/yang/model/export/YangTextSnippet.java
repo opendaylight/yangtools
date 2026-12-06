@@ -11,6 +11,9 @@ import static java.util.Objects.requireNonNull;
 import static org.eclipse.jdt.annotation.DefaultLocation.PARAMETER;
 import static org.eclipse.jdt.annotation.DefaultLocation.RETURN_TYPE;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.io.StringReader;
 import java.util.Iterator;
 import java.util.Set;
 import java.util.Spliterator;
@@ -62,6 +65,27 @@ public final class YangTextSnippet implements Immutable, Iterable<@NonNull Strin
     @SuppressWarnings("null")
     public Stream<@NonNull String> stream() {
         return StreamSupport.stream(spliterator(), false);
+    }
+
+    public Appendable appendTo(final Appendable appendable) throws IOException {
+        requireNonNull(appendable);
+        for (var str : this) {
+            appendable.append(str);
+        }
+        return appendable;
+    }
+
+    public StringBuilder appendTo(final StringBuilder sb) {
+        requireNonNull(sb);
+        for (var str : this) {
+            sb.append(str);
+        }
+        return sb;
+    }
+
+    public Reader asReader() {
+        // FIXME: improve this by implementing a Reader which funnels from Iterator<String>
+        return new StringReader(toString());
     }
 
     /**

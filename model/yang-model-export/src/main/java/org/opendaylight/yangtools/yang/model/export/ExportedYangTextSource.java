@@ -10,7 +10,6 @@ package org.opendaylight.yangtools.yang.model.export;
 import static java.util.Objects.requireNonNull;
 
 import java.io.Reader;
-import java.io.StringReader;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
 import org.opendaylight.yangtools.yang.model.api.source.SourceIdentifier;
@@ -38,7 +37,6 @@ final class ExportedYangTextSource extends YangTextSource {
 
     @Override
     public Reader openStream() {
-        // FIXME: improve this by implementing a Reader which funnels from Iterator<String>
-        return new StringReader(snippet.toString());
+        return snippet.asReader();
     }
 }
