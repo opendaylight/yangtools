@@ -15,10 +15,8 @@ import com.google.common.base.CharMatcher;
 import com.google.common.base.Splitter;
 import com.google.common.collect.AbstractIterator;
 import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Queue;
 import java.util.Set;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
@@ -111,15 +109,15 @@ final class YangTextSnippetIterator extends AbstractIterator<@NonNull String> {
      * In case we get into a multi-line argument, we are already splitting strings, so the cost of growing
      * the queue is negligible
      */
-    private final Queue<String> strings = new ArrayDeque<>(8);
+    private final ArrayDeque<String> strings = new ArrayDeque<>(8);
     // Let's be modest, 16-level deep constructs are not exactly common.
-    private final Deque<Iterator<? extends DeclaredStatement<?>>> stack = new ArrayDeque<>(8);
+    private final ArrayDeque<Iterator<? extends DeclaredStatement<?>>> stack = new ArrayDeque<>(8);
     private final Set<StatementDefinition<?, ?, ?>> ignoredStatements;
     private final StatementPrefixResolver resolver;
     private final boolean omitDefaultStatements;
 
     YangTextSnippetIterator(final DeclaredStatement<?> stmt, final StatementPrefixResolver resolver,
-        final Set<StatementDefinition<?, ?, ?>> ignoredStatements, final boolean omitDefaultStatements) {
+            final Set<StatementDefinition<?, ?, ?>> ignoredStatements, final boolean omitDefaultStatements) {
         this.resolver = requireNonNull(resolver);
         this.ignoredStatements = requireNonNull(ignoredStatements);
         this.omitDefaultStatements = omitDefaultStatements;
@@ -127,14 +125,14 @@ final class YangTextSnippetIterator extends AbstractIterator<@NonNull String> {
     }
 
     @Override
-    protected @NonNull String computeNext() {
+    protected String computeNext() {
         // We may have some strings stashed, take one out, if that is the case
-        final String nextString = strings.poll();
+        final var nextString = strings.poll();
         if (nextString != null) {
             return nextString;
         }
 
-        final Iterator<? extends DeclaredStatement<?>> it = stack.peek();
+        final var it = stack.peek();
         if (it == null) {
             endOfData();
             // Post-end of data, the user will never see this
@@ -171,7 +169,7 @@ final class YangTextSnippetIterator extends AbstractIterator<@NonNull String> {
         if (omitDefaultStatements && children.isEmpty()) {
             // This statement does not have substatements, check if its value matches the declared default, like
             // "config true", "mandatory false", etc.
-            final String suppressValue = DEFAULT_STATEMENTS.get(def);
+            final var suppressValue = DEFAULT_STATEMENTS.get(def);
             if (suppressValue != null && suppressValue.equals(stmt.rawArgument())) {
                 return false;
             }
@@ -225,15 +223,15 @@ final class YangTextSnippetIterator extends AbstractIterator<@NonNull String> {
             addIndent();
             strings.add(INDENT + '\"');
 
-            final Iterator<String> it = NEWLINE_SPLITTER.split(DQUOT_MATCHER.replaceFrom(arg, "\\\"")).iterator();
-            final String first = it.next();
+            final var it = NEWLINE_SPLITTER.split(DQUOT_MATCHER.replaceFrom(arg, "\\\"")).iterator();
+            final var first = it.next();
             if (!first.isEmpty()) {
                 strings.add(first);
             }
 
             while (it.hasNext()) {
                 strings.add("\n");
-                final String str = it.next();
+                final var str = it.next();
                 if (!str.isEmpty()) {
                     addIndent();
                     strings.add(INDENT + ' ');
