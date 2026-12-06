@@ -13,7 +13,6 @@ import static org.eclipse.jdt.annotation.DefaultLocation.RETURN_TYPE;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.io.StringReader;
 import java.util.Iterator;
 import java.util.Set;
 import java.util.Spliterator;
@@ -83,8 +82,7 @@ public final class YangTextSnippet implements Immutable, Iterable<@NonNull Strin
     }
 
     public Reader asReader() {
-        // FIXME: YANGTOOLS-1979: a dedicated Reader class that consumes characters from from Iterator<String>
-        return new StringReader(toString());
+        return new YangTextSnippetReader(iterator());
     }
 
     /**
