@@ -11,11 +11,13 @@ import static java.util.Objects.requireNonNull;
 import static org.eclipse.jdt.annotation.DefaultLocation.PARAMETER;
 import static org.eclipse.jdt.annotation.DefaultLocation.RETURN_TYPE;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.io.StringReader;
 import java.util.Iterator;
 import java.util.Set;
 import java.util.Spliterator;
 import java.util.Spliterators;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import org.eclipse.jdt.annotation.NonNull;
@@ -64,6 +66,27 @@ public final class YangTextSnippet implements Immutable, Iterable<@NonNull Strin
         return StreamSupport.stream(spliterator(), false);
     }
 
+    public Appendable appendTo(final Appendable appendable) throws IOException {
+        requireNonNull(appendable);
+        for (var str : this) {
+            appendable.append(str);
+        }
+        return appendable;
+    }
+
+    public StringBuilder appendTo(final StringBuilder sb) {
+        requireNonNull(sb);
+        for (var str : this) {
+            sb.append(str);
+        }
+        return sb;
+    }
+
+    public Reader asReader() {
+        // FIXME: YANGTOOLS-1979: a dedicated Reader class that consumes characters from from Iterator<String>
+        return new StringReader(toString());
+    }
+
     /**
      * Check if an emitted string contains End-Of-Line character.
      *
@@ -78,6 +101,6 @@ public final class YangTextSnippet implements Immutable, Iterable<@NonNull Strin
     @Override
     @SuppressWarnings("null")
     public String toString() {
-        return stream().collect(Collectors.joining());
+        return appendTo(new StringBuilder()).toString();
     }
 }
