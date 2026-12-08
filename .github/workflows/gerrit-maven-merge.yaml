@@ -86,7 +86,7 @@ jobs:
         # needs: chain below is unaffected.
         if: github.event_name != 'schedule'
         # yamllint disable-line rule:line-length
-        uses: lfreleng-actions/gerrit-review-action@31093af31cec3755c34d8563ee54e2b7eb3a4eac # v1.3.1
+        uses: lfreleng-actions/gerrit-review-action@878dd5375e7409b59acabbb629acf76e4dd4dcb6 # v1.4.0
         with:
           host: ${{ vars.GERRIT_SERVER }}
           username: ${{ vars.GERRIT_SSH_USER }}
@@ -102,7 +102,7 @@ jobs:
   maven-merge:
     needs: prepare
     # yamllint disable-line rule:line-length
-    uses: lfit/releng-reusable-workflows/.github/workflows/compose-maven-merge.yaml@fc3aea6f1ec56737c3cdd8fe1c46cbbb7209394b # v0.11.1
+    uses: lfit/releng-reusable-workflows/.github/workflows/compose-maven-merge.yaml@7160acea1ed87afafe3f863f27f6bfd374e9ce19 # v0.12.0
     # "secrets: inherit" does not cross organisations, and this workflow
     # lives in the lfit org, so the secrets have to be passed by name.
     secrets:
@@ -139,7 +139,7 @@ jobs:
         uses: im-open/workflow-conclusion@8eac7f17381a6917bc04fec3e2c92e70ebc37526 # v3.0.0
       - name: Set vote
         # yamllint disable-line rule:line-length
-        uses: lfreleng-actions/gerrit-review-action@31093af31cec3755c34d8563ee54e2b7eb3a4eac # v1.3.1
+        uses: lfreleng-actions/gerrit-review-action@878dd5375e7409b59acabbb629acf76e4dd4dcb6 # v1.4.0
         with:
           host: ${{ vars.GERRIT_SERVER }}
           username: ${{ vars.GERRIT_SSH_USER }}
