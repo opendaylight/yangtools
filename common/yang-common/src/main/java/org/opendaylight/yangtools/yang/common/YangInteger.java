@@ -7,7 +7,6 @@
  */
 package org.opendaylight.yangtools.yang.common;
 
-import com.google.common.annotations.Beta;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 
 /**
@@ -16,9 +15,8 @@ import org.eclipse.jdt.annotation.NonNullByDefault;
  * @param <T> numeric type
  * @since 15.1.0
  */
-@Beta
 @NonNullByDefault
-public sealed interface YangInteger<T extends YangInteger<T>> extends CanonicalValue<T>, YangNumber<T>
+public sealed interface YangInteger<T extends Number & YangInteger<T>> extends CanonicalValue<T>, YangNumber<T>
     // FIXME: permits YangInt when we can match the convenience of Byte, Short, Int, Long
     permits YangUint {
     // Just a marker interface for now

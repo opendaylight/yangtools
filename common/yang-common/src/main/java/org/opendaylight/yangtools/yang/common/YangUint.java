@@ -7,7 +7,6 @@
  */
 package org.opendaylight.yangtools.yang.common;
 
-import com.google.common.annotations.Beta;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 
 /**
@@ -16,8 +15,8 @@ import org.eclipse.jdt.annotation.NonNullByDefault;
  * @param <T> unsigned integer type
  * @since 15.1.0
  */
-@Beta
 @NonNullByDefault
-public sealed interface YangUint<T extends YangUint<T>> extends YangInteger<T> permits Uint8, Uint16, Uint32, Uint64 {
+public sealed interface YangUint<T extends Number & YangUint<T>> extends YangInteger<T>
+    permits Uint8, Uint16, Uint32, Uint64 {
     // Nothing else
 }

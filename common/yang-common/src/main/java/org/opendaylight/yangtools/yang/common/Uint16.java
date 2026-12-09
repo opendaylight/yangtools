@@ -273,6 +273,11 @@ public non-sealed class Uint16 extends Number implements YangUint<Uint16> {
         return instanceFor((short) longVal);
     }
 
+    @Override
+    public final Class<Uint16> numberClass() {
+        return Uint16.class;
+    }
+
     /**
      * {@inheritDoc}
      *
