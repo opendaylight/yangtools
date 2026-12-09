@@ -18,7 +18,9 @@ import com.google.common.collect.Range;
 import com.google.common.collect.RangeSet;
 import java.util.ArrayList;
 import org.eclipse.jdt.annotation.NonNull;
+import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.yang.common.QName;
+import org.opendaylight.yangtools.yang.common.YangNumber;
 import org.opendaylight.yangtools.yang.model.api.ConstraintMetaDefinition;
 import org.opendaylight.yangtools.yang.model.api.stmt.UnresolvedNumber;
 import org.opendaylight.yangtools.yang.model.api.stmt.ValueRange;
@@ -67,7 +69,7 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
 
         // Next up, ensure the of boundaries match base constraints
         final var typedRanges = RangeRestrictedTypeBuilder.<N>ensureTypedRanges(resolvedRanges,
-            baseRange.lowerEndpoint().getClass());
+            numberClassOf(baseRange.lowerEndpoint()));
 
         // Now verify if new ranges are strict subset of base ranges
         if (!baseRangeSet.enclosesAll(typedRanges)) {
@@ -110,11 +112,11 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
 
     @SuppressWarnings("unchecked")
     private static <T extends Number & Comparable<T>> RangeSet<T> ensureTypedRanges(final ValueRanges ranges,
-            final Class<? extends Number> clazz) {
+            final Class<? extends Number> numberClass) {
         final var builder = ImmutableRangeSet.<T>builder();
         for (var range : ranges) {
-            if (!clazz.isInstance(range.lowerBound()) || !clazz.isInstance(range.upperBound())) {
-                return typedRanges(ranges, clazz);
+            if (!numberClass.isInstance(range.lowerBound()) || !numberClass.isInstance(range.upperBound())) {
+                return typedRanges(ranges, numberClass);
             }
 
             builder.add(Range.closed((T) range.lowerBound(), (T)range.upperBound()));
@@ -125,13 +127,13 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
 
     @SuppressWarnings("unchecked")
     private static <T extends Number & Comparable<T>> RangeSet<T> typedRanges(final ValueRanges ranges,
-            final Class<? extends Number> clazz) {
-        final var function = NumberUtil.converterTo(clazz);
-        checkArgument(function != null, "Unsupported range class %s", clazz);
+            final Class<? extends Number> numberClass) {
+        final var function = NumberUtil.converterTo(numberClass);
+        checkArgument(function != null, "Unsupported range class %s", numberClass);
 
         final var builder = ImmutableRangeSet.<T>builder();
         for (var range : ranges) {
-            if (!clazz.isInstance(range.lowerBound()) || !clazz.isInstance(range.upperBound())) {
+            if (!numberClass.isInstance(range.lowerBound()) || !numberClass.isInstance(range.upperBound())) {
                 final Number min;
                 final Number max;
 
@@ -140,7 +142,7 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
                     max = function.apply(range.upperBound());
                 } catch (NumberFormatException e) {
                     throw new IllegalArgumentException(
-                        "Constraint %s does not fit into range of %s".formatted(range, clazz.getSimpleName()), e);
+                        "Constraint %s does not fit into range of %s".formatted(range, numberClass.getSimpleName()), e);
                 }
 
                 builder.add(Range.closed((T)min, (T)max));
@@ -150,5 +152,10 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
         }
 
         return builder.build();
+    }
+
+    @NonNullByDefault
+    private static Class<? extends Number> numberClassOf(final Number number) {
+        return number instanceof YangNumber<?> yangNumber ? yangNumber.numberClass() : number.getClass();
     }
 }

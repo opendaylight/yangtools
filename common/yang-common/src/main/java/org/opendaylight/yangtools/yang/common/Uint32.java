@@ -279,6 +279,11 @@ public non-sealed class Uint32 extends Number implements YangUint<Uint32> {
         return instanceFor((int) longVal);
     }
 
+    @Override
+    public final Class<Uint32> numberClass() {
+        return Uint32.class;
+    }
+
     /**
      * {@inheritDoc}
      *

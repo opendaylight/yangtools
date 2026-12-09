@@ -304,6 +304,11 @@ public non-sealed class Uint64 extends Number implements YangUint<Uint64> {
     }
 
     @Override
+    public final Class<Uint64> numberClass() {
+        return Uint64.class;
+    }
+
+    @Override
     public final int intValue() {
         return (int)value;
     }

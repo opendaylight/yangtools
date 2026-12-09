@@ -261,6 +261,11 @@ public non-sealed class Uint8 extends Number implements YangUint<Uint8> {
         return instanceFor((byte) longVal);
     }
 
+    @Override
+    public final Class<Uint8> numberClass() {
+        return Uint8.class;
+    }
+
     /**
      * {@inheritDoc}
      *

@@ -234,6 +234,11 @@ public non-sealed class Decimal64 extends Number implements YangNumber<Decimal64
         };
     }
 
+    @Override
+    public final Class<Decimal64> numberClass() {
+        return Decimal64.class;
+    }
+
     /**
      * Return the scale of this decimal. This is the number of fraction digits, in range {@code [1..18]}.
      *
