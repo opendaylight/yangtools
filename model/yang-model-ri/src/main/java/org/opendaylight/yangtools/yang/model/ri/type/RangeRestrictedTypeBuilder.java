@@ -125,7 +125,6 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
         return builder.build();
     }
 
-    @SuppressWarnings("unchecked")
     private static <T extends Number & Comparable<T>> RangeSet<T> typedRanges(final ValueRanges ranges,
             final Class<? extends Number> numberClass) {
         final var function = NumberUtil.converterTo(numberClass);
@@ -145,13 +144,18 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
                         "Constraint %s does not fit into range of %s".formatted(range, numberClass.getSimpleName()), e);
                 }
 
-                builder.add(Range.closed((T)min, (T)max));
+                builder.add(closedRange(min, max));
             } else {
-                builder.add(Range.closed((T) range.lowerBound(), (T)range.upperBound()));
+                builder.add(closedRange(range.lowerBound(), range.upperBound()));
             }
         }
 
         return builder.build();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Comparable<T>> Range<T> closedRange(final Number lower, final Number upper) {
+        return Range.closed((T) lower, (T) upper);
     }
 
     @NonNullByDefault
