@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ca722af_dcb6e2d0",
+        "filename": ".github/workflows/pytest.yaml",
+        "patchSetId": 20
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 649
+      },
+      "writtenOn": "2026-12-09T10:39:08Z",
+      "side": 1,
+      "message": "let\u0027s use an SPDX header, just as gerrit-verify.yaml does",
+      "range": {
+        "startLine": 3,
+        "startChar": 2,
+        "endLine": 3,
+        "endChar": 34
+      },
+      "revId": "9a16cb6efe3ca5ba8632279bb088cc3a78e68370",
+      "serverId": "7fc14799-209e-464c-9743-7a06c2c21a81"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2473209a_dd09ab66",
         "filename": ".github/workflows/pytest.yaml",
         "patchSetId": 20
