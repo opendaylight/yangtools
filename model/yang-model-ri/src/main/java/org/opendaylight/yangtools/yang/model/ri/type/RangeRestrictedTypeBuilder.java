@@ -17,6 +17,7 @@ import com.google.common.collect.ImmutableRangeSet;
 import com.google.common.collect.Range;
 import com.google.common.collect.RangeSet;
 import java.util.ArrayList;
+import java.util.function.Function;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.yang.common.QName;
@@ -127,35 +128,37 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
 
     private static <T extends Number & Comparable<T>> RangeSet<T> typedRanges(final ValueRanges ranges,
             final Class<? extends Number> numberClass) {
+        // FIXME: extract NumberConverter which unifies Function<Number, Number> and exposes typedRange() method
         final var function = NumberUtil.converterTo(numberClass);
         checkArgument(function != null, "Unsupported range class %s", numberClass);
 
         final var builder = ImmutableRangeSet.<T>builder();
         for (var range : ranges) {
-            if (!numberClass.isInstance(range.lowerBound()) || !numberClass.isInstance(range.upperBound())) {
-                final Number min;
-                final Number max;
-
-                try {
-                    min = function.apply(range.lowerBound());
-                    max = function.apply(range.upperBound());
-                } catch (NumberFormatException e) {
-                    throw new IllegalArgumentException(
-                        "Constraint %s does not fit into range of %s".formatted(range, numberClass.getSimpleName()), e);
-                }
-
-                builder.add(closedRange(min, max));
-            } else {
-                builder.add(closedRange(range.lowerBound(), range.upperBound()));
-            }
+            builder.add(typedRange(range, numberClass, function));
         }
-
         return builder.build();
+    }
+
+    private static <T extends Number & Comparable<T>> Range<T> typedRange(final ValueRange range,
+            final Class<? extends Number> numberClass, final Function<Number, ? extends Number> converter) {
+        try {
+            return closedRange(
+                convertBound(range.lowerBound(), numberClass, converter),
+                convertBound(range.upperBound(), numberClass, converter));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(
+                "Constraint %s does not fit into range of %s".formatted(range, numberClass.getSimpleName()), e);
+        }
     }
 
     @SuppressWarnings("unchecked")
     private static <T extends Comparable<T>> Range<T> closedRange(final Number lower, final Number upper) {
         return Range.closed((T) lower, (T) upper);
+    }
+
+    private static Number convertBound(final Number bound, final Class<? extends Number> numberClass,
+            final Function<Number, ? extends Number> converter) {
+        return numberClass.isInstance(bound) ? bound : converter.apply(bound);
     }
 
     @NonNullByDefault
