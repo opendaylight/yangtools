@@ -18,8 +18,7 @@ import org.eclipse.jdt.annotation.NonNullByDefault;
  */
 @Beta
 @NonNullByDefault
-public sealed interface YangInteger<T extends YangInteger<T>> extends CanonicalValue<T>, YangNumber<T>
-    // FIXME: permits YangInt when we can match the convenience of Byte, Short, Int, Long
-    permits YangUint {
+// FIXME: permits YangInt when we can match the convenience of Byte, Short, Int, Long
+public sealed interface YangInteger<T extends YangInteger<T>> extends YangNumber<T> permits YangUint {
     // Just a marker interface for now
 }
