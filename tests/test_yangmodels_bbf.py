@@ -19,7 +19,8 @@ YANG_MODEL_PATHS = {
     "src/main/yang/standard/ieee/published/802.1",
     "src/main/yang/standard/ieee/draft/802.1",
     "src/main/yang/standard/iana/",
-    "src/main/yang/standard/bbf/standard/"
+    "src/main/yang/standard/bbf/standard/",
+    "src/main/yang/standard/itu/published/ITU-T_SG15",
 }
 
 
@@ -30,5 +31,6 @@ def test_validate_yangmodels_bbf_yangs(fixture_models_repos):  # noqa: F811
     rc, test_tool_output = shell(
         f"java -jar yang-model-validator.jar {validator_path_option(YANG_MODEL_PATHS)} -- {yang_files_str}"
     )
-    assert (rc == 1), f"{test_tool_output}"
-    assert ('[itut-eth-oam]' in test_tool_output)
+    assert (
+        rc == 0
+    ), f"{test_tool_output}"

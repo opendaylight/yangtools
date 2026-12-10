@@ -17,8 +17,10 @@ YANG_MODEL_PATHS = {
     "src/main/yang/standard/ietf/RFC",
     "src/main/yang/standard/ieee/published/802",
     "src/main/yang/standard/ieee/published/802.1",
+    "src/main/yang/standard/ieee/published/1588",
     "src/main/yang/standard/ieee/draft/802.1",
-    "src/main/yang/standard/bbf/standard/networking"
+    "src/main/yang/standard/bbf/standard/networking",
+    "src/main/yang/standard/iana",
 }
 
 

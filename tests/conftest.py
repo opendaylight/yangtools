@@ -48,6 +48,58 @@ def fixture_models_repos():
         tuple(f"git submodule update --init --recursive {path}" for path in MODEL_PATHS),
         cwd="./src/main/yang",
     )
+    # Remove upstream files that are not valid YANG, so they do not hide
+    # real parser problems in the rest of the models:
+    # - ietf-template: an RFC authoring template full of placeholders such
+    #   as "revision date-revision".
+    # - ietf-connectionless-oam (RFC 8532) puts a schema mount point on an
+    #   "anydata", which RFC 8528 section 3.1 does not allow. The -methods
+    #   module is the only one importing it, so it goes too.
+    shell(
+        (
+            "rm -fv ietf-template.yang ietf-template@*.yang",
+            "rm -fv ietf-connectionless-oam.yang ietf-connectionless-oam@*.yang",
+            "rm -fv ietf-connectionless-oam-methods.yang ietf-connectionless-oam-methods@*.yang",
+        ),
+        cwd="./src/main/yang/standard/ietf/RFC",
+    )
+    # - BBF TR-383 Amendment 10 merged the bbf-l2-forwarding submodules into
+    #   the module itself but left the old submodule files behind. They
+    #   still claim to belong to bbf-l2-forwarding, which no longer
+    #   includes them.
+    shell(
+        tuple(
+            f"rm -fv bbf-l2-forwarding-{name}.yang"
+            for name in (
+                "base",
+                "flooding-policies",
+                "forwarders",
+                "forwarding-databases",
+                "mac-learning",
+                "mac-learning-control",
+                "split-horizon-profiles",
+            )
+        ),
+        cwd="./src/main/yang/standard/bbf/standard/networking",
+    )
+    # - BBF TR-385 Issue 3 Amendment 1 did the same to bbf-xponani and
+    #   bbf-xpongemtcont: the modules no longer include these submodules,
+    #   but their files remain and still claim to belong to them.
+    shell(
+        tuple(
+            f"rm -fv {name}.yang"
+            for name in (
+                "bbf-xponani-ani-body",
+                "bbf-xponani-base",
+                "bbf-xponani-v-enet-body",
+                "bbf-xpongemtcont-base",
+                "bbf-xpongemtcont-gemport-body",
+                "bbf-xpongemtcont-tcont-body",
+                "bbf-xpongemtcont-traffic-descriptor-profile-body",
+            )
+        ),
+        cwd="./src/main/yang/standard/bbf/standard/interface",
+    )
 
     shell(
         (
