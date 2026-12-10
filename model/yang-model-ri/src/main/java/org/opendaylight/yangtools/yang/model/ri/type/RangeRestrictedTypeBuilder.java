@@ -7,20 +7,16 @@
  */
 package org.opendaylight.yangtools.yang.model.ri.type;
 
-import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkState;
 import static com.google.common.base.Verify.verify;
 import static com.google.common.base.Verify.verifyNotNull;
 import static java.util.Objects.requireNonNull;
 
-import com.google.common.collect.ImmutableRangeSet;
 import com.google.common.collect.Range;
 import com.google.common.collect.RangeSet;
 import java.util.ArrayList;
 import org.eclipse.jdt.annotation.NonNull;
-import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.yang.common.QName;
-import org.opendaylight.yangtools.yang.common.YangNumber;
 import org.opendaylight.yangtools.yang.model.api.ConstraintMetaDefinition;
 import org.opendaylight.yangtools.yang.model.api.stmt.UnresolvedNumber;
 import org.opendaylight.yangtools.yang.model.api.stmt.ValueRange;
@@ -68,8 +64,7 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
         final var resolvedRanges = ensureResolvedRanges(contraintRanges, baseRange);
 
         // Next up, ensure the of boundaries match base constraints
-        final var typedRanges = RangeRestrictedTypeBuilder.<N>ensureTypedRanges(resolvedRanges,
-            numberClassOf(baseRange.lowerEndpoint()));
+        final var typedRanges = ValueRangeSupport.ofValue(baseRange.lowerEndpoint()).rangeSetOf(resolvedRanges);
 
         // Now verify if new ranges are strict subset of base ranges
         if (!baseRangeSet.enclosesAll(typedRanges)) {
@@ -108,59 +103,5 @@ public abstract class RangeRestrictedTypeBuilder<T extends RangeRestrictedTypeDe
             }
         }
         return ValueRanges.of(ret);
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T extends Number & Comparable<T>> RangeSet<T> ensureTypedRanges(final ValueRanges ranges,
-            final Class<? extends Number> numberClass) {
-        final var builder = ImmutableRangeSet.<T>builder();
-        for (var range : ranges) {
-            if (!numberClass.isInstance(range.lowerBound()) || !numberClass.isInstance(range.upperBound())) {
-                return typedRanges(ranges, numberClass);
-            }
-
-            builder.add(Range.closed((T) range.lowerBound(), (T)range.upperBound()));
-        }
-
-        return builder.build();
-    }
-
-    private static <T extends Number & Comparable<T>> RangeSet<T> typedRanges(final ValueRanges ranges,
-            final Class<? extends Number> numberClass) {
-        final var function = NumberUtil.converterTo(numberClass);
-        checkArgument(function != null, "Unsupported range class %s", numberClass);
-
-        final var builder = ImmutableRangeSet.<T>builder();
-        for (var range : ranges) {
-            if (!numberClass.isInstance(range.lowerBound()) || !numberClass.isInstance(range.upperBound())) {
-                final Number min;
-                final Number max;
-
-                try {
-                    min = function.apply(range.lowerBound());
-                    max = function.apply(range.upperBound());
-                } catch (NumberFormatException e) {
-                    throw new IllegalArgumentException(
-                        "Constraint %s does not fit into range of %s".formatted(range, numberClass.getSimpleName()), e);
-                }
-
-                builder.add(closedRange(min, max));
-            } else {
-                builder.add(closedRange(range.lowerBound(), range.upperBound()));
-            }
-        }
-
-        return builder.build();
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T extends Comparable<T>> Range<T> closedRange(final Number lower, final Number upper) {
-        return Range.closed((T) lower, (T) upper);
-    }
-
-    @NonNullByDefault
-    private static Class<? extends Number> numberClassOf(final Number number) {
-        return number instanceof YangNumber<?> yangNumber ? yangNumber.numberClass().asSubclass(Number.class)
-            : number.getClass();
     }
 }

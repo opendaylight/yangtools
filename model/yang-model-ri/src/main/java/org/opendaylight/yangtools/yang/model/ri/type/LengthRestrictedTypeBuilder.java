@@ -7,7 +7,6 @@
  */
 package org.opendaylight.yangtools.yang.model.ri.type;
 
-import static com.google.common.base.Verify.verifyNotNull;
 import static java.util.Objects.requireNonNull;
 
 import com.google.common.collect.ImmutableRangeSet;
@@ -23,6 +22,8 @@ import org.opendaylight.yangtools.yang.model.api.type.LengthRestrictedTypeDefini
 
 public abstract class LengthRestrictedTypeBuilder<T extends LengthRestrictedTypeDefinition<T>>
         extends AbstractRestrictedTypeBuilder<T> {
+    private static final ValueRangeSupport<Integer> NUMBER_SUPPORT = ValueRangeSupport.ofClass(Integer.class);
+
     private LengthConstraint lengthConstraint;
 
     LengthRestrictedTypeBuilder(final T baseType, final QName qname) {
@@ -80,12 +81,12 @@ public abstract class LengthRestrictedTypeBuilder<T extends LengthRestrictedType
         return switch (unresolved) {
             case Integer integer -> integer;
             case UnresolvedNumber number -> number.resolveLength(span);
-            default -> verifyNotNull(NumberUtil.converterTo(Integer.class)).apply(unresolved);
+            default -> NUMBER_SUPPORT.convertFrom(unresolved);
         };
     }
 
     private LengthConstraint findLenghts() {
-        Optional<LengthConstraint> ret = Optional.empty();
+        var ret = Optional.<LengthConstraint>empty();
         var wlk = getBaseType();
         while (wlk != null && ret.isEmpty()) {
             ret = wlk.getLengthConstraint();
