@@ -7,10 +7,7 @@
  */
 package org.opendaylight.yangtools.yang.model.ri.type;
 
-import static com.google.common.base.Preconditions.checkArgument;
-
 import com.google.common.collect.ImmutableMap;
-import java.util.Comparator;
 import java.util.function.Function;
 import org.opendaylight.yangtools.yang.common.Decimal64;
 import org.opendaylight.yangtools.yang.common.Uint16;
@@ -19,25 +16,6 @@ import org.opendaylight.yangtools.yang.common.Uint64;
 import org.opendaylight.yangtools.yang.common.Uint8;
 
 final class NumberUtil {
-    private static final Comparator<Number> NUMBER_COMPARATOR = (o1, o2) -> {
-        // FIXME: Uint8 et al are not final
-        checkArgument(o1.getClass().equals(o2.getClass()), "Incompatible Number classes %s and %s",
-            o1.getClass(), o2.getClass());
-
-        return switch (o1) {
-            case Byte b -> b.compareTo((Byte) o2);
-            case Short s -> s.compareTo((Short) o2);
-            case Integer i -> i.compareTo((Integer) o2);
-            case Long l -> l.compareTo((Long) o2);
-            case Uint8 u8 -> u8.compareTo((Uint8) o2);
-            case Uint16 u16 -> u16.compareTo((Uint16) o2);
-            case Uint32 u32 -> u32.compareTo((Uint32) o2);
-            case Uint64 u64 -> u64.compareTo((Uint64) o2);
-            case Decimal64 d64 -> d64.compareTo((Decimal64) o2);
-            default -> throw new IllegalArgumentException("Unsupported Number class " + o1.getClass());
-        };
-    };
-
     private static final ImmutableMap<Class<? extends Number>, Function<Number, Number>> CONVERTERS;
 
     static {
@@ -133,10 +111,5 @@ final class NumberUtil {
     @SuppressWarnings("unchecked")
     static <T extends Number> Function<Number, T> converterTo(final Class<T> clazz) {
         return (Function<Number, T>) CONVERTERS.get(clazz);
-    }
-
-    static boolean isRangeCovered(final Number min, final Number max, final Number superMin, final Number superMax) {
-        return NumberUtil.NUMBER_COMPARATOR.compare(min, superMin) >= 0
-            && NumberUtil.NUMBER_COMPARATOR.compare(max, superMax) <= 0;
     }
 }
