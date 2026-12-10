@@ -15,7 +15,6 @@ import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.rfc6020.parser.PathStatementSupport;
 import org.opendaylight.yangtools.rfc7950.parser.IfFeatureStatementSupport;
 import org.opendaylight.yangtools.yang.parser.api.YangParserConfiguration;
-import org.opendaylight.yangtools.yang.parser.rfc7950.stmt.augment.AugmentImplicitHandlingNamespace;
 import org.opendaylight.yangtools.yang.parser.rfc7950.stmt.augment.AugmentStatementSupport;
 import org.opendaylight.yangtools.yang.parser.rfc7950.stmt.extension.ExtensionStatementSupport;
 import org.opendaylight.yangtools.yang.parser.rfc7950.stmt.meta.ActionStatementSupport;
@@ -269,7 +268,7 @@ public final class RFC7950Reactors {
             .addSupport(new RangeStatementSupport(config))
 
             // namespaces projected from FULL_DECLARATION to EFFECTIVE_MODEL
-            .addSupport(AugmentImplicitHandlingNamespace.BEHAVIOUR)
+            .addSupport(AugmentStatementSupport.IMPLICIT_HANDLING_BEHAVIOUR)
             .addSupport(BaseTypeNamespace.BEHAVIOUR)
             .addSupport(SourceGroupingNamespace.BEHAVIOUR)
             .build();

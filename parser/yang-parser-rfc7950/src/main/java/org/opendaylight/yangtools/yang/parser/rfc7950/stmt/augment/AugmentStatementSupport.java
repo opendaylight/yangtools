@@ -51,9 +51,11 @@ import org.opendaylight.yangtools.yang.parser.spi.meta.CommonStmtCtx;
 import org.opendaylight.yangtools.yang.parser.spi.meta.EffectiveStmtCtx.Current;
 import org.opendaylight.yangtools.yang.parser.spi.meta.IdentifierBinding;
 import org.opendaylight.yangtools.yang.parser.spi.meta.ModelProcessingPhase;
+import org.opendaylight.yangtools.yang.parser.spi.meta.NamespaceBehaviour;
 import org.opendaylight.yangtools.yang.parser.spi.meta.StmtContext;
 import org.opendaylight.yangtools.yang.parser.spi.meta.StmtContext.Mutable;
 import org.opendaylight.yangtools.yang.parser.spi.meta.SubstatementValidator;
+import org.opendaylight.yangtools.yang.parser.spi.meta.UserNamespace;
 import org.opendaylight.yangtools.yang.parser.spi.source.SourceException;
 
 public final class AugmentStatementSupport
@@ -94,6 +96,15 @@ public final class AugmentStatementSupport
             .addAny(UsesStatement.DEF)
             .addOptional(WhenStatement.DEF)
             .build();
+
+    /**
+     * Helper namespace for attaching target information to augmentation statements. This is then used to ensure that
+     * the effective augment has correct implicit statements created.
+     */
+    static final @NonNull UserNamespace<Empty, Mutable<?, ?, ?>> IMPLICIT_HANDLING_NAMESPACE =
+        UserNamespace.of("augment-implicit-handling");
+    public static final @NonNull NamespaceBehaviour<?, ?> IMPLICIT_HANDLING_BEHAVIOUR =
+        NamespaceBehaviour.statementLocal(IMPLICIT_HANDLING_NAMESPACE);
 
     private final @NonNull AugmentStrategyResolver strategyResolver;
 
@@ -169,7 +180,7 @@ public final class AugmentStatementSupport
             final Stream<? extends StmtContext<?, ?, ?>> substatements) {
         // Pick up the marker left by onFullDefinitionDeclared() inference action. If it is present we need to pass our
         // children through target's implicit wrapping.
-        final var implicitDef = stmt.namespaceItem(AugmentImplicitHandlingNamespace.INSTANCE, Empty.value());
+        final var implicitDef = stmt.namespaceItem(IMPLICIT_HANDLING_NAMESPACE, Empty.value());
         return implicitDef == null ? substatements
             : substatements.map(subCtx -> implicitDef.wrapWithImplicit(subCtx));
     }

@@ -67,7 +67,7 @@ final class AugmentInferenceAction implements InferenceAction {
         // We are targeting a context which is creating implicit nodes. In order to keep things consistent, we will need
         // to circle back when creating effective statements.
         if (targetNode.hasImplicitParentSupport()) {
-            augmentNode.addToNs(AugmentImplicitHandlingNamespace.INSTANCE, Empty.value(), targetNode);
+            augmentNode.addToNs(AugmentStatementSupport.IMPLICIT_HANDLING_NAMESPACE, Empty.value(), targetNode);
         }
 
         AugmentStrategy.apply(strategyResolver, augmentNode, targetNode);
