@@ -12,6 +12,7 @@ import static java.util.Objects.requireNonNull;
 import java.util.Collection;
 import java.util.List;
 import org.eclipse.jdt.annotation.NonNull;
+import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.yang.common.Empty;
 import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.AugmentEffectiveStatement;
@@ -70,8 +71,32 @@ final class AugmentInferenceAction implements InferenceAction {
             augmentNode.addToNs(AugmentStatementSupport.IMPLICIT_HANDLING_NAMESPACE, Empty.value(), targetNode);
         }
 
-        AugmentStrategy.apply(strategyResolver, augmentNode, targetNode);
+        applyTo(targetNode);
         targetNode.addEffectiveSubstatement(augmentNode.replicaAsChildOf(targetNode));
+    }
+
+    @NonNullByDefault
+    private void applyTo(final Mutable<?, ?, ?> targetNode) {
+        final var augmentParent = augmentNode.coerceParentContext();
+
+        // 'augment' statement in a 'uses' statement
+        if (augmentParent.produces(UsesStatement.DEF)) {
+            AugmentStrategy.Disregard.USES.apply(augmentNode, targetNode, false);
+            return;
+        }
+
+        // 'augment' statement in a 'module' or 'submodule', with target node being ...
+        final var augmentModule = augmentParent.currentModule();
+        if (augmentModule.equals(targetNode.currentModule())) {
+            // ... in the same module
+            AugmentStrategy.Disregard.INSTANCE.apply(augmentNode, targetNode, false);
+            return;
+        }
+
+        // ... in another module
+        final var strategy = strategyResolver.strategyFor(augmentNode);
+        strategy.apply(augmentNode, targetNode,
+            strategy.computeRejectMandatory(augmentModule, augmentNode.getArgument(), targetNode));
     }
 
     @Override
