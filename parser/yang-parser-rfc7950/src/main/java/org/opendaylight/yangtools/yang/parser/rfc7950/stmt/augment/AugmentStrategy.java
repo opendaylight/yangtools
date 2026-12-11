@@ -62,7 +62,7 @@ abstract sealed class AugmentStrategy {
      * Common semantics when the {@code augment} is free to add mandatory nodes anywhere.
      */
     @NonNullByDefault
-    private static final class Disregard extends AugmentStrategy {
+    static final class Disregard extends AugmentStrategy {
         /**
          * Instance servicing the case when the {@code augment} is a substatement to either {@code module} or
          * {@code submodule} statement.
@@ -368,30 +368,6 @@ abstract sealed class AugmentStrategy {
     @NonNullByDefault
     static final AugmentStrategy unconditional() {
         return RejectNonConfig.INSTANCE;
-    }
-
-    static final void apply(final @NonNull AugmentStrategyResolver strategyResolver,
-            final @NonNull StmtContext<SchemaNodeIdentifier, AugmentStatement, AugmentEffectiveStatement> augment,
-            final @NonNull Mutable<?, ?, ?> target) {
-        final var augmentParent = augment.coerceParentContext();
-
-        // 'augment' statement in a 'uses' statement
-        if (augmentParent.produces(UsesStatement.DEF)) {
-            Disregard.USES.apply(augment, target, false);
-            return;
-        }
-
-        // 'augment' statement in a 'module' or 'submodule', with target node being ...
-        final var augmentModule = augmentParent.currentModule();
-        if (augmentModule.equals(target.currentModule())) {
-            // ... in the same module
-            Disregard.INSTANCE.apply(augment, target, false);
-            return;
-        }
-
-        // ... in another module
-        final var strategy = strategyResolver.strategyFor(augment);
-        strategy.apply(augment, target, strategy.computeRejectMandatory(augmentModule, augment.getArgument(), target));
     }
 
     final void apply(
