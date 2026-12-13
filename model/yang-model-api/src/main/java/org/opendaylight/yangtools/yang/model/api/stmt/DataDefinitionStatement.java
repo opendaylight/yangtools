@@ -12,6 +12,7 @@ import java.util.Collection;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.Empty;
 import org.opendaylight.yangtools.yang.common.QName;
+import org.opendaylight.yangtools.yang.model.api.meta.DeclaredDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.DeclaredStatement;
 
 /**
@@ -22,10 +23,9 @@ import org.opendaylight.yangtools.yang.model.api.meta.DeclaredStatement;
  * {@code data-def-stmt} ABNF rule.
  */
 public sealed interface DataDefinitionStatement
-    extends DeclaredStatement<QName>, DescriptionStatement.OptionalIn<QName>, IfFeatureStatement.MultipleIn<QName>,
-            ReferenceStatement.OptionalIn<QName>, StatusStatement.OptionalIn<QName>, WhenStatement.OptionalIn<QName>
-    permits AnydataStatement, AnyxmlStatement, CaseStatement, ChoiceStatement, ContainerStatement, LeafListStatement,
-            LeafStatement, ListStatement, UsesStatement {
+        extends DeclaredStatement<QName>, DescriptionStatement.OptionalIn<QName>, IfFeatureStatement.MultipleIn<QName>,
+                ReferenceStatement.OptionalIn<QName>, StatusStatement.OptionalIn<QName>, WhenStatement.OptionalIn<QName>
+        permits CaseStatement, ChoiceStatement, DeclaredDataNode.InSchemaTree, UsesStatement {
     /**
      * A {@link DeclaredStatement} that is a parent of multiple {@link DataDefinitionStatement}s.
      *
