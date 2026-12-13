@@ -14,6 +14,7 @@ import java.util.List;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
 import org.opendaylight.yangtools.yang.common.QName;
+import org.opendaylight.yangtools.yang.model.api.meta.DataNodePath;
 import org.opendaylight.yangtools.yang.model.api.stmt.SchemaNodeIdentifier;
 
 /**
@@ -25,7 +26,9 @@ import org.opendaylight.yangtools.yang.model.api.stmt.SchemaNodeIdentifier;
  * @since 14.0.21
  */
 @NonNullByDefault
-public record AugmentStructureArgument(QName structure, SchemaNodeIdentifier.@Nullable Descendant descendant) {
+public record AugmentStructureArgument(
+        QName structure,
+        SchemaNodeIdentifier.@Nullable Descendant descendant) implements DataNodePath<AugmentStructureArgument> {
     /**
      * Default constructor.
      *
@@ -34,6 +37,11 @@ public record AugmentStructureArgument(QName structure, SchemaNodeIdentifier.@Nu
      */
     public AugmentStructureArgument {
         requireNonNull(structure);
+    }
+
+    @Override
+    public Class<AugmentStructureArgument> pathClass() {
+        return AugmentStructureArgument.class;
     }
 
     @Override

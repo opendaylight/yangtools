@@ -10,15 +10,17 @@ package org.opendaylight.yangtools.yang.model.api.stmt;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.YangConstants;
+import org.opendaylight.yangtools.yang.model.api.meta.DeclaredDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 
 /**
  * Declared representation of a {@code list} statement.
  */
-public non-sealed interface ListStatement extends DataDefinitionStatement, DataDefinitionStatement.MultipleIn<QName>,
-        ActionStatement.MultipleIn<QName>, ConfigStatement.OptionalIn<QName>, GroupingStatementMultipleIn<QName>,
-        KeyStatement.OptionalIn<QName>, MaxElementsStatement.OptionalIn<QName>, MinElementsStatement.OptionalIn<QName>,
-        MustStatement.MultipleIn<QName>, NotificationStatement.MultipleIn<QName>, OrderedByStatement.OptionalIn<QName>,
+public non-sealed interface ListStatement extends DeclaredDataNode.InSchemaTree,
+        DataDefinitionStatement.MultipleIn<QName>, ActionStatement.MultipleIn<QName>,
+        ConfigStatement.OptionalIn<QName>, GroupingStatementMultipleIn<QName>, KeyStatement.OptionalIn<QName>,
+        MaxElementsStatement.OptionalIn<QName>, MinElementsStatement.OptionalIn<QName>, MustStatement.MultipleIn<QName>,
+        NotificationStatement.MultipleIn<QName>, OrderedByStatement.OptionalIn<QName>,
         TypedefStatement.MultipleIn<QName>, UniqueStatement.MultipleIn<QName> {
     /**
      * The definition of {@code list} statement.
