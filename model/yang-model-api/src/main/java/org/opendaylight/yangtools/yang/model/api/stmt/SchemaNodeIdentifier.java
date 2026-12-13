@@ -15,15 +15,15 @@ import com.google.common.collect.Interners;
 import java.util.ArrayList;
 import java.util.List;
 import org.eclipse.jdt.annotation.NonNull;
-import org.opendaylight.yangtools.concepts.Immutable;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.QNameModule;
+import org.opendaylight.yangtools.yang.model.api.meta.SchemaAxis;
 
 /**
  * Represents unique path to every schema node inside the schema node identifier namespace. This concept is defined
  * in <a href="https://www.rfc-editor.org/rfc/rfc7950#section-6.5">RFC7950</a>.
  */
-public abstract sealed class SchemaNodeIdentifier implements Immutable {
+public abstract sealed class SchemaNodeIdentifier implements SchemaAxis {
     /**
      * An absolute schema node identifier.
      */
@@ -153,6 +153,11 @@ public abstract sealed class SchemaNodeIdentifier implements Immutable {
             throw new IllegalArgumentException("SchemaNodeIdentifier has to have at least one node identifier");
         }
         pathObj = qnames;
+    }
+
+    @Override
+    public final Class<@NonNull SchemaNodeIdentifier> axisClass() {
+        return SchemaNodeIdentifier.class;
     }
 
     /**

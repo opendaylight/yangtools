@@ -10,12 +10,13 @@ package org.opendaylight.yangtools.yang.model.api.stmt;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.YangConstants;
+import org.opendaylight.yangtools.yang.model.api.meta.DeclaredDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 
 /**
  * Declared representation of a {@code leaf-list} statement.
  */
-public non-sealed interface LeafListStatement extends DataDefinitionStatement, ConfigStatement.OptionalIn<QName>,
+public non-sealed interface LeafListStatement extends DeclaredDataNode.InSchemaTree, ConfigStatement.OptionalIn<QName>,
         DefaultStatement.MultipleIn<QName>, MaxElementsStatement.OptionalIn<QName>,
         MinElementsStatement.OptionalIn<QName>, MustStatement.MultipleIn<QName>, OrderedByStatement.OptionalIn<QName>,
         TypeStatement.OptionalIn<QName>, UnitsStatement.OptionalIn<QName> {
