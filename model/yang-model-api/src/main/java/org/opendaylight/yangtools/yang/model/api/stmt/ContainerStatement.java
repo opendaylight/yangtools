@@ -10,12 +10,13 @@ package org.opendaylight.yangtools.yang.model.api.stmt;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.YangConstants;
+import org.opendaylight.yangtools.yang.model.api.meta.DeclaredDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 
 /**
  * Declared representation of a {@code container} statement.
  */
-public non-sealed interface ContainerStatement extends DataDefinitionStatement,
+public non-sealed interface ContainerStatement extends DeclaredDataNode.InSchemaTree,
         DataDefinitionStatement.MultipleIn<QName>, ActionStatement.MultipleIn<QName>, ConfigStatement.OptionalIn<QName>,
         GroupingStatementMultipleIn<QName>, MustStatement.MultipleIn<QName>, NotificationStatement.MultipleIn<QName>,
         PresenceStatement.OptionalIn<QName>, TypedefStatement.MultipleIn<QName> {

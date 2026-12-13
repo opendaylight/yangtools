@@ -10,6 +10,7 @@ package org.opendaylight.yangtools.yang.model.api.stmt;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.YangConstants;
+import org.opendaylight.yangtools.yang.model.api.meta.DeclaredDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 
 /**
@@ -21,7 +22,7 @@ import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
  * model for anydata content to become known through protocol signaling or other means that are outside the scope
  * of this document.
  */
-public non-sealed interface AnydataStatement extends DataDefinitionStatement, ConfigStatement.OptionalIn<QName>,
+public non-sealed interface AnydataStatement extends DeclaredDataNode.InSchemaTree, ConfigStatement.OptionalIn<QName>,
         MandatoryStatement.OptionalIn<QName>, MustStatement.MultipleIn<QName> {
     /**
      * The definition of {@code anydata} statement.

@@ -10,6 +10,7 @@ package org.opendaylight.yangtools.rfc8791.model.api;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.meta.ArgumentDefinition;
+import org.opendaylight.yangtools.yang.model.api.meta.DeclaredDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 import org.opendaylight.yangtools.yang.model.api.stmt.DataDefinitionStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.DescriptionStatement;
@@ -24,9 +25,10 @@ import org.opendaylight.yangtools.yang.model.api.stmt.TypedefStatement;
  *
  * @since 14.0.21
  */
-public interface StructureStatement extends DataDefinitionStatement.MultipleIn<QName>,
-        DescriptionStatement.OptionalIn<QName>, GroupingStatementMultipleIn<QName>, MustStatement.MultipleIn<QName>,
-        ReferenceStatement.OptionalIn<QName>, StatusStatement.OptionalIn<QName>, TypedefStatement.MultipleIn<QName> {
+public interface StructureStatement extends DeclaredDataNode<AugmentStructureArgument>,
+        DataDefinitionStatement.MultipleIn<QName>, DescriptionStatement.OptionalIn<QName>,
+        GroupingStatementMultipleIn<QName>, MustStatement.MultipleIn<QName>, ReferenceStatement.OptionalIn<QName>,
+        StatusStatement.OptionalIn<QName>, TypedefStatement.MultipleIn<QName> {
     /**
      * The definition of {@code sx:structure} statement.
      */
@@ -34,6 +36,11 @@ public interface StructureStatement extends DataDefinitionStatement.MultipleIn<Q
         StatementDefinition.of(StructureStatement.class, StructureEffectiveStatement.class,
             YangDataStructureConstants.RFC8791_MODULE, "structure",
             ArgumentDefinition.of(QName.class, YangDataStructureConstants.RFC8791_MODULE, "name"));
+
+    @Override
+    default Class<@NonNull AugmentStructureArgument> pathClass() {
+        return AugmentStructureArgument.class;
+    }
 
     @Override
     default StatementDefinition<QName, ?, ?> statementDefinition() {
