@@ -10,12 +10,13 @@ package org.opendaylight.yangtools.yang.model.api.stmt;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.YangConstants;
+import org.opendaylight.yangtools.yang.model.api.meta.DeclaredDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 
 /**
  * Declared representation of a {@code anyxml} statement.
  */
-public non-sealed interface AnyxmlStatement extends DataDefinitionStatement, ConfigStatement.OptionalIn<QName>,
+public non-sealed interface AnyxmlStatement extends DeclaredDataNode.InSchemaTree, ConfigStatement.OptionalIn<QName>,
         MandatoryStatement.OptionalIn<QName>, MustStatement.MultipleIn<QName> {
     /**
      * The definition of {@code anyxml} statement.
