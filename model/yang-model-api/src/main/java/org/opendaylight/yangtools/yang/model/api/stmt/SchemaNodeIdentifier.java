@@ -18,6 +18,7 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.concepts.Immutable;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.QNameModule;
+import org.opendaylight.yangtools.yang.model.api.meta.DataNodePath;
 
 /**
  * Represents unique path to every schema node inside the schema node identifier namespace. This concept is defined
@@ -27,7 +28,7 @@ public abstract sealed class SchemaNodeIdentifier implements Immutable {
     /**
      * An absolute schema node identifier.
      */
-    public static final class Absolute extends SchemaNodeIdentifier {
+    public static final class Absolute extends SchemaNodeIdentifier implements DataNodePath<@NonNull Absolute> {
         private static final Interner<@NonNull Absolute> INTERNER = Interners.newWeakInterner();
 
         private Absolute(final List<QName> qnames) {
@@ -75,6 +76,11 @@ public abstract sealed class SchemaNodeIdentifier implements Immutable {
 
         private static @NonNull Absolute ofCopy(final List<QName> qnames) {
             return qnames.size() == 1 ? of(qnames.getFirst()) : new Absolute(qnames);
+        }
+
+        @Override
+        public Class<@NonNull Absolute> pathClass() {
+            return Absolute.class;
         }
 
         /**
