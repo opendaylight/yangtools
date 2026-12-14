@@ -10,7 +10,6 @@ package org.opendaylight.yangtools.rfc8791.parser;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.opendaylight.yangtools.rfc8791.testlib.Assertions.assertThrowsSource;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -55,7 +54,7 @@ class NegativeTest {
     }
 
     @Test
-    @Disabled("FIXME: implement conflict detection")
+//    @Disabled("FIXME: implement conflict detection")
     void rejectSchemaTreeConflictBefore() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -72,7 +71,7 @@ class NegativeTest {
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
+//    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectSchemaTreeConflictAfter() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -89,7 +88,7 @@ class NegativeTest {
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
+//    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectSchemaTreeConflictUses() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -110,7 +109,7 @@ class NegativeTest {
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
+//    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectDataTreeConflictBefore() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -129,7 +128,7 @@ class NegativeTest {
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
+//    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectDataTreeConflictAfter() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -148,7 +147,7 @@ class NegativeTest {
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
+//    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectDataTreeConflictUses() {
         final var ex = assertThrowsSource("""
             module bad {
