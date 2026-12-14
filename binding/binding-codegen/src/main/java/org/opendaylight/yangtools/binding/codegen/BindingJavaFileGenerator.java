@@ -39,6 +39,7 @@ import org.opendaylight.yangtools.binding.model.RpcArchetype;
 import org.opendaylight.yangtools.binding.model.RpcInputArchetype;
 import org.opendaylight.yangtools.binding.model.RpcOutputArchetype;
 import org.opendaylight.yangtools.binding.model.ScalarTypeObjectArchetype;
+import org.opendaylight.yangtools.binding.model.StructureArchetype;
 import org.opendaylight.yangtools.binding.model.TypeName;
 import org.opendaylight.yangtools.binding.model.UnionTypeObjectArchetype;
 import org.opendaylight.yangtools.binding.model.YangDataArchetype;
@@ -135,6 +136,7 @@ final class BindingJavaFileGenerator {
                 case RpcInputArchetype archetype -> new RpcInputTemplate(root, archetype);
                 case RpcOutputArchetype archetype -> new RpcOutputTemplate(root, archetype);
                 case ScalarTypeObjectArchetype archetype -> ScalarTypeObjectTemplate.of(root, archetype);
+                case StructureArchetype archetype -> new StructureTemplate(root, archetype);
                 case UnionTypeObjectArchetype archetype -> UnionTypeObjectTemplate.of(root, archetype);
                 case YangDataArchetype archetype -> new YangDataTemplate(root, archetype);
             };
