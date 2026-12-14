@@ -11,6 +11,7 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.ListSchemaNode;
 import org.opendaylight.yangtools.yang.model.api.meta.DataCompat;
+import org.opendaylight.yangtools.yang.model.api.meta.EffectiveDataNode.InSchemaTree;
 import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 
@@ -18,7 +19,7 @@ import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
  * {@link EffectiveStatement} representation of a {@code list} statement as defined by
  * <a href="https://www.rfc-editor.org/rfc/rfc7950#section-7.8">RFC7950</a>.
  */
-public non-sealed interface ListEffectiveStatement extends DataTreeEffectiveStatement<@NonNull ListStatement>,
+public non-sealed interface ListEffectiveStatement extends InSchemaTree<@NonNull ListStatement>,
         DataTreeAwareEffectiveStatement<QName, @NonNull ListStatement>,
         DescriptionEffectiveStatement.OptionalIn<QName, @NonNull ListStatement>,
         KeyEffectiveStatement.OptionalIn<QName, @NonNull ListStatement>,

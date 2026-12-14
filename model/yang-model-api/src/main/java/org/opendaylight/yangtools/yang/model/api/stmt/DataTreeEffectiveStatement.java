@@ -10,6 +10,7 @@ package org.opendaylight.yangtools.yang.model.api.stmt;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.DataSchemaNode;
 import org.opendaylight.yangtools.yang.model.api.meta.DeclaredStatement;
+import org.opendaylight.yangtools.yang.model.api.meta.EffectiveDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
 
 /**
@@ -26,7 +27,6 @@ import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
 // FIXME: rename to EffectiveSchemaTreeStatement to prevent confusion with a hypothetical 'data-tree' extension
 public sealed interface DataTreeEffectiveStatement<D extends DeclaredStatement<QName>>
     extends SchemaTreeEffectiveStatement<D>
-    permits AnydataEffectiveStatement, AnyxmlEffectiveStatement, ContainerEffectiveStatement, InputEffectiveStatement,
-            LeafEffectiveStatement, LeafListEffectiveStatement, ListEffectiveStatement, OutputEffectiveStatement {
+    permits EffectiveDataNode.InSchemaTree, InputEffectiveStatement, OutputEffectiveStatement {
     // Nothing else
 }

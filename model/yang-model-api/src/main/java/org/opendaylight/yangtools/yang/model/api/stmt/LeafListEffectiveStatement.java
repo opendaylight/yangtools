@@ -11,6 +11,7 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.LeafListSchemaNode;
 import org.opendaylight.yangtools.yang.model.api.meta.DataSchemaCompat;
+import org.opendaylight.yangtools.yang.model.api.meta.EffectiveDataNode.InSchemaTree;
 import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 import org.opendaylight.yangtools.yang.model.api.meta.TypeDefinitionCompat;
@@ -19,7 +20,7 @@ import org.opendaylight.yangtools.yang.model.api.meta.TypeDefinitionCompat;
  * {@link EffectiveStatement} representation of a {@code leaf-list} statement as defined by
  * <a href="https://www.rfc-editor.org/rfc/rfc7950#section-7.7">RFC7950</a>.
  */
-public non-sealed interface LeafListEffectiveStatement extends DataTreeEffectiveStatement<@NonNull LeafListStatement>,
+public non-sealed interface LeafListEffectiveStatement extends InSchemaTree<@NonNull LeafListStatement>,
         DescriptionEffectiveStatement.OptionalIn<QName, @NonNull LeafListStatement>,
         MaxElementsEffectiveStatement.OptionalIn<QName, @NonNull LeafListStatement>,
         MinElementsEffectiveStatement.OptionalIn<QName, @NonNull LeafListStatement>,

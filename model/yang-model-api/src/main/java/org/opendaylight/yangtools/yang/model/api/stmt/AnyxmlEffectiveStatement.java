@@ -11,12 +11,13 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.AnyxmlSchemaNode;
 import org.opendaylight.yangtools.yang.model.api.meta.DataSchemaCompat;
+import org.opendaylight.yangtools.yang.model.api.meta.EffectiveDataNode.InSchemaTree;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 
 /**
  * Effective representation of a {@code anyxml} statement.
  */
-public non-sealed interface AnyxmlEffectiveStatement extends DataTreeEffectiveStatement<@NonNull AnyxmlStatement>,
+public non-sealed interface AnyxmlEffectiveStatement extends InSchemaTree<@NonNull AnyxmlStatement>,
         DescriptionEffectiveStatement.OptionalIn<QName, @NonNull AnyxmlStatement>,
         ReferenceEffectiveStatement.OptionalIn<QName, @NonNull AnyxmlStatement>,
         DataSchemaCompat<QName, @NonNull AnyxmlStatement> {
