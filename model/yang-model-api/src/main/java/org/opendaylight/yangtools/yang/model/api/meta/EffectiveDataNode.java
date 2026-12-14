@@ -28,13 +28,13 @@ import org.opendaylight.yangtools.yang.model.api.stmt.SchemaNodeIdentifier.Absol
  * @since 16.2.0
  */
 @Beta
-public interface EffectiveDataNode<P extends DataNodePath<P>, D extends DeclaredDataNode<P>>
+public sealed interface EffectiveDataNode<P extends DataNodePath<P>, D extends DeclaredDataNode<P>>
         extends EffectiveStatement<QName, D> {
     /**
-     * A {@link DataTreeEffectiveStatement} that also an {@link EffectiveDataNode} with addressing provided by
-     * {@code absolute schema node identifier}.
+     * An {@link EffectiveDataNode} that is part of the {@code schema tree}. These are well-known
+     * {@link DataTreeEffectiveStatement}s.
      */
-    sealed interface InSchemaTree<D extends DeclaredDataNode<Absolute>>
+    sealed interface InSchemaTree<D extends DeclaredDataNode.InSchemaTree>
         extends EffectiveDataNode<Absolute, D>, DataTreeEffectiveStatement<D>
         permits AnydataEffectiveStatement, AnyxmlEffectiveStatement, ContainerEffectiveStatement,
                 LeafListEffectiveStatement, LeafEffectiveStatement, ListEffectiveStatement {
@@ -42,6 +42,14 @@ public interface EffectiveDataNode<P extends DataNodePath<P>, D extends Declared
         default Class<@NonNull Absolute> pathClass() {
             return Absolute.class;
         }
+    }
+
+    /**
+     * A {@link EffectiveDataNode} that is not part of the {@code schema tree}.
+     */
+    non-sealed interface NonSchemaTree<P extends DataNodePath<P>, D extends DeclaredDataNode.NonSchemaTree<P>>
+        extends EffectiveDataNode<P, D> {
+        // nothing else
     }
 
     /**

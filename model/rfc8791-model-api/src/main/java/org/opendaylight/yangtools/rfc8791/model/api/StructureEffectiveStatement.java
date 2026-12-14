@@ -23,7 +23,7 @@ import org.opendaylight.yangtools.yang.model.api.stmt.TypedefEffectiveStatement;
  * @since 14.0.21
  */
 public interface StructureEffectiveStatement
-    extends EffectiveDataNode<AugmentStructureArgument, @NonNull StructureStatement>,
+    extends EffectiveDataNode.NonSchemaTree<AugmentStructureArgument, @NonNull StructureStatement>,
             DataTreeAwareEffectiveStatement<QName, @NonNull StructureStatement>,
             DescriptionEffectiveStatement.OptionalIn<QName, @NonNull StructureStatement>,
             ReferenceEffectiveStatement.OptionalIn<QName, @NonNull StructureStatement>,
