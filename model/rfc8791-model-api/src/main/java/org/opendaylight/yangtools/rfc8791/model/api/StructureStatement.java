@@ -25,7 +25,7 @@ import org.opendaylight.yangtools.yang.model.api.stmt.TypedefStatement;
  *
  * @since 14.0.21
  */
-public interface StructureStatement extends DeclaredDataNode<AugmentStructureArgument>,
+public interface StructureStatement extends DeclaredDataNode.NonSchemaTree<AugmentStructureArgument>,
         DataDefinitionStatement.MultipleIn<QName>, DescriptionStatement.OptionalIn<QName>,
         GroupingStatementMultipleIn<QName>, MustStatement.MultipleIn<QName>, ReferenceStatement.OptionalIn<QName>,
         StatusStatement.OptionalIn<QName>, TypedefStatement.MultipleIn<QName> {

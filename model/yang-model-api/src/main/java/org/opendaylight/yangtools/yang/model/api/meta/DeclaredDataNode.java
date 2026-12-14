@@ -31,10 +31,10 @@ import org.opendaylight.yangtools.yang.model.api.stmt.SchemaNodeIdentifier.Absol
  * @since 16.2.0
  */
 @Beta
-public interface DeclaredDataNode<P extends DataNodePath<P>> extends DeclaredStatement<QName> {
+public sealed interface DeclaredDataNode<P extends DataNodePath<P>> extends DeclaredStatement<QName> {
     /**
-     * A {@link DataDefinitionStatement} that also a {@link DeclaredDataNode} with addressing provided by
-     * {@code absolute schema node identifier}.
+     * A {@link DeclaredDataNode} that is part of the {@code schema tree}. These are well-known
+     * {@link DataDefinitionStatement}s.
      */
     sealed interface InSchemaTree extends DeclaredDataNode<Absolute>, DataDefinitionStatement
         permits AnydataStatement, AnyxmlStatement, ContainerStatement, LeafListStatement, LeafStatement, ListStatement {
@@ -42,6 +42,13 @@ public interface DeclaredDataNode<P extends DataNodePath<P>> extends DeclaredSta
         default Class<@NonNull Absolute> pathClass() {
             return Absolute.class;
         }
+    }
+
+    /**
+     * A {@link DeclaredDataNode} that is not part of the {@code schema tree}.
+     */
+    non-sealed interface NonSchemaTree<P extends DataNodePath<P>> extends DeclaredDataNode<P> {
+        // nothing else
     }
 
     /**
