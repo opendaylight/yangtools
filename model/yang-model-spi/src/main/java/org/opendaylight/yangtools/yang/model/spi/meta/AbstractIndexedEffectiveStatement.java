@@ -55,9 +55,12 @@ abstract sealed class AbstractIndexedEffectiveStatement<A, D extends DeclaredSta
      */
     protected static @NonNull Map<QName, SchemaTreeEffectiveStatement<?>> createSchemaTreeNamespace(
             final Collection<? extends EffectiveStatement<?, ?>> substatements) {
-        final Map<QName, SchemaTreeEffectiveStatement<?>> schemaChildren = new LinkedHashMap<>();
-        substatements.stream().filter(SchemaTreeEffectiveStatement.class::isInstance)
-            .forEach(child -> putChild(schemaChildren, (SchemaTreeEffectiveStatement<?>) child, "schema tree"));
+        final var schemaChildren = new LinkedHashMap<QName, SchemaTreeEffectiveStatement<?>>();
+        for (var child : substatements) {
+            if (child instanceof SchemaTreeEffectiveStatement<?> schemaChild) {
+                putChild(schemaChildren, schemaChild, "schema tree");
+            }
+        }
         return schemaChildren;
     }
 
