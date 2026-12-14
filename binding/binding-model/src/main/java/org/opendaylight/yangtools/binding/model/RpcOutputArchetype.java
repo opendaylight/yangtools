@@ -15,7 +15,7 @@ import org.opendaylight.yangtools.binding.model.impl.TypeMethods;
 import org.opendaylight.yangtools.yang.model.api.stmt.OutputEffectiveStatement;
 
 /**
- * The {@link DataContainerArchetype} for {@link RpcOutput} specializations.
+ * The {@link AugmentableArchetype} for {@link RpcOutput} specializations.
  *
  * @since 16.0.0
  */
