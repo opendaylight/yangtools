@@ -65,10 +65,10 @@ abstract sealed class AbstractIndexedEffectiveStatement<A, D extends DeclaredSta
             final Collection<SchemaTreeEffectiveStatement<?>> schemaTreeStatements,
             // Note: this dance is needed to not retain ImmutableMap$Values
             final Map<QName, SchemaTreeEffectiveStatement<?>> schemaTreeNamespace) {
-        final Map<QName, DataTreeEffectiveStatement<?>> dataChildren = new LinkedHashMap<>();
+        final var dataChildren = new LinkedHashMap<QName, DataTreeEffectiveStatement<?>>();
         boolean sameAsSchema = true;
 
-        for (SchemaTreeEffectiveStatement<?> child : schemaTreeStatements) {
+        for (var child : schemaTreeStatements) {
             if (!indexDataTree(dataChildren, child)) {
                 sameAsSchema = false;
             }
