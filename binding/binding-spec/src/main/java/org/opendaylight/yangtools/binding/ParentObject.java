@@ -17,7 +17,7 @@ import org.opendaylight.yangtools.binding.lib.JavaDataContainer;
 public sealed interface ParentObject<T extends ParentObject<T>>
         extends BindingObject, DataContainer, JavaDataContainer<T>
         permits Augmentation, CaseObject, ContainerObject, EntryObject, InstanceNotification, ItemObject, Notification,
-                RpcInput, RpcOutput {
+                RpcInput, RpcOutput, Structure {
     @Override
     Class<T> implementedInterface();
 }
