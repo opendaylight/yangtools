@@ -32,7 +32,8 @@ abstract sealed class ArchetypeTemplate<T extends Archetype> extends BaseTemplat
      */
     sealed interface WithBuilder permits AugmentationTemplate, CaseObjectTemplate, ContainerObjectTemplate,
             DataRootTemplate, EntryObjectTemplate, InstanceNotificationTemplate, ItemObjectTemplate,
-            KeyedListNotificationTemplate, NotificationTemplate, RpcInputTemplate, RpcOutputTemplate, YangDataTemplate {
+            KeyedListNotificationTemplate, NotificationTemplate, RpcInputTemplate, RpcOutputTemplate,
+            StructureTemplate, YangDataTemplate {
         /**
          * {@return a new BuilderTemplate}
          */
