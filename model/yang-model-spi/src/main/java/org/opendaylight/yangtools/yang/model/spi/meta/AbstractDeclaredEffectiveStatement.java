@@ -267,9 +267,9 @@ public abstract non-sealed class AbstractDeclaredEffectiveStatement<A, D extends
             this.substatements = maskList(substatements);
 
             // Note we call schema.values() so we do not retain them, as that is just pure memory overhead
-            final Map<QName, SchemaTreeEffectiveStatement<?>> schema = createSchemaTreeNamespace(substatements);
+            final var schema = createSchemaTreeNamespace(substatements);
             schemaTree = immutableNamespaceOf(schema);
-            dataTree = createDataTreeNamespace(schema.values(), schemaTree);
+            dataTree = createDataTreeNamespace(schema.values(), schemaTree, substatements);
         }
 
         protected DefaultWithDataTree(final DefaultWithDataTree<A, D> original) {

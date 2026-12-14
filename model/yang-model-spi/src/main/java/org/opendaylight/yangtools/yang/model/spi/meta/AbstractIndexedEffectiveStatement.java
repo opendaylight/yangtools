@@ -12,12 +12,14 @@ import com.google.common.collect.ImmutableMap;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.Empty;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.meta.AbstractEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.meta.DeclaredStatement;
+import org.opendaylight.yangtools.yang.model.api.meta.EffectiveDataNode;
 import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.CaseEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.ChoiceEffectiveStatement;
@@ -53,6 +55,7 @@ abstract sealed class AbstractIndexedEffectiveStatement<A, D extends DeclaredSta
      * @return Index of the schema tree as a mutable Map
      * @throws NullPointerException if {@code substatements} is null
      */
+    // FIXME: consider making this package-private and final
     protected static @NonNull Map<QName, SchemaTreeEffectiveStatement<?>> createSchemaTreeNamespace(
             final Collection<? extends EffectiveStatement<?, ?>> substatements) {
         final var schemaChildren = new LinkedHashMap<QName, SchemaTreeEffectiveStatement<?>>();
@@ -64,16 +67,37 @@ abstract sealed class AbstractIndexedEffectiveStatement<A, D extends DeclaredSta
         return schemaChildren;
     }
 
+    // FIXME: 17.0.0: remove this method
+    @Deprecated(since = "16.2.0", forRemoval = true)
     protected static @NonNull Map<QName, DataTreeEffectiveStatement<?>> createDataTreeNamespace(
             final Collection<SchemaTreeEffectiveStatement<?>> schemaTreeStatements,
             // Note: this dance is needed to not retain ImmutableMap$Values
             final Map<QName, SchemaTreeEffectiveStatement<?>> schemaTreeNamespace) {
+        return createDataTreeNamespace(schemaTreeStatements, schemaTreeNamespace, List.of());
+    }
+
+    // FIXME: consider making this package-private
+    protected static final @NonNull Map<QName, DataTreeEffectiveStatement<?>> createDataTreeNamespace(
+            final Collection<SchemaTreeEffectiveStatement<?>> schemaTreeStatements,
+            // Note: this dance is needed to not retain ImmutableMap$Values
+            final Map<QName, SchemaTreeEffectiveStatement<?>> schemaTreeNamespace,
+            final List<? extends EffectiveStatement<?, ?>> substatements) {
         final var dataChildren = new LinkedHashMap<QName, DataTreeEffectiveStatement<?>>();
         boolean sameAsSchema = true;
 
         for (var child : schemaTreeStatements) {
             if (!indexDataTree(dataChildren, child)) {
                 sameAsSchema = false;
+            }
+        }
+
+        for (var child : substatements) {
+            if (child instanceof EffectiveDataNode.NonSchemaTree<?, ?> dataChild) {
+                // FIXME: YANGTOOLS-1982: truly index and set sameAsSchema = false;
+                final var id = dataChild.argument();
+                if (dataChildren.containsKey(id)) {
+                    throw newIndexingException(id, "data tree");
+                }
             }
         }
 
@@ -125,8 +149,13 @@ abstract sealed class AbstractIndexedEffectiveStatement<A, D extends DeclaredSta
         final A id = child.argument();
         final E prev = map.putIfAbsent(id, child);
         if (prev != null) {
-            throw new SubstatementIndexingException(
-                "Cannot add " + namespace + " child with name " + id + ", a conflicting child already exists");
+            throw newIndexingException(id, namespace);
         }
+    }
+
+    private static @NonNull SubstatementIndexingException newIndexingException(final Object id,
+            final String namespace) {
+        return new SubstatementIndexingException(
+            "Cannot add " + namespace + " child with name " + id + ", a conflicting child already exists");
     }
 }

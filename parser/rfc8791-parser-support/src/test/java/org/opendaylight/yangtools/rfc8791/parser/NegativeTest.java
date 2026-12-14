@@ -8,10 +8,11 @@
 package org.opendaylight.yangtools.rfc8791.parser;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.opendaylight.yangtools.rfc8791.testlib.Assertions.assertThrowsSource;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.opendaylight.yangtools.yang.model.spi.meta.SubstatementIndexingException;
 
 /**
  * Tests for various negative outcomes.
@@ -55,7 +56,6 @@ class NegativeTest {
     }
 
     @Test
-    @Disabled("FIXME: implement conflict detection")
     void rejectSchemaTreeConflictBefore() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -68,11 +68,13 @@ class NegativeTest {
 
               sx:structure foo;
             }""");
-        assertEquals("", ex.getMessage());
+        assertEquals(
+            "Cannot add data tree child with name (bad)foo, a conflicting child already exists [at test 0:1:1]",
+            ex.getMessage());
+        assertInstanceOf(SubstatementIndexingException.class, ex.getCause());
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectSchemaTreeConflictAfter() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -85,11 +87,13 @@ class NegativeTest {
 
               container foo;
             }""");
-        assertEquals("", ex.getMessage());
+        assertEquals(
+            "Cannot add data tree child with name (bad)foo, a conflicting child already exists [at test 0:1:1]",
+            ex.getMessage());
+        assertInstanceOf(SubstatementIndexingException.class, ex.getCause());
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectSchemaTreeConflictUses() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -106,11 +110,13 @@ class NegativeTest {
 
               uses foo;
             }""");
-        assertEquals("", ex.getMessage());
+        assertEquals(
+            "Cannot add data tree child with name (bad)foo, a conflicting child already exists [at test 0:1:1]",
+            ex.getMessage());
+        assertInstanceOf(SubstatementIndexingException.class, ex.getCause());
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectDataTreeConflictBefore() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -125,11 +131,13 @@ class NegativeTest {
 
               sx:structure foo;
             }""");
-        assertEquals("", ex.getMessage());
+        assertEquals(
+            "Cannot add data tree child with name (bad)foo, a conflicting child already exists [at test 0:1:1]",
+            ex.getMessage());
+        assertInstanceOf(SubstatementIndexingException.class, ex.getCause());
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectDataTreeConflictAfter() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -144,11 +152,13 @@ class NegativeTest {
                 container foo;
               }
             }""");
-        assertEquals("", ex.getMessage());
+        assertEquals(
+            "Cannot add data tree child with name (bad)foo, a conflicting child already exists [at test 0:1:1]",
+            ex.getMessage());
+        assertInstanceOf(SubstatementIndexingException.class, ex.getCause());
     }
 
     @Test
-    @Disabled("FIXME: YANGTOOLS-1981: implement conflict detection")
     void rejectDataTreeConflictUses() {
         final var ex = assertThrowsSource("""
             module bad {
@@ -167,6 +177,9 @@ class NegativeTest {
 
               uses foo;
             }""");
-        assertEquals("", ex.getMessage());
+        assertEquals(
+            "Cannot add data tree child with name (bad)foo, a conflicting child already exists [at test 0:1:1]",
+            ex.getMessage());
+        assertInstanceOf(SubstatementIndexingException.class, ex.getCause());
     }
 }

@@ -31,6 +31,7 @@ public interface DataTreeAwareEffectiveStatement<A, D extends DeclaredStatement<
      *
      * @return All substatements participating on the {@code data tree}
      */
+    // FIXME: YANGTOOLS-1982: EffectiveDataNode
     @NonNull Collection<DataTreeEffectiveStatement<?>> dataTreeNodes();
 
     /**
@@ -40,6 +41,8 @@ public interface DataTreeAwareEffectiveStatement<A, D extends DeclaredStatement<
      * @return Data tree child, or empty
      * @throws NullPointerException if {@code qname} is {@code null}
      */
+    // FIXME: YANGTOOLS-1982: EffectiveDataNode
+    // FIXME: a singular dataTreeNode(QName) without optional?
     @NonNull Optional<DataTreeEffectiveStatement<?>> findDataTreeNode(@NonNull QName qname);
 
     /**
@@ -51,6 +54,7 @@ public interface DataTreeAwareEffectiveStatement<A, D extends DeclaredStatement<
      * @return Data tree child, or empty
      * @throws NullPointerException if any argument is {@code null}
      */
+    // FIXME: YANGTOOLS-1982: tie E to EffectiveDataNode somehow?
     default <E> @NonNull Optional<E> findDataTreeNode(final Class<E> type, final @NonNull QName qname) {
         return DefaultMethodHelpers.filterOptional(findDataTreeNode(qname), type);
     }
