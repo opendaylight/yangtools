@@ -26,7 +26,7 @@ abstract sealed class InterfaceTemplate<T extends @NonNull DataContainerArchetyp
         permits AugmentationTemplate, CaseObjectTemplate, ContainerObjectTemplate, DataRootTemplate,
                 EntryObjectTemplate, GroupingTemplate, InstanceNotificationTemplate, ItemObjectTemplate,
                 KeyedListNotificationTemplate, NotificationTemplate, NotificationBodyTemplate, RpcInputTemplate,
-                RpcOutputTemplate, YangDataTemplate {
+                RpcOutputTemplate, StructureTemplate, YangDataTemplate {
     // TODO: this should be lazily instantiated  and refcounted as it can be quite large and assuming one-time
     //       file generation, we can free this. builders acess this as well and there is no guarantee of order of
     //       rendering ... so this needs further analysis.
