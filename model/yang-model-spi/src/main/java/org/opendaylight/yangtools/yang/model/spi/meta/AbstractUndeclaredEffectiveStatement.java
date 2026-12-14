@@ -112,7 +112,7 @@ public abstract non-sealed class AbstractUndeclaredEffectiveStatement<A, D exten
         protected DefaultWithDataTree(final ImmutableList<? extends EffectiveStatement<?, ?>> substatements) {
             final Map<QName, SchemaTreeEffectiveStatement<?>> schema = createSchemaTreeNamespace(substatements);
             schemaTree = immutableNamespaceOf(schema);
-            dataTree = createDataTreeNamespace(schema.values(), schemaTree);
+            dataTree = createDataTreeNamespace(schema.values(), schemaTree, substatements);
             this.substatements = maskList(substatements);
         }
 
