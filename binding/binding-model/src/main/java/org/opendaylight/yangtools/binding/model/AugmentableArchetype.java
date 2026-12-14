@@ -16,6 +16,6 @@ import org.opendaylight.yangtools.binding.Augmentable;
 @Beta
 public sealed interface AugmentableArchetype extends DataContainerArchetype
     permits CaseObjectArchetype, ChildOfArchetype, DataContainerArchetype.OfNotification, RpcInputArchetype,
-            RpcOutputArchetype {
+            RpcOutputArchetype, StructureArchetype {
     // nothing else
 }
