@@ -11,13 +11,14 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.LeafSchemaNode;
 import org.opendaylight.yangtools.yang.model.api.meta.DataSchemaCompat;
+import org.opendaylight.yangtools.yang.model.api.meta.EffectiveDataNode.InSchemaTree;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 import org.opendaylight.yangtools.yang.model.api.meta.TypeDefinitionCompat;
 
 /**
  * Effective representation of a {@code leaf} statement.
  */
-public non-sealed interface LeafEffectiveStatement extends DataTreeEffectiveStatement<@NonNull LeafStatement>,
+public non-sealed interface LeafEffectiveStatement extends InSchemaTree<@NonNull LeafStatement>,
         DescriptionEffectiveStatement.OptionalIn<QName, @NonNull LeafStatement>,
         ReferenceEffectiveStatement.OptionalIn<QName, @NonNull LeafStatement>,
         TypeEffectiveStatement.MandatoryIn<QName, @NonNull LeafStatement>,

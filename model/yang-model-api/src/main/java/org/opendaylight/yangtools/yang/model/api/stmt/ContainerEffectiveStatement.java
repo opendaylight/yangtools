@@ -11,12 +11,13 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.ContainerSchemaNode;
 import org.opendaylight.yangtools.yang.model.api.meta.DataCompat;
+import org.opendaylight.yangtools.yang.model.api.meta.EffectiveDataNode.InSchemaTree;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementDefinition;
 
 /**
  * Effective representation of a {@code container} statement.
  */
-public non-sealed interface ContainerEffectiveStatement extends DataTreeEffectiveStatement<@NonNull ContainerStatement>,
+public non-sealed interface ContainerEffectiveStatement extends InSchemaTree<@NonNull ContainerStatement>,
         DataTreeAwareEffectiveStatement<QName, @NonNull ContainerStatement>,
         DescriptionEffectiveStatement.OptionalIn<QName, @NonNull ContainerStatement>,
         PresenceEffectiveStatement.OptionalIn<QName, @NonNull ContainerStatement>,
