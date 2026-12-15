@@ -18,11 +18,12 @@ import org.opendaylight.yangtools.concepts.Immutable;
 import org.opendaylight.yangtools.concepts.PrettyTree;
 import org.opendaylight.yangtools.concepts.PrettyTreeAware;
 import org.opendaylight.yangtools.yang.common.CanonicalValue;
+import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.QNameModule;
 
 @NonNullByDefault
 abstract sealed class NormalizedDataPrettyTree extends PrettyTree implements Immutable
-        permits NormalizedNodePrettyTree, NormalizedYangDataPrettyTree {
+        permits NormalizedNodePrettyTree, NormalizedYangDataPrettyTree, NormalizedStructurePrettyTree {
     @Override
     public final Appendable appendTo(final Appendable appendable, final int depth) throws IOException {
         if (depth < 0) {
@@ -36,8 +37,12 @@ abstract sealed class NormalizedDataPrettyTree extends PrettyTree implements Imm
 
     static final void appendNode(final Appendable sb, final int depth, final @Nullable QNameModule parent,
             final NormalizedNode node) throws IOException {
-        final var qname = node.name().getNodeType();
-        appendRaw(sb, depth, parent, qname.getModule(), qname.getLocalName(), node);
+        appendQualified(sb, depth, parent, node.name().getNodeType(), node);
+    }
+
+    static final void appendQualified(final Appendable sb, final int depth, final @Nullable QNameModule parent,
+            final QName name, final NormalizedData data) throws IOException {
+        appendRaw(sb, depth, parent, name.getModule(), name.getLocalName(), data);
     }
 
     static final void appendRaw(final Appendable sb, final int depth, final @Nullable QNameModule parent,
