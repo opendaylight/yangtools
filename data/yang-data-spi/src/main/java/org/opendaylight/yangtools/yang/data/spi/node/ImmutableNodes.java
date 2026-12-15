@@ -21,6 +21,7 @@ import org.opendaylight.yangtools.yang.data.api.schema.LeafNode;
 import org.opendaylight.yangtools.yang.data.api.schema.LeafSetEntryNode;
 import org.opendaylight.yangtools.yang.data.api.schema.MapEntryNode;
 import org.opendaylight.yangtools.yang.data.api.schema.NormalizedNode;
+import org.opendaylight.yangtools.yang.data.api.schema.NormalizedStructure;
 import org.opendaylight.yangtools.yang.data.api.schema.NormalizedYangData;
 import org.opendaylight.yangtools.yang.data.api.schema.SystemLeafSetNode;
 import org.opendaylight.yangtools.yang.data.api.schema.SystemMapNode;
@@ -31,6 +32,7 @@ import org.opendaylight.yangtools.yang.data.api.schema.UserMapNode;
 import org.opendaylight.yangtools.yang.data.spi.node.impl.ImmutableBuilderFactory;
 import org.opendaylight.yangtools.yang.data.spi.node.impl.ImmutableLeafNode;
 import org.opendaylight.yangtools.yang.data.spi.node.impl.ImmutableLeafSetEntryNode;
+import org.opendaylight.yangtools.yang.data.spi.node.impl.ImmutableStructureBuilderFactory;
 import org.opendaylight.yangtools.yang.data.spi.node.impl.ImmutableYangDataBuilderFactory;
 
 /**
@@ -38,6 +40,8 @@ import org.opendaylight.yangtools.yang.data.spi.node.impl.ImmutableYangDataBuild
  */
 public final class ImmutableNodes {
     private static final @NonNull ImmutableBuilderFactory BUILDER_FACTORY = new ImmutableBuilderFactory();
+    private static final @NonNull ImmutableStructureBuilderFactory STRUCTURE_BUILDER_FACTORY =
+        new ImmutableStructureBuilderFactory();
     private static final @NonNull ImmutableYangDataBuilderFactory YANG_DATA_BUILDER_FACTORY =
         new ImmutableYangDataBuilderFactory();
 
@@ -51,6 +55,16 @@ public final class ImmutableNodes {
     @NonNullByDefault
     public static NormalizedNode.BuilderFactory builderFactory() {
         return BUILDER_FACTORY;
+    }
+
+    /**
+     * {@return the {@link NormalizedStructure} used by this utility class}.
+     *
+     * @since 17.0.0
+     */
+    @NonNullByDefault
+    public static NormalizedStructure.BuilderFactory structureBuilderFactory() {
+        return STRUCTURE_BUILDER_FACTORY;
     }
 
     /**
