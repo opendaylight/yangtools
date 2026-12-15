@@ -7,7 +7,7 @@
  */
 package org.opendaylight.yangtools.yang.data.spi.node.impl;
 
-import org.opendaylight.yangtools.yang.data.api.schema.DataContainerNode;
+import org.opendaylight.yangtools.yang.data.api.schema.DataContainer;
 
 /**
  * Various utility methods for implementing NormalizedNode contracts.
@@ -17,7 +17,7 @@ final class ImmutableNormalizedNodeMethods {
         // Hidden on purpose
     }
 
-    static boolean bodyEquals(final DataContainerNode thisInstance, final DataContainerNode other) {
+    static boolean bodyEquals(final DataContainer thisInstance, final DataContainer other) {
         if (thisInstance.size() != other.size()) {
             return false;
         }
