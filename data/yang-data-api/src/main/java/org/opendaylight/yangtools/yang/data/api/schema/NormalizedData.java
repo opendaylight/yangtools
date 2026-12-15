@@ -13,8 +13,8 @@ import org.opendaylight.yangtools.yang.model.api.EffectiveModelContext;
 
 /**
  * A piece of data normalized to a particular {@link EffectiveModelContext}. We are making a distinction between
- * {@code data} and {@code metadata} attached to it. This interface captures the former, with two specializations:
- * {@link NormalizedNode} and {@link NormalizedYangData}.
+ * {@code data} and {@code metadata} attached to it. This interface captures the former, with three specializations:
+ * {@link NormalizedNode}, {@link NormalizedStructure} and {@link NormalizedYangData}.
  */
 public sealed interface NormalizedData permits NormalizedContainer, NormalizedNode {
     /**
