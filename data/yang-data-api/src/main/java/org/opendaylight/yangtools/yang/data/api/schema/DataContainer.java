@@ -17,7 +17,7 @@ import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdent
  */
 public sealed interface DataContainer
         extends DistinctContainer<NodeIdentifier, DataContainerChild>, OrderingAware.System
-        permits DataContainerNode, NormalizedYangData {
+        permits DataContainerNode, NormalizedStructure, NormalizedYangData {
     @Override
     int hashCode();
 
