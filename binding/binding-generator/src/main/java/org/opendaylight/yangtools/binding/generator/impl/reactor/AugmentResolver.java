@@ -10,7 +10,7 @@ package org.opendaylight.yangtools.binding.generator.impl.reactor;
 import java.util.ArrayDeque;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.concepts.Mutable;
-import org.opendaylight.yangtools.yang.model.api.stmt.AugmentEffectiveStatement;
+import org.opendaylight.yangtools.yang.model.api.stmt.SchemaTreeAwareEffectiveStatement;
 
 /**
  * Utility to resolve instantiated {@code augment} statements to their {@link AugmentGenerator} counterparts.
@@ -27,7 +27,7 @@ final class AugmentResolver implements Mutable {
         stack.pop();
     }
 
-    @NonNull AugmentGenerator getAugment(final AugmentEffectiveStatement statement) {
+    @NonNull AugmentationGenerator<?> getAugment(final SchemaTreeAwareEffectiveStatement<?, ?> statement) {
         for (var generator : stack) {
             final var found = generator.findAugmentByStatement(statement);
             if (found != null) {

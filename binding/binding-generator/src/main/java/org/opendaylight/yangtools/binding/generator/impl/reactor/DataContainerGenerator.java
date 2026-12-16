@@ -26,14 +26,13 @@ import org.opendaylight.yangtools.binding.model.TypeObjectArchetype;
 import org.opendaylight.yangtools.binding.runtime.api.CompositeRuntimeType;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
-import org.opendaylight.yangtools.yang.model.api.stmt.AugmentEffectiveStatement;
+import org.opendaylight.yangtools.yang.model.api.stmt.SchemaTreeAwareEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.SchemaTreeEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.UsesEffectiveStatement;
 
-
 public abstract sealed class DataContainerGenerator<S extends EffectiveStatement<?, ?>, R extends CompositeRuntimeType>
         extends CompositeGenerator<S, R>
-        permits AugmentGenerator, AugmentableGenerator, GroupingGenerator, ModuleGenerator, YangDataGenerator,
+        permits AugmentableGenerator, AugmentationGenerator, GroupingGenerator, ModuleGenerator, YangDataGenerator,
                 // FIXME: YANGTOOLS-1935: not this one
                 NotificationBodyGenerator,
                 // FIXME: YANGTOOLS-1934: not these two
@@ -43,7 +42,7 @@ public abstract sealed class DataContainerGenerator<S extends EffectiveStatement
      * incarnation. This list is an evolving entity until after we have finished linkage of original statements. It is
      * expected to be stable at the start of {@code step 2} in {@link GeneratorReactor#execute()}.
      */
-    private @NonNull List<AugmentGenerator> augments = List.of();
+    private @NonNull List<AugmentationGenerator<?>> augments = List.of();
 
     /**
      * List of {@code grouping} statements this statement references. This field is set once by
@@ -62,7 +61,7 @@ public abstract sealed class DataContainerGenerator<S extends EffectiveStatement
     }
 
     // FIXME: this should be part AugmentTargetGenerator
-    final @NonNull List<AugmentGenerator> augments() {
+    final @NonNull List<AugmentationGenerator<?>> augments() {
         return augments;
     }
 
@@ -202,7 +201,7 @@ public abstract sealed class DataContainerGenerator<S extends EffectiveStatement
     }
 
     @Override
-    final void addAugment(final AugmentGenerator augment) {
+    final void addAugment(final AugmentationGenerator<?> augment) {
         if (augments.isEmpty()) {
             augments = new ArrayList<>(2);
         }
@@ -210,7 +209,8 @@ public abstract sealed class DataContainerGenerator<S extends EffectiveStatement
     }
 
     @Override
-    final @Nullable AugmentGenerator findAugmentByStatement(final AugmentEffectiveStatement statement) {
+    final @Nullable AugmentationGenerator<?> findAugmentByStatement(
+            final SchemaTreeAwareEffectiveStatement<?, ?> statement) {
         for (var augment : augments) {
             if (augment.matchesInstantiated(statement)) {
                 return augment;
@@ -226,7 +226,7 @@ public abstract sealed class DataContainerGenerator<S extends EffectiveStatement
     }
 
     @Override
-    final @Nullable AugmentGenerator findAugmentForGenerator(final QName qname) {
+    final @Nullable AugmentationGenerator<?> findAugmentForGenerator(final QName qname) {
         for (var augment : augments) {
             final var gen = augment.findSchemaTreeGenerator(qname);
             if (gen != null) {

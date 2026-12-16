@@ -38,7 +38,7 @@ import org.opendaylight.yangtools.yang.common.QNameModule;
  */
 final class AugmentRequirement implements Mutable {
     private final @NonNull Set<QNameModule> squashNamespaces = new HashSet<>(4);
-    private final @NonNull AugmentGenerator augment;
+    private final @NonNull AugmentationGenerator<?> augment;
     private final @NonNull Iterator<QName> remaining;
 
     private @NonNull CompositeGenerator<?, ?> target;
@@ -46,10 +46,10 @@ final class AugmentRequirement implements Mutable {
     private QName qname;
 
     @NonNullByDefault
-    private AugmentRequirement(final AugmentGenerator augment, final CompositeGenerator<?, ?> target) {
+    private AugmentRequirement(final AugmentationGenerator<?> augment, final CompositeGenerator<?, ?> target) {
         this.augment = requireNonNull(augment);
         this.target = requireNonNull(target);
-        remaining = augment.statement().argument().getNodeIdentifiers().iterator();
+        remaining = augment.argumentAsQNames().iterator();
         qname = remaining.next();
     }
 
