@@ -16,12 +16,12 @@ import org.opendaylight.yangtools.binding.model.AugmentationArchetype;
 import org.opendaylight.yangtools.binding.model.GetterMethod;
 import org.opendaylight.yangtools.binding.model.TypeName;
 import org.opendaylight.yangtools.binding.model.TypeObjectArchetype;
-import org.opendaylight.yangtools.yang.model.api.stmt.AugmentEffectiveStatement;
+import org.opendaylight.yangtools.yang.model.api.stmt.SchemaTreeAwareEffectiveStatement;
 
 @NonNullByDefault
 public record AugmentationArchetype0N(
         TypeName name,
-        AugmentEffectiveStatement statement,
+        SchemaTreeAwareEffectiveStatement<?, ?> statement,
         TypeName targetName,
         List<GetterMethod> getters,
         List<TypeObjectArchetype<?>> typeObjects) implements AugmentationArchetype {
