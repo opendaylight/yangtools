@@ -36,7 +36,7 @@ updates:
           - "*"
   - package-ecosystem: "github-actions"
     directory: "/"
-    target-branch: "15.1.x"
+    target-branch: "16.2.x"
     schedule:
       interval: "weekly"
     commit-message:
