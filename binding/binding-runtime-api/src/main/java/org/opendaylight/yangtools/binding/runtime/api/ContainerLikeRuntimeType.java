@@ -14,7 +14,7 @@ import org.opendaylight.yangtools.yang.model.api.stmt.DataTreeAwareEffectiveStat
  * A {@link RuntimeType} associated with a statement with similar semantics as {@code container} statement.
  */
 public sealed interface ContainerLikeRuntimeType extends AugmentableRuntimeType, DataRuntimeType
-        permits ContainerRuntimeType, InputRuntimeType, OutputRuntimeType {
+        permits ContainerRuntimeType, InputRuntimeType, OutputRuntimeType, StructureRuntimeType {
     @Override
     DataTreeAwareEffectiveStatement<QName, ?> statement();
 }
