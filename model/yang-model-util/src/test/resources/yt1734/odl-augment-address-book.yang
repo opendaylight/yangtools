@@ -6,6 +6,14 @@ module odl-augment-address-book {
   import ietf-yang-structure-ext { prefix sx; }
   import odl-example-address-book { prefix exm; }
 
+  grouping with-nick {
+    leaf nick {
+      type leafref {
+        path ../first;
+      }
+    }
+  }
+
   sx:augment-structure "/exm:address-book/exm:address" {
     leaf county {
       type string;
@@ -15,5 +23,6 @@ module odl-augment-address-book {
       type string;
       description "Postal zipcode";
     }
+    uses with-nick;
   }
 }
