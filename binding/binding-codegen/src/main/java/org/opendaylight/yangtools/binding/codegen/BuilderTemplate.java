@@ -374,7 +374,7 @@ final class BuilderTemplate extends BaseTemplate {
      * Method is used to find out if given type implements any interface from uses.
      */
     @NonNullByDefault
-    private boolean hasImplementsFromUses(final DataContainerArchetype type) {
+    private static boolean hasImplementsFromUses(final DataContainerArchetype type) {
         // FIXME: narrow down?
         return getAllIfcs(type).stream().anyMatch(ifc -> !ifc.getters().isEmpty());
     }
