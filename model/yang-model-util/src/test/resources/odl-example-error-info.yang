@@ -1,0 +1,13 @@
+module odl-example-error-info {
+  yang-version 1.1;
+  namespace "urn:test:example.error.info";
+  prefix oeei;
+
+  import ietf-yang-structure-ext { prefix sx; }
+
+  sx:structure example-error-info {
+    leaf error-code {
+      type uint32;
+    }
+  }
+}
