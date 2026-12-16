@@ -45,7 +45,7 @@ final class ChoiceGenerator
         }
 
         @Override
-        void processAugment(final AugmentResolver resolver, final AugmentGenerator augment) {
+        void processAugment(final AugmentResolver resolver, final AugmentationGenerator<?> augment) {
             augment.fillRuntimeCasesIn(resolver, statement(), augmentedCases);
         }
 
