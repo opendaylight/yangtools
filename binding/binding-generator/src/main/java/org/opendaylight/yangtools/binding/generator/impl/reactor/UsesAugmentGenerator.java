@@ -13,8 +13,8 @@ import static java.util.Objects.requireNonNull;
 import com.google.common.base.VerifyException;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
+import org.opendaylight.yangtools.yang.model.api.meta.DeclaredStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.AugmentEffectiveStatement;
-import org.opendaylight.yangtools.yang.model.api.stmt.AugmentStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.SchemaTreeAwareEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.SchemaTreeEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.UsesEffectiveStatement;
@@ -57,11 +57,11 @@ final class UsesAugmentGenerator extends AugmentGenerator {
     }
 
     @Override
-    boolean matchesInstantiated(final AugmentEffectiveStatement statement) {
+    boolean matchesInstantiated(final SchemaTreeAwareEffectiveStatement<?, ?> statement) {
         return super.matchesInstantiated(statement) || declared(statement()).equals(declared(statement));
     }
 
-    private static AugmentStatement declared(final AugmentEffectiveStatement statement) {
+    private static DeclaredStatement<?> declared(final SchemaTreeAwareEffectiveStatement<?, ?> statement) {
         // We are generating Augmentation interfaces on declared model, hence this is accurate
         return statement.requireDeclared();
     }

@@ -82,7 +82,7 @@ abstract class CompositeRuntimeTypeBuilder<S extends EffectiveStatement<?, ?>, R
     }
 
     @NonNullByDefault
-    void processAugment(final AugmentResolver resolver, final AugmentGenerator augment) {
+    void processAugment(final AugmentResolver resolver, final AugmentationGenerator<?> augment) {
         augmentTypes.add(augment.runtimeTypeIn(resolver, statement));
     }
 
@@ -98,8 +98,11 @@ abstract class CompositeRuntimeTypeBuilder<S extends EffectiveStatement<?, ?>, R
         // those two we only generate things for 'module'.
         if (!(statement instanceof ModuleEffectiveStatement)) {
             for (var stmt : statement.effectiveSubstatements()) {
-                if (stmt instanceof AugmentEffectiveStatement augment) {
-                    processAugment(resolver, resolver.getAugment(augment));
+                switch (stmt) {
+                    case AugmentEffectiveStatement augment -> processAugment(resolver, resolver.getAugment(augment));
+                    default -> {
+                        // no-op
+                    }
                 }
             }
         }
@@ -133,9 +136,7 @@ abstract class CompositeRuntimeTypeBuilder<S extends EffectiveStatement<?, ?>, R
             if (child instanceof AbstractExplicitGenerator<?, ?> gen
                 && gen.statement() instanceof SchemaTreeEffectiveStatement<?> stmt
                 && localName.equals(stmt.argument().getLocalName())) {
-                @SuppressWarnings("unchecked")
-                final var ret = (AbstractExplicitGenerator<S, ?>) gen;
-                return ret;
+                return (AbstractExplicitGenerator<S, ?>) gen;
             }
         }
 

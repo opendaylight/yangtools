@@ -17,6 +17,7 @@ import org.eclipse.jdt.annotation.Nullable;
 import org.opendaylight.yangtools.binding.runtime.api.CompositeRuntimeType;
 import org.opendaylight.yangtools.binding.runtime.api.RuntimeType;
 import org.opendaylight.yangtools.rfc8040.model.api.YangDataEffectiveStatement;
+import org.opendaylight.yangtools.rfc8791.model.api.AugmentStructureEffectiveStatement;
 import org.opendaylight.yangtools.rfc8791.model.api.StructureEffectiveStatement;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.AddedByUsesAware;
@@ -39,6 +40,7 @@ import org.opendaylight.yangtools.yang.model.api.stmt.ListEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.NotificationEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.OutputEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.RpcEffectiveStatement;
+import org.opendaylight.yangtools.yang.model.api.stmt.SchemaTreeAwareEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.TypedefEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.UsesEffectiveStatement;
 import org.slf4j.Logger;
@@ -201,23 +203,24 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
     //        DataContainerGenerator)
 
     @NonNullByDefault
-    abstract void addAugment(AugmentGenerator augment);
+    abstract void addAugment(AugmentationGenerator<?> augment);
 
     /**
-     * Attempt to find an {@link AugmentGenerator} matching specified statement.
+     * Attempt to find an {@link AugmentationGenerator} matching specified statement.
      *
      * @param statement the statement
      * @return matching generator, or {@code null} if not found
      */
-    abstract @Nullable AugmentGenerator findAugmentByStatement(AugmentEffectiveStatement statement);
+    abstract @Nullable AugmentationGenerator<?> findAugmentByStatement(
+        SchemaTreeAwareEffectiveStatement<?, ?> statement);
 
     /**
-     * Attempt to find a child in a previously {@link #addAugment(AugmentGenerator) added} augment generator.
+     * Attempt to find a child in a previously {@link #addAugment(AugmentationGenerator) added} augment generator.
      *
      * @param qname the QName of the child being sought after
      * @return the {@link AugmentGenerator} containing the child, or {@code null} if no such generator exists
      */
-    abstract @Nullable AugmentGenerator findAugmentForGenerator(QName qname);
+    abstract @Nullable AugmentationGenerator<?> findAugmentForGenerator(QName qname);
 
     /**
      * Attempt to find a child in a {@code grouping} this generator uses.
@@ -339,6 +342,8 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
                         tmpAug.add(new ModuleAugmentGenerator(augment, module));
                     }
                 }
+                case AugmentStructureEffectiveStatement augmentStructure ->
+                    tmp.add(new AugmentStructureGenerator(augmentStructure, this));
                 case CaseEffectiveStatement cast -> tmp.add(new CaseGenerator(cast, this));
                 case ChoiceEffectiveStatement choice -> {
                     // FIXME: use isOriginalDeclaration() ?
