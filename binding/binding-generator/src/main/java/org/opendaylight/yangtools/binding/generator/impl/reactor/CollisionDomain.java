@@ -18,7 +18,7 @@ import java.util.List;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.binding.contract.Naming;
 import org.opendaylight.yangtools.yang.common.AbstractQName;
-import org.opendaylight.yangtools.yang.model.api.stmt.SchemaNodeIdentifier;
+import org.opendaylight.yangtools.yang.common.QName;
 
 final class CollisionDomain {
     abstract sealed class Member {
@@ -187,17 +187,17 @@ final class CollisionDomain {
     }
 
     private final class AugmentSecondary extends Secondary {
-        private final SchemaNodeIdentifier packageSuffix;
+        private final Iterable<QName> packageSuffix;
 
-        AugmentSecondary(final AugmentGenerator gen, final Member primary, final String classSuffix,
-                final SchemaNodeIdentifier packageSuffix) {
+        AugmentSecondary(final AugmentationGenerator<?> gen, final Member primary, final String classSuffix,
+                final Iterable<QName> packageSuffix) {
             super(gen, primary, classSuffix);
             this.packageSuffix = requireNonNull(packageSuffix);
         }
 
         @Override
         String computeCurrentPackage() {
-            final var it = packageSuffix.getNodeIdentifiers().iterator();
+            final var it = packageSuffix.iterator();
 
             final var sb = new StringBuilder()
                 .append(packageString(it.next()));
@@ -240,8 +240,8 @@ final class CollisionDomain {
             memberGen.statement().argument()));
     }
 
-    @NonNull Member addSecondary(final AugmentGenerator memberGen, final Member classPrimary,
-            final String classSuffix, final SchemaNodeIdentifier packageSuffix) {
+    @NonNull Member addSecondary(final AugmentationGenerator<?> memberGen, final Member classPrimary,
+            final String classSuffix, final Iterable<QName> packageSuffix) {
         return addMember(new AugmentSecondary(memberGen, classPrimary, classSuffix, packageSuffix));
     }
 
