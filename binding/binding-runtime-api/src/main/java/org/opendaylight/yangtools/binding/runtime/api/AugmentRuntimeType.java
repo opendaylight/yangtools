@@ -8,15 +8,25 @@
 package org.opendaylight.yangtools.binding.runtime.api;
 
 import org.opendaylight.yangtools.binding.model.AugmentationArchetype;
+import org.opendaylight.yangtools.rfc8791.model.api.AugmentStructureEffectiveStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.AugmentEffectiveStatement;
+import org.opendaylight.yangtools.yang.model.api.stmt.SchemaTreeAwareEffectiveStatement;
 
 /**
- * A {@link RuntimeType} associated with an {@code augment} statement.
+ * A {@link RuntimeType} associated with an {@code augment} or an {@code sx:augment-structure} statement.
  */
 public non-sealed interface AugmentRuntimeType extends CompositeRuntimeType, DataRuntimeType {
     @Override
     AugmentationArchetype javaType();
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Returned statement can be either an {@link AugmentEffectiveStatement} or
+     * an {@link AugmentStructureEffectiveStatement}.
+     *
+     * @see AugmentationArchetype#statement()
+     */
     @Override
-    AugmentEffectiveStatement statement();
+    SchemaTreeAwareEffectiveStatement<?, ?> statement();
 }
