@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a1e0b0_d548ce8e",
+        "filename": "data/yang-data-util/src/main/java/org/opendaylight/yangtools/yang/data/util/DataSchemaContextTree.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 649
+      },
+      "writtenOn": "2026-12-16T09:03:22Z",
+      "side": 1,
+      "message": "So I am not a big fan of this, as it really is a leak of XML/GSON codec API.\n\nThis is even more pronounced with the introduction of CaseContext -- which serves just that purpose and I cannot quite fathom why anyone would start parsing at a case. At any rate a CaseContext has no projection in yang.data.api, so it should not exist.\n\nPunting to 17.0.0.",
+      "range": {
+        "startLine": 264,
+        "startChar": 16,
+        "endLine": 264,
+        "endChar": 35
+      },
+      "revId": "aa323e376e85f0fa6a061c77dca66687db3a8901",
+      "serverId": "7fc14799-209e-464c-9743-7a06c2c21a81"
+    }
+  ]
+}
