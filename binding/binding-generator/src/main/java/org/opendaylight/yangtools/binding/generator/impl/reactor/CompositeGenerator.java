@@ -17,6 +17,7 @@ import org.eclipse.jdt.annotation.Nullable;
 import org.opendaylight.yangtools.binding.runtime.api.CompositeRuntimeType;
 import org.opendaylight.yangtools.binding.runtime.api.RuntimeType;
 import org.opendaylight.yangtools.rfc8040.model.api.YangDataEffectiveStatement;
+import org.opendaylight.yangtools.rfc8791.model.api.StructureEffectiveStatement;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.AddedByUsesAware;
 import org.opendaylight.yangtools.yang.model.api.CopyableNode;
@@ -403,6 +404,7 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
                         tmp.add(new RpcGenerator(rpc, module));
                     }
                 }
+                case StructureEffectiveStatement structure -> tmp.add(new StructureGenerator(structure, this));
                 case TypedefEffectiveStatement typedef -> tmp.add(new TypedefGenerator(typedef, this));
                 case UsesEffectiveStatement uses -> {
                     for (var usesSub : uses.effectiveSubstatements()) {
