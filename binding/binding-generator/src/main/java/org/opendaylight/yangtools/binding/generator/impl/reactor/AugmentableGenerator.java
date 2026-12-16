@@ -25,11 +25,6 @@ abstract sealed class AugmentableGenerator<S extends EffectiveStatement<?, ?>, R
         permits AbstractNotificationGenerator, CaseGenerator, ContainerGenerator, ListGenerator,
                 OperationContainerGenerator {
     @NonNullByDefault
-    AugmentableGenerator(final S statement) {
-        super(statement);
-    }
-
-    @NonNullByDefault
     AugmentableGenerator(final S statement, final CompositeGenerator<?, ?> parent) {
         super(statement, parent);
     }
