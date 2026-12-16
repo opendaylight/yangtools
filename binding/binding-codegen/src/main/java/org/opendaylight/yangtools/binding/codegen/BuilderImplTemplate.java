@@ -58,7 +58,6 @@ final class BuilderImplTemplate extends BaseTemplate {
         final var props = builder.props;
 
         final var implIface = importedName(targetType);
-        final var override = importedName(OVERRIDE);
         final var simpleName = typeName().simpleName();
         final var builderName = importedName(builder.typeName());
 
@@ -148,10 +147,11 @@ final class BuilderImplTemplate extends BaseTemplate {
             final var it = getters.iterator();
             while (true) {
                 final var getter = it.next();
+                final var override = importedName(OVERRIDE);
 
                 // getFoo()
                 bb
-                    .at().eol(importedName(OVERRIDE))
+                    .at().eol(override)
                     .str("public ").str(importedName(getter.type())).sp().str(getter.name()).str("()").oB()
                         .str("return ");
                 final var fieldName = getter.fieldName();
