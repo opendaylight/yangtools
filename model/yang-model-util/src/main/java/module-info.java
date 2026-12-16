@@ -15,6 +15,7 @@ module org.opendaylight.yangtools.yang.model.util {
     requires transitive org.opendaylight.yangtools.yang.model.spi;
     requires transitive org.opendaylight.yangtools.yang.xpath.api;
     requires transitive org.opendaylight.yangtools.rfc8040.model.api;
+    requires transitive org.opendaylight.yangtools.rfc8791.model.api;
     requires org.slf4j;
 
     // Annotations

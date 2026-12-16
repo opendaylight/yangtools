@@ -27,6 +27,7 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.Nullable;
 import org.opendaylight.yangtools.concepts.Mutable;
 import org.opendaylight.yangtools.rfc8040.model.api.YangDataEffectiveStatement;
+import org.opendaylight.yangtools.rfc8791.model.api.StructureEffectiveStatement;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.common.QNameModule;
 import org.opendaylight.yangtools.yang.common.UnresolvedQName.Qualified;
@@ -532,6 +533,36 @@ public final class SchemaInferenceStack implements Mutable, LeafrefResolver {
     }
 
     /**
+     * Lookup a {@code sx:structure} by its name and push it to the stack. May only be called when {#code isEmpty()}.
+     *
+     * @param name the structure name
+     * @return Resolved structure
+     * @throws NullPointerException if {@code name} is {@code null}
+     * @throws IllegalArgumentException if the corresponding structure cannot be found
+     * @since 17.0.0
+     */
+    public @NonNull StructureEffectiveStatement enterStructure(final QName name) {
+        if (!isEmpty()) {
+            throw new IllegalStateException("Cannot lookup structure in a non-empty stack");
+        }
+        final var dataName = requireNonNull(name);
+        final var namespace = name.getModule();
+        final var module = modelContext.getModuleStatements().get(namespace);
+        if (module == null) {
+            throw new IllegalArgumentException("Module for " + namespace + " not found");
+        }
+
+        final var ret = module.streamEffectiveSubstatements(StructureEffectiveStatement.class)
+            .filter(stmt -> dataName.equals(stmt.argument()))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException(
+                "structure " + dataName.getLocalName() + " not present in " + namespace));
+        deque.addLast(ret);
+        currentModule = module;
+        return ret;
+    }
+
+    /**
      * Lookup a {@code typedef} by its node identifier and push it to the stack.
      *
      * @param nodeIdentifier Node identifier of the typedef to enter
@@ -544,7 +575,8 @@ public final class SchemaInferenceStack implements Mutable, LeafrefResolver {
     }
 
     /**
-     * Lookup a {@code rc:yang-data} by the module namespace where it is defined and its template name.
+     * Lookup a {@code rc:yang-data} by the module namespace where it is defined and its template name.  May only be
+     * called when {#code isEmpty()}.
      *
      * @param name Template name
      * @return Resolved yang-data
