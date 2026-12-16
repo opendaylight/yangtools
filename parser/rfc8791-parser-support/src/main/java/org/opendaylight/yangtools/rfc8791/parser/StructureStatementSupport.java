@@ -103,27 +103,6 @@ public final class StructureStatementSupport
         }
         parent.putToNs(NAMESPACE, stmt.getArgument(), stmt, (prev, next) -> new SourceException(next,
             "Structure name collision: '%s' already declared at %s", next.getArgument(), prev.sourceReference()));
-
-        // FIXME: YANGTOOLS-1981: as per https://www.rfc-editor.org/info/rfc8791/#section-2:
-        //
-        //        The data structures are considered to be
-        //        in the same identifier namespace as defined in Section 6.2.1 of
-        //        [RFC7950].  In particular, the seventh bullet states:
-        //
-        //        |  All leafs, leaf-lists, lists, containers, choices, rpcs, actions,
-        //        |  notifications, anydatas, and anyxmls defined (directly or through
-        //        |  a "uses" statement) within a parent node or at the top level of
-        //        |  the module or its submodules share the same identifier namespace.
-        //
-        //        This means that data structures defined with the "structure"
-        //        statement cannot have the same name as sibling nodes from regular
-        //        YANG data definition statements or other "structure" statements in
-        //        the same YANG module.
-
-        // That is absolutely a gem:
-        // - so a structure name is QName
-        // - that QName IS part of the data tree
-        // - that QName IS NOT a part of the schema tree
     }
 
     @Override
