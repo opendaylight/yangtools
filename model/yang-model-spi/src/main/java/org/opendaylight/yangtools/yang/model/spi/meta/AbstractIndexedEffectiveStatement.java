@@ -113,41 +113,50 @@ abstract sealed class AbstractIndexedEffectiveStatement<A, D extends DeclaredSta
 
     protected static @NonNull HashMap<QName, TypedefEffectiveStatement> createTypedefNamespace(
             final Collection<? extends EffectiveStatement<?, ?>> substatements) {
-        final HashMap<QName, TypedefEffectiveStatement> typedefs = new HashMap<>();
-
-        substatements.stream().filter(TypedefEffectiveStatement.class::isInstance)
-            .forEach(child -> putChild(typedefs, (TypedefEffectiveStatement) child, "typedef"));
-
+        final var typedefs = new HashMap<QName, TypedefEffectiveStatement>();
+        for (var child : substatements) {
+            if (child instanceof TypedefEffectiveStatement typedefChild) {
+                putChild(typedefs, typedefChild, "typedef");
+            }
+        }
         return typedefs;
     }
 
     private static boolean indexDataTree(final Map<QName, DataTreeEffectiveStatement<?>> map,
             final EffectiveStatement<?, ?> stmt) {
-        if (stmt instanceof DataTreeEffectiveStatement) {
-            putChild(map, (DataTreeEffectiveStatement<?>) stmt, "data tree");
-            return true;
-        } else if (stmt instanceof ChoiceEffectiveStatement) {
-            // For choice statements go through all their cases and fetch their data children
-            for (EffectiveStatement<?, ?> choiceChild : stmt.effectiveSubstatements()) {
-                if (choiceChild instanceof CaseEffectiveStatement) {
-                    for (EffectiveStatement<?, ?> caseChild : choiceChild.effectiveSubstatements()) {
-                        indexDataTree(map, caseChild);
+        return switch (stmt) {
+            case CaseEffectiveStatement caseStmt -> {
+                // For case statements go through all their statements
+                for (var child : stmt.effectiveSubstatements()) {
+                    indexDataTree(map, child);
+                }
+                // FIXME: accurate result, as a case may be empty
+                yield false;
+            }
+            case ChoiceEffectiveStatement choiceStmt -> {
+                // For choice statements go through all their cases and fetch their data children
+                for (var choiceChild : choiceStmt.effectiveSubstatements()) {
+                    if (choiceChild instanceof CaseEffectiveStatement choiceCase) {
+                        for (var caseChild : choiceCase.effectiveSubstatements()) {
+                            indexDataTree(map, caseChild);
+                        }
                     }
                 }
+                // FIXME: accurate result, as choice/case hierarchy can be empty
+                yield false;
             }
-        } else if (stmt instanceof CaseEffectiveStatement) {
-            // For case statements go through all their statements
-            for (EffectiveStatement<?, ?> child : stmt.effectiveSubstatements()) {
-                indexDataTree(map, child);
+            case DataTreeEffectiveStatement<?> dataTreeStmt -> {
+                putChild(map, dataTreeStmt, "data tree");
+                yield true;
             }
-        }
-        return false;
+            default -> false;
+        };
     }
 
     private static <A, E extends EffectiveStatement<A, ?>> void putChild(final Map<A, E> map, final E child,
             final String namespace) {
-        final A id = child.argument();
-        final E prev = map.putIfAbsent(id, child);
+        final var id = child.argument();
+        final var prev = map.putIfAbsent(id, child);
         if (prev != null) {
             throw newIndexingException(id, namespace);
         }
