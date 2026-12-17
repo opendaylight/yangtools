@@ -20,7 +20,7 @@ import org.opendaylight.yangtools.binding.data.codec.api.BindingNormalizedNodeSe
 
 class YT1967Test extends AbstractBindingCodecTest {
     @Test
-    void testToNormalized() throws Exception {
+    void testToNormalized() {
         final var baz = new BazBuilder()
             .setFoo(new FooBuilder()
                 .setChoice(new BarCaseBuilder()
