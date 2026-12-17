@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af08114_5e818699",
+        "filename": "model/yang-model-export/src/main/java/org/opendaylight/yangtools/yang/model/export/YangTextSnippetReader.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 649
+      },
+      "writtenOn": "2026-12-17T12:26:55Z",
+      "side": 1,
+      "message": "to read",
+      "range": {
+        "startLine": 92,
+        "startChar": 42,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "3d8d7456c6e7ff6f1060bd8113a82fca28122dc4",
+      "serverId": "7fc14799-209e-464c-9743-7a06c2c21a81"
+    }
+  ]
+}
