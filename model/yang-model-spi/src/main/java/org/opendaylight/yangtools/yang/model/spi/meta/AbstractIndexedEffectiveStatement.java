@@ -55,8 +55,7 @@ abstract sealed class AbstractIndexedEffectiveStatement<A, D extends DeclaredSta
      * @return Index of the schema tree as a mutable Map
      * @throws NullPointerException if {@code substatements} is null
      */
-    // FIXME: consider making this package-private and final
-    protected static @NonNull Map<QName, SchemaTreeEffectiveStatement<?>> createSchemaTreeNamespace(
+    static final @NonNull Map<QName, SchemaTreeEffectiveStatement<?>> createSchemaTreeNamespace(
             final Collection<? extends EffectiveStatement<?, ?>> substatements) {
         final var schemaChildren = new LinkedHashMap<QName, SchemaTreeEffectiveStatement<?>>();
         for (var child : substatements) {
@@ -67,17 +66,7 @@ abstract sealed class AbstractIndexedEffectiveStatement<A, D extends DeclaredSta
         return schemaChildren;
     }
 
-    // FIXME: 17.0.0: remove this method
-    @Deprecated(since = "16.2.0", forRemoval = true)
-    protected static @NonNull Map<QName, DataTreeEffectiveStatement<?>> createDataTreeNamespace(
-            final Collection<SchemaTreeEffectiveStatement<?>> schemaTreeStatements,
-            // Note: this dance is needed to not retain ImmutableMap$Values
-            final Map<QName, SchemaTreeEffectiveStatement<?>> schemaTreeNamespace) {
-        return createDataTreeNamespace(schemaTreeStatements, schemaTreeNamespace, List.of());
-    }
-
-    // FIXME: consider making this package-private
-    protected static final @NonNull Map<QName, DataTreeEffectiveStatement<?>> createDataTreeNamespace(
+    static final @NonNull Map<QName, DataTreeEffectiveStatement<?>> createDataTreeNamespace(
             final Collection<SchemaTreeEffectiveStatement<?>> schemaTreeStatements,
             // Note: this dance is needed to not retain ImmutableMap$Values
             final Map<QName, SchemaTreeEffectiveStatement<?>> schemaTreeNamespace,
