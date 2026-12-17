@@ -30,7 +30,6 @@ import org.opendaylight.yangtools.yang.model.api.SchemaContext;
 import org.opendaylight.yangtools.yang.test.util.YangParserTestUtils;
 
 class InstanceIdToNodesTest {
-
     private static final String NS = "urn:opendaylight:params:xml:ns:yang:controller:md:sal:normalization:test";
     private static final String REVISION = "2014-03-13";
     private static final QName ID = QName.create(NS, REVISION, "id");
@@ -77,9 +76,9 @@ class InstanceIdToNodesTest {
     void testLeafList() {
         assertEquals(ImmutableNodes.newContainerBuilder()
             .withNodeIdentifier(rootContainer)
-            .withChild(Builders.<String>orderedLeafSetBuilder()
+            .withChild(ImmutableNodes.<String>newUserLeafSetBuilder()
                 .withNodeIdentifier(leafList)
-                .withChild(Builders.<String>leafSetEntryBuilder()
+                .withChild(ImmutableNodes.<String>newLeafSetEntryBuilder()
                     .withNodeIdentifier(leafListWithValue)
                     .withValue(leafListWithValue.getValue())
                     .build())
