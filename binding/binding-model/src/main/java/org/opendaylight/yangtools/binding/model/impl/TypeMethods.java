@@ -30,6 +30,7 @@ import org.opendaylight.yangtools.binding.model.UnionTypeObjectArchetype;
 import org.opendaylight.yangtools.binding.model.api.ConcreteType;
 import org.opendaylight.yangtools.binding.model.api.ParameterizedType;
 import org.opendaylight.yangtools.binding.model.api.RestrictedType;
+import org.opendaylight.yangtools.binding.model.api.ReturnTypeCompat;
 
 /**
  * Utility methods for {@link Type} implementations.
@@ -84,7 +85,7 @@ public final class TypeMethods {
      */
     @NonNullByDefault
     @SuppressWarnings("removal")
-    public static String toString(final ParameterizedType self) {
+    public static String toString(final ReturnTypeCompat self) {
         final var helper = MoreObjects.toStringHelper(ParameterizedType.class).add("name", self.name());
         final var arguments = self.getActualTypeArguments();
         if (!arguments.isEmpty()) {
