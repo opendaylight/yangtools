@@ -171,7 +171,6 @@ public final class DataSchemaContextTree {
     public DataSchemaContext.@Nullable Composite childYangData(final @NonNull YangDataName name) {
         final var existing = yangData.get(requireNonNull(name));
         return existing != null ? existing : loadYangData(name);
-
     }
 
     // Split out to aid inlining
