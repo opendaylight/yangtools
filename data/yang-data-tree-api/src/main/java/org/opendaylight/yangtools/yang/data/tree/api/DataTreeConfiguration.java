@@ -208,7 +208,7 @@ public final class DataTreeConfiguration implements Immutable {
             .toString();
     }
 
-    public static class Builder implements Mutable {
+    public static final class Builder implements Mutable {
         private final TreeType treeType;
 
         private YangInstanceIdentifier rootPath = YangInstanceIdentifier.of();
@@ -217,8 +217,7 @@ public final class DataTreeConfiguration implements Immutable {
         private boolean trackVersionInfo;
         private boolean recursiveWriteValidation;
 
-        @Deprecated(since = "14.0.14", forRemoval = true)
-        public Builder(final TreeType treeType) {
+        private Builder(final TreeType treeType) {
             this.treeType = requireNonNull(treeType);
             recursiveWriteValidation = treeType == TreeType.CONFIGURATION;
         }
