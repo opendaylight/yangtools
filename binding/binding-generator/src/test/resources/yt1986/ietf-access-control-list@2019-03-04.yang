@@ -1,0 +1,293 @@
+module ietf-access-control-list {
+  yang-version 1.1;
+  namespace "urn:ietf:params:xml:ns:yang:ietf-access-control-list";
+  prefix acl;
+
+  import ietf-yang-types {
+    prefix yang;
+  }
+
+  import ietf-packet-fields {
+    prefix pf;
+  }
+
+  identity forwarding-action;
+
+  identity accept {
+    base forwarding-action;
+  }
+
+  identity drop {
+    base forwarding-action;
+  }
+
+  identity reject {
+    base forwarding-action;
+  }
+
+  identity log-action;
+
+  identity log-syslog {
+    base log-action;
+  }
+  identity log-none {
+    base log-action;
+  }
+
+  identity acl-base;
+
+  identity ipv4-acl-type {
+    base acl:acl-base;
+    if-feature "ipv4";
+  }
+
+  identity ipv6-acl-type {
+    base acl:acl-base;
+    if-feature "ipv6";
+  }
+
+  identity eth-acl-type {
+    base acl:acl-base;
+    if-feature "eth";
+  }
+
+  identity mixed-eth-ipv4-acl-type {
+    base acl:eth-acl-type;
+    base acl:ipv4-acl-type;
+    if-feature "mixed-eth-ipv4";
+  }
+
+  identity mixed-eth-ipv6-acl-type {
+    base acl:eth-acl-type;
+    base acl:ipv6-acl-type;
+    if-feature "mixed-eth-ipv6";
+  }
+
+  identity mixed-eth-ipv4-ipv6-acl-type {
+    base acl:eth-acl-type;
+    base acl:ipv4-acl-type;
+    base acl:ipv6-acl-type;
+    if-feature "mixed-eth-ipv4-ipv6";
+  }
+
+  feature match-on-eth;
+
+  feature match-on-ipv4;
+
+  feature match-on-ipv6;
+
+  feature match-on-tcp;
+
+  feature match-on-udp;
+
+  feature match-on-icmp;
+
+  feature eth {
+    if-feature "match-on-eth";
+  }
+
+  feature ipv4 {
+    if-feature "match-on-ipv4";
+  }
+
+  feature ipv6 {
+    if-feature "match-on-ipv6";
+  }
+
+  feature mixed-eth-ipv4 {
+    if-feature "match-on-eth and match-on-ipv4";
+  }
+  feature mixed-eth-ipv6 {
+    if-feature "match-on-eth and match-on-ipv6";
+  }
+
+  feature mixed-eth-ipv4-ipv6 {
+    if-feature
+      "match-on-eth and match-on-ipv4
+       and match-on-ipv6";
+  }
+
+  feature interface-stats;
+
+  feature acl-aggregate-stats;
+
+  feature interface-attachment;
+
+  typedef acl-type {
+    type identityref {
+      base acl-base;
+    }
+  }
+
+  grouping acl-counters {
+    leaf matched-packets {
+      type yang:counter64;
+      config false;
+    }
+
+    leaf matched-octets {
+      type yang:counter64;
+      config false;
+    }
+  }
+
+  container acls {
+    list acl {
+      key "name";
+      leaf name {
+        type string {
+          length "1..64";
+        }
+      }
+      leaf type {
+        type acl-type;
+      }
+      container aces {
+        list ace {
+          key "name";
+          ordered-by user;
+          leaf name {
+            type string {
+              length "1..64";
+            }
+          }
+          container matches {
+            choice l2 {
+              container eth {
+                when "derived-from-or-self(/acls/acl/type, "
+                   + "'acl:eth-acl-type')";
+                if-feature "match-on-eth";
+                uses pf:acl-eth-header-fields;
+              }
+            }
+
+            choice l3 {
+              container ipv4 {
+                when "derived-from-or-self(/acls/acl/type, "
+                   + "'acl:ipv4-acl-type')";
+                if-feature "match-on-ipv4";
+                uses pf:acl-ip-header-fields;
+                uses pf:acl-ipv4-header-fields;
+              }
+
+              container ipv6 {
+                when "derived-from-or-self(/acls/acl/type, "
+                   + "'acl:ipv6-acl-type')";
+                if-feature "match-on-ipv6";
+                uses pf:acl-ip-header-fields;
+                uses pf:acl-ipv6-header-fields;
+              }
+            }
+            choice l4 {
+              container tcp {
+                if-feature "match-on-tcp";
+                uses pf:acl-tcp-header-fields;
+                container source-port {
+                  choice source-port {
+                    case range-or-operator {
+                      uses pf:port-range-or-operator;
+                    }
+                  }
+                }
+                container destination-port {
+                  choice destination-port {
+                    case range-or-operator {
+                      uses pf:port-range-or-operator;
+                    }
+                  }
+                }
+              }
+
+              container udp {
+                if-feature "match-on-udp";
+                uses pf:acl-udp-header-fields;
+                container source-port {
+                  choice source-port {
+                    case range-or-operator {
+                      uses pf:port-range-or-operator;
+                    }
+                  }
+                }
+                container destination-port {
+                  choice destination-port {
+                    case range-or-operator {
+                      uses pf:port-range-or-operator;
+                    }
+                  }
+                }
+              }
+
+              container icmp {
+                if-feature "match-on-icmp";
+                uses pf:acl-icmp-header-fields;
+              }
+            }
+          }
+
+          container actions {
+            leaf forwarding {
+              type identityref {
+                base forwarding-action;
+              }
+              mandatory true;
+            }
+
+            leaf logging {
+              type identityref {
+                base log-action;
+              }
+              default "log-none";
+            }
+          }
+          container statistics {
+            if-feature "acl-aggregate-stats";
+            config false;
+            uses acl-counters;
+          }
+        }
+      }
+    }
+    container attachment-points {
+      grouping interface-acl {
+        container acl-sets {
+          list acl-set {
+            key "name";
+            ordered-by user;
+            leaf name {
+              type leafref {
+                path "/acls/acl/name";
+              }
+            }
+            list ace-statistics {
+              if-feature "interface-stats";
+              key "name";
+              config false;
+              leaf name {
+                type leafref {
+                  path "/acls/acl/aces/ace/name";
+                }
+              }
+              uses acl-counters;
+            }
+          }
+        }
+      }
+
+      list interface {
+        if-feature "interface-attachment";
+        key "interface-id";
+
+        leaf interface-id {
+          type string;
+        }
+
+        container ingress {
+          uses interface-acl;
+        }
+        container egress {
+          uses interface-acl;
+        }
+      }
+    }
+  }
+}

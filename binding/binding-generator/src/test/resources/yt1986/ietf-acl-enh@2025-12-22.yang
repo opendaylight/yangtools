@@ -1,0 +1,654 @@
+module ietf-acl-enh {
+  yang-version 1.1;
+  namespace "urn:ietf:params:xml:ns:yang:ietf-acl-enh";
+  prefix acl-enh;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+  import ietf-access-control-list {
+    prefix acl;
+  }
+  import ietf-packet-fields {
+    prefix packet-fields;
+  }
+
+  feature match-on-payload;
+
+  feature match-on-vlan-filter;
+
+  feature match-on-isid-filter;
+
+  feature match-on-alias;
+
+  feature match-on-mpls;
+
+  identity offset-type;
+
+  identity layer2 {
+    base offset-type;
+  }
+
+  identity layer3 {
+    base offset-type;
+  }
+
+  identity layer4 {
+    base offset-type;
+  }
+
+  identity payload {
+    base offset-type;
+  }
+
+  identity tcp-flag;
+
+  identity ack {
+    base tcp-flag;
+  }
+
+  identity syn {
+    base tcp-flag;
+  }
+
+  identity fin {
+    base tcp-flag;
+  }
+
+  identity urg {
+    base tcp-flag;
+  }
+
+  identity psh {
+    base tcp-flag;
+  }
+
+  identity rst {
+    base tcp-flag;
+  }
+
+  identity ece {
+    base tcp-flag;
+  }
+
+  identity cwr {
+    base tcp-flag;
+  }
+
+  identity ae {
+    base tcp-flag;
+  }
+
+  identity mpls-acl-type {
+    base acl:acl-base;
+  }
+
+  identity label-position;
+
+  identity top {
+    base label-position;
+  }
+
+  identity bottom {
+    base label-position;
+  }
+
+  identity log-types;
+
+  identity local-log {
+    base log-types;
+  }
+
+  identity counter-type;
+
+  identity counter-name {
+    base counter-type;
+  }
+
+  typedef operator {
+    type bits {
+      bit not {
+        position 0;
+      }
+      bit match {
+        position 1;
+      }
+      bit any {
+        position 2;
+      }
+    }
+  }
+
+  typedef fragment-type {
+    type bits {
+      bit df {
+        position 0;
+      }
+      bit isf {
+        position 1;
+      }
+      bit ff {
+        position 2;
+      }
+      bit lf {
+        position 3;
+      }
+    }
+  }
+
+  typedef ipv4-prefix-set-ref {
+    type leafref {
+      path "/acl:acls/acl-enh:defined-sets/acl-enh:ipv4-prefix-sets"
+         + "/acl-enh:prefix-set/acl-enh:name";
+    }
+  }
+
+  typedef ipv6-prefix-set-ref {
+    type leafref {
+      path "/acl:acls/acl-enh:defined-sets/acl-enh:ipv6-prefix-sets"
+         + "/acl-enh:prefix-set/acl-enh:name";
+    }
+  }
+
+  typedef port-set-ref {
+    type leafref {
+      path "/acl:acls/acl-enh:defined-sets/acl-enh:port-sets"
+         + "/acl-enh:port-set/acl-enh:name";
+    }
+  }
+
+  typedef protocol-set-ref {
+    type leafref {
+      path "/acl:acls/acl-enh:defined-sets/acl-enh:protocol-sets"
+         + "/acl-enh:protocol-set/acl-enh:name";
+    }
+  }
+
+  typedef icmpv4-type-set-ref {
+    type leafref {
+      path "/acl:acls/acl-enh:defined-sets/acl-enh:icmpv4-type-sets"
+         + "/acl-enh:set/acl-enh:name";
+    }
+  }
+
+  typedef icmpv6-type-set-ref {
+    type leafref {
+      path "/acl:acls/acl-enh:defined-sets/acl-enh:icmpv6-type-sets"
+         + "/acl-enh:set/acl-enh:name";
+    }
+  }
+
+  typedef alias-ref {
+    type leafref {
+      path "/acl:acls/acl-enh:defined-sets/acl-enh:aliases"
+         + "/acl-enh:alias/acl-enh:name";
+    }
+  }
+
+  grouping tcp-flags {
+    leaf operator {
+      type operator;
+    }
+    choice mode {
+      case explicit {
+        leaf-list explicit-tcp-flag {
+          type identityref {
+            base acl-enh:tcp-flag;
+          }
+        }
+      }
+      case builtin {
+        leaf bitmask {
+          type uint16;
+        }
+      }
+    }
+  }
+
+  grouping fragment-fields {
+    leaf operator {
+      type operator;
+      default "match";
+    }
+    leaf type {
+      type fragment-type;
+    }
+  }
+
+  grouping mpls-match-parameters-config {
+    leaf traffic-class {
+      type uint8 {
+        range "0..7";
+      }
+    }
+    leaf label-position {
+      type identityref {
+        base acl-enh:label-position;
+      }
+    }
+    leaf upper-label-range {
+      type uint32;
+    }
+    leaf lower-label-range {
+      type uint32;
+    }
+    leaf label-block-name {
+      type string;
+    }
+    leaf ttl-value {
+      type uint8;
+    }
+  }
+
+  grouping payload-match {
+    leaf offset {
+      type identityref {
+        base acl-enh:offset-type;
+      }
+    }
+    leaf length {
+      type uint16;
+      units "bytes";
+    }
+    leaf operator {
+      type operator;
+      default "match";
+    }
+    leaf pattern {
+      type binary;
+    }
+  }
+
+  grouping alias {
+    leaf-list vlan {
+      type uint16;
+    }
+    leaf-list prefix {
+      type inet:ip-prefix;
+    }
+    list port-range {
+      key "lower-port";
+      leaf lower-port {
+        type inet:port-number;
+        mandatory true;
+      }
+      leaf upper-port {
+        type inet:port-number;
+        must '. >= ../lower-port' {
+          error-message
+            "The upper-port number must be greater than
+             or equal to the lower-port number.";
+        }
+      }
+    }
+    leaf-list protocol {
+      type uint8;
+    }
+    leaf-list fqdn {
+      type inet:domain-name;
+    }
+    leaf-list uri {
+      type inet:uri;
+    }
+  }
+
+  grouping icmpv4-header-fields {
+    leaf type {
+      type uint8;
+    }
+    leaf code {
+      type uint8;
+    }
+    leaf rest-of-header {
+      type binary;
+    }
+  }
+
+  grouping icmpv6-header-fields {
+    leaf type {
+      type uint8;
+    }
+    leaf code {
+      type uint8;
+    }
+    leaf rest-of-header {
+      type binary;
+    }
+  }
+
+  grouping acl-complementary-actions {
+    container log-action {
+      leaf log-type {
+        type identityref {
+          base acl-enh:log-types;
+        }
+      }
+      leaf log-id {
+        when "derived-from-or-self(../log-type, "
+           + "'acl-enh:local-log')" {
+        }
+        type string;
+      }
+    }
+    container counter-action {
+      leaf counter-type {
+        type identityref {
+          base acl-enh:counter-type;
+        }
+      }
+      leaf-list counter-name {
+        when "derived-from-or-self(../counter-type, "
+           + "'acl-enh:counter-name')" {
+        }
+        type string;
+      }
+    }
+  }
+
+  grouping ipv4-prefix-sets {
+    list prefix-set {
+      key "name";
+      leaf name {
+        type string;
+      }
+      leaf description {
+        type string;
+      }
+      leaf-list prefix {
+        type inet:ipv4-prefix;
+      }
+    }
+  }
+
+  grouping ipv6-prefix-sets {
+    list prefix-set {
+      key "name";
+      leaf name {
+        type string;
+      }
+      leaf description {
+        type string;
+      }
+      leaf-list prefix {
+        type inet:ipv6-prefix;
+      }
+    }
+  }
+
+  grouping port-sets {
+    list port-set {
+      key "name";
+      leaf name {
+        type string;
+      }
+      list port {
+        key "id";
+        leaf id {
+          type string;
+        }
+        choice port {
+          container port-range-or-operator {
+            uses packet-fields:port-range-or-operator;
+          }
+        }
+      }
+    }
+  }
+
+  grouping protocol-sets {
+    list protocol-set {
+      key "name";
+      leaf name {
+        type string;
+      }
+      leaf-list protocol {
+        type union {
+          type uint8;
+          type string;
+        }
+      }
+    }
+  }
+
+  grouping icmpv4-type-sets {
+    list set {
+      key "name";
+      leaf name {
+        type string;
+      }
+      list icmpv4-type {
+        key "type";
+        uses icmpv4-header-fields;
+      }
+    }
+  }
+
+  grouping icmpv6-type-sets {
+    list set {
+      key "name";
+      leaf name {
+        type string;
+      }
+      list icmpv6-type {
+        key "type";
+        uses icmpv6-header-fields;
+      }
+    }
+  }
+
+  grouping aliases {
+    list alias {
+      key "name";
+      leaf name {
+        type string;
+      }
+      uses alias;
+    }
+  }
+
+  grouping defined-sets {
+    container ipv4-prefix-sets {
+      uses ipv4-prefix-sets;
+    }
+    container ipv6-prefix-sets {
+      uses ipv6-prefix-sets;
+    }
+    container port-sets {
+      uses port-sets;
+    }
+    container protocol-sets {
+      uses protocol-sets;
+    }
+    container icmpv4-type-sets {
+      uses icmpv4-type-sets;
+    }
+    container icmpv6-type-sets {
+      uses icmpv6-type-sets;
+    }
+    container aliases {
+      uses aliases;
+    }
+  }
+
+  augment "/acl:acls" {
+    container defined-sets {
+      uses defined-sets;
+    }
+  }
+
+  augment "/acl:acls/acl:acl/acl:aces/acl:ace"
+        + "/acl:matches" {
+    choice payload {
+      container pattern {
+        if-feature "match-on-payload";
+        uses payload-match;
+      }
+    }
+    choice alias {
+      leaf-list alias-name {
+        type alias-ref;
+      }
+    }
+    choice mpls {
+      container mpls-values {
+        if-feature "match-on-mpls";
+        uses mpls-match-parameters-config;
+      }
+    }
+  }
+
+  augment "/acl:acls/acl:acl/acl:aces"
+        + "/acl:ace/acl:matches/acl:l2" {
+    container vlan-filter {
+      if-feature "match-on-vlan-filter";
+      leaf frame-type {
+        type string;
+      }
+      choice vlan-type {
+        case range {
+          leaf lower-vlan {
+            type uint16;
+            must '. <= ../upper-vlan' {
+              error-message
+                "The lower-vlan must be less than or equal to
+                 the upper-vlan.";
+            }
+            mandatory true;
+          }
+          leaf upper-vlan {
+            type uint16;
+            mandatory true;
+          }
+        }
+        case operator {
+          leaf operator {
+            type packet-fields:operator;
+            default "eq";
+          }
+          leaf-list vlan {
+            type uint16;
+          }
+        }
+      }
+    }
+    container isid-filter {
+      if-feature "match-on-isid-filter";
+      choice isid-type {
+        case range {
+          leaf lower-isid {
+            type uint16;
+            must '. <= ../upper-isid' {
+              error-message
+                "The lower-isid must be less than or equal to
+                 the upper-isid.";
+            }
+            mandatory true;
+          }
+          leaf upper-isid {
+            type uint16;
+            mandatory true;
+          }
+        }
+        case operator {
+          leaf operator {
+            type packet-fields:operator;
+            default "eq";
+          }
+          leaf-list isid {
+            type uint16;
+          }
+        }
+      }
+    }
+  }
+
+  augment "/acl:acls/acl:acl/acl:aces"
+        + "/acl:ace/acl:matches/acl:l3/acl:ipv4/acl:ipv4" {
+    container ipv4-fragment {
+      must 'not(../acl:flags)' {
+        error-message
+          "Either flags or fragment should be provided, but not
+           both.";
+      }
+      uses fragment-fields;
+    }
+    leaf source-ipv4-prefix-list {
+      type ipv4-prefix-set-ref;
+    }
+    leaf destination-ipv4-prefix-list {
+      type ipv4-prefix-set-ref;
+    }
+    leaf protocol-set {
+      type protocol-set-ref;
+    }
+  }
+
+  augment "/acl:acls/acl:acl/acl:aces"
+        + "/acl:ace/acl:matches/acl:l3/acl:ipv6/acl:ipv6" {
+    container ipv6-fragment {
+      uses fragment-fields;
+    }
+    leaf source-ipv6-prefix-list {
+      type ipv6-prefix-set-ref;
+    }
+    leaf destination-ipv6-prefix-list {
+      type ipv6-prefix-set-ref;
+    }
+    leaf protocol-set {
+      type protocol-set-ref;
+    }
+    leaf extension-header {
+      type uint8;
+    }
+  }
+
+  augment "/acl:acls/acl:acl/acl:aces"
+        + "/acl:ace/acl:matches/acl:l4/acl:tcp/acl:tcp" {
+    container flags-bitmask {
+      must 'not(../acl:flags)' {
+        error-message
+          "Either flags or flags-bitmask should be provided, but not
+           both.";
+      }
+      uses tcp-flags;
+    }
+    leaf source-tcp-port-set {
+      type port-set-ref;
+    }
+    leaf destination-tcp-port-set {
+      type port-set-ref;
+    }
+  }
+
+  augment "/acl:acls/acl:acl/acl:aces"
+        + "/acl:ace/acl:matches/acl:l4/acl:udp/acl:udp" {
+    leaf source-udp-port-set {
+      type port-set-ref;
+    }
+    leaf destination-udp-port-set {
+      type port-set-ref;
+    }
+  }
+
+  augment "/acl:acls/acl:acl/acl:aces"
+        + "/acl:ace/acl:matches/acl:l4/acl:icmp/acl:icmp" {
+    leaf icmpv4-set {
+      type icmpv4-type-set-ref;
+    }
+    leaf icmpv6-set {
+      type icmpv6-type-set-ref;
+    }
+  }
+
+  augment "/acl:acls/acl:acl/acl:aces"
+        + "/acl:ace/acl:actions" {
+    uses acl-complementary-actions;
+    leaf rate-limit {
+      when "../acl:forwarding = 'acl:accept'";
+      type decimal64 {
+        fraction-digits 2;
+      }
+      units "bytes per second";
+    }
+  }
+}
