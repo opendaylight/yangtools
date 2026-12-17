@@ -43,7 +43,7 @@ import org.opendaylight.yangtools.yang.data.tree.impl.InMemoryDataTreeModificati
  */
 @ExtendWith(MockitoExtension.class)
 class InMemoryDataTreeModificationTest extends AbstractTestModelTest {
-    private static final DataTreeConfiguration TREE_CONFIG = DataTreeConfiguration.DEFAULT_CONFIGURATION.copyBuilder()
+    private static final DataTreeConfiguration TREE_CONFIG = DataTreeConfiguration.DEFAULT_CONFIGURATION.toBuilder()
         .setTrackVersionInfo(true)
         .build();
 
