@@ -37,7 +37,7 @@ class MandatoryLeafTest {
     }
 
     private static DataTree initDataTree(final boolean enableValidation) {
-        return new ReferenceDataTreeFactory().create(new DataTreeConfiguration.Builder(TreeType.CONFIGURATION)
+        return new ReferenceDataTreeFactory().create(DataTreeConfiguration.builder(TreeType.CONFIGURATION)
             .setMandatoryNodesValidation(enableValidation)
             .build(), MODEL_CONTEXT);
     }
