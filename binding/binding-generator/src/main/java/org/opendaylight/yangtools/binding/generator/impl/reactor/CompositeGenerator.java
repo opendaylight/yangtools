@@ -10,7 +10,6 @@ package org.opendaylight.yangtools.binding.generator.impl.reactor;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.stream.Collectors;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
@@ -238,14 +237,18 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
     final @NonNull LinkageProgress linkOriginalGeneratorRecursive() {
         if (unlinkedComposites == null) {
             // We have unset this list (see below), and there is nothing left to do
+            LOG.info("{} is already linked", this);
             return LinkageProgress.DONE;
         }
 
         if (unlinkedChildren == null) {
-            unlinkedChildren = childGenerators.stream()
-                .filter(AbstractExplicitGenerator.class::isInstance)
-                .map(child -> (AbstractExplicitGenerator<?, ?>) child)
-                .collect(Collectors.toList());
+            unlinkedChildren = new ArrayList<>();
+            for (var child : childGenerators) {
+                if (child instanceof AbstractExplicitGenerator<?, ?> explicit) {
+                    unlinkedChildren.add(explicit);
+                }
+            }
+            LOG.info("{} initialized unlinked children to {}", this, unlinkedChildren);
         }
 
         var progress = LinkageProgress.NONE;
@@ -263,6 +266,7 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
                             unlinkedComposites = new ArrayList<>();
                         }
                         unlinkedComposites.add(composite);
+                        LOG.info("{} added unlinked composite {}", this, composite);
                     }
                 }
             }
@@ -276,7 +280,9 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
         // Process children of any composite children we have.
         final var it = unlinkedComposites.iterator();
         while (it.hasNext()) {
-            final var tmp = it.next().linkOriginalGeneratorRecursive();
+            final var next = it.next();
+            final var tmp = next.linkOriginalGeneratorRecursive();
+            LOG.info("{} returned {} for composite {}", this, tmp, next);
             if (tmp != LinkageProgress.NONE) {
                 progress = LinkageProgress.SOME;
             }

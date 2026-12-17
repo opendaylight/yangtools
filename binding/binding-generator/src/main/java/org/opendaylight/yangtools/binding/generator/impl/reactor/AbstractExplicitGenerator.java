@@ -201,34 +201,34 @@ public abstract class AbstractExplicitGenerator<S extends EffectiveStatement<?, 
         }
 
         if (prev == null) {
-            LOG.trace("Linking {}", this);
+            LOG.info("Linking {}", this);
 
             if (!isAddedByUses() && !isAugmenting()) {
                 orig = prev = this;
-                LOG.trace("Linked {} to self", this);
+                LOG.info("Linked {} to self", this);
                 return true;
             }
 
             final var link = getParent().<S, R>originalChild(getQName());
             if (link == null) {
-                LOG.trace("Cannot link {} yet", this);
+                LOG.info("Cannot link {} yet", this);
                 return false;
             }
 
             prev = link.previous();
             orig = link.original();
             if (orig != null) {
-                LOG.trace("Linked {} to {} original {}", this, prev, orig);
+                LOG.info("Linked {} to {} original {}", this, prev, orig);
                 return true;
             }
 
-            LOG.trace("Linked {} to intermediate {}", this, prev);
+            LOG.info("Linked {} to intermediate {}", this, prev);
             return false;
         }
 
         orig = prev.originalLink().original();
         if (orig != null) {
-            LOG.trace("Linked {} to original {}", this, orig);
+            LOG.info("Linked {} to original {}", this, orig);
             return true;
         }
         return false;
