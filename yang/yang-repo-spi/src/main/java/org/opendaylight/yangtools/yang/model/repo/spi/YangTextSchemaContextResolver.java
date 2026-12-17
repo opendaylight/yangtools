@@ -89,12 +89,6 @@ public final class YangTextSchemaContextResolver implements AutoCloseable, Schem
         cache = GuavaSchemaSourceCache.createSoftCache(registry, YangIRSource.class, SOURCE_LIFETIME);
     }
 
-    @Deprecated(since = "15.0.0", forRemoval = true)
-    public static @NonNull YangTextSchemaContextResolver create(final String name, final YangParserFactory factory,
-            final YangTextToIRSourceTransformer textToIR) {
-        return of(textToIR, factory, name);
-    }
-
     public static @NonNull YangTextSchemaContextResolver of(final YangTextToIRSourceTransformer textToIR,
             final YangParserFactory factory, final String name) {
         final var sharedRepo = new SharedSchemaRepository(factory, name);
