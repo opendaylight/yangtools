@@ -9,19 +9,15 @@ package org.opendaylight.yangtools.yang.parser.spi.meta;
 
 import static java.util.Objects.requireNonNull;
 
-import com.google.common.annotations.Beta;
 import com.google.common.base.VerifyException;
 import java.util.ArrayList;
 import java.util.Collection;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.common.Empty;
-import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.model.api.stmt.FeatureSet;
 import org.opendaylight.yangtools.yang.model.api.stmt.IfFeatureStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.KeyEffectiveStatement;
-import org.opendaylight.yangtools.yang.model.api.stmt.LeafStatement;
 import org.opendaylight.yangtools.yang.model.api.stmt.ListStatement;
-import org.opendaylight.yangtools.yang.model.api.stmt.WhenStatement;
 import org.opendaylight.yangtools.yang.parser.spi.ParserNamespaces;
 import org.opendaylight.yangtools.yang.parser.spi.meta.ModelActionBuilder.InferenceAction;
 import org.opendaylight.yangtools.yang.parser.spi.meta.ModelActionBuilder.InferenceContext;
@@ -116,34 +112,5 @@ public final class StmtContextUtils {
                 }
             });
         }
-    }
-
-    /**
-     * Make sure specified leaf statement is not conditional as implied by it being a key component.
-     *
-     * @param listCtx the list context
-     * @param leafCtx the leaf context
-     * @since 16.2.0
-     */
-    // FIXME: 17.0.0: move to the sole caller
-    @Beta
-    public static void inferUnconditionalLeaf(final StmtContext<QName, ListStatement, ?> listCtx,
-            final StmtContext<QName, LeafStatement, ?> leafCtx) {
-        // collect all offending statements
-        final var it = leafCtx.allSubstatementsStream()
-            .filter(stmt -> stmt.producesAnyOf(IfFeatureStatement.DEF, WhenStatement.DEF))
-            .iterator();
-        if (it.hasNext()) {
-            final var ex = reportConditionalLeaf(listCtx, leafCtx, it.next());
-            it.forEachRemaining(stmt -> ex.addSuppressed(reportConditionalLeaf(listCtx, leafCtx, stmt)));
-            throw ex;
-        }
-    }
-
-    private static @NonNull SourceException reportConditionalLeaf(final StmtContext<QName, ListStatement, ?> listCtx,
-            final StmtContext<QName, LeafStatement, ?> leafCtx, final StmtContext<?, ?, ?> offender) {
-        return new SourceException(leafCtx,
-            "leaf statement %s is a key in list statement %s: it cannot be conditional on %s statement",
-            leafCtx.argument(), listCtx.argument(), offender.publicDefinition().humanName());
     }
 }
