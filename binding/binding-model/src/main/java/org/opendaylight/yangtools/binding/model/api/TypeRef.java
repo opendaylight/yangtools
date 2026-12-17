@@ -23,13 +23,5 @@ import org.opendaylight.yangtools.binding.model.impl.TypeRefImpl;
 @Deprecated(since = "16.0.0", forRemoval = true)
 @NonNullByDefault
 public sealed interface TypeRef extends Type permits TypeRefImpl {
-    /**
-     * {@return a {@link TypeRef} with specified name}
-     *
-     * @param name the type name
-     */
-    @Deprecated(since = "16.0.0", forRemoval = true)
-    static TypeRef of(final TypeName name) {
-        return new TypeRefImpl(name);
-    }
+    // nothing else
 }
