@@ -21,25 +21,16 @@ class NormalizedDataBuilderTest {
         // Container
         final var builder = ImmutableNodes.newContainerBuilder()
             .withNodeIdentifier(getNodeIdentifier("container"))
-            .withChild(Builders.<String>leafBuilder()
-                .withNodeIdentifier(getNodeIdentifier("leaf"))
-                .withValue("String")
-                .build())
-            .withChild(Builders.<Integer>leafSetBuilder()
+            .withChild(ImmutableNodes.leafNode(getNodeIdentifier("leaf"), "String"))
+            .withChild(ImmutableNodes.<Integer>newSystemLeafSetBuilder()
                 .withNodeIdentifier(getNodeIdentifier("leaf"))
                 .withChildValue(1)
-                .withChild(Builders.<Integer>leafSetEntryBuilder()
-                    .withNodeIdentifier(getNodeWithValueIdentifier("leaf", 3))
-                    .withValue(3)
-                    .build())
+                .withChild(ImmutableNodes.leafSetEntry(getNodeWithValueIdentifier("leaf", 3)))
                 .build())
             .withChild(ImmutableNodes.newSystemMapBuilder()
                 .withNodeIdentifier(getNodeIdentifier("list"))
                 .withChild(ImmutableNodes.newMapEntryBuilder()
-                    .withChild(Builders.<Integer>leafBuilder()
-                        .withNodeIdentifier(getNodeIdentifier("uint32InList"))
-                        .withValue(1)
-                        .build())
+                    .withChild(ImmutableNodes.leafNode(getNodeIdentifier("uint32InList"), 1))
                     .withChild(ImmutableNodes.newContainerBuilder()
                         .withNodeIdentifier(getNodeIdentifier("containerInList"))
                         .build())
@@ -47,16 +38,10 @@ class NormalizedDataBuilderTest {
                         getNodeIdentifier("uint32InList").getNodeType(), 1))
                     .build())
                 .build())
-            .withChild(Builders.<Integer>leafBuilder()
-                .withNodeIdentifier(getNodeIdentifier("augmentUint32"))
-                .withValue(11)
-                .build());
+            .withChild(ImmutableNodes.leafNode(getNodeIdentifier("augmentUint32"), 11));
 
         // This works without schema (adding child from augment as a direct child)
-        builder.withChild(Builders.<Integer>leafBuilder()
-            .withNodeIdentifier(getNodeIdentifier("augmentUint32"))
-            .withValue(11)
-            .build());
+        builder.withChild(ImmutableNodes.leafNode(getNodeIdentifier("augmentUint32"), 11));
     }
 
     private static <T> NodeWithValue<T> getNodeWithValueIdentifier(final String localName, final T value) {
