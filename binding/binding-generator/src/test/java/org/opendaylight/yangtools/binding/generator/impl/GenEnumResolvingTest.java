@@ -60,10 +60,8 @@ class GenEnumResolvingTest {
         assertEquals(14, getters.size());
         EnumTypeObjectArchetype ianaIfType = null;
         for (var getter : getters) {
-            if (getter.suffix().equals("Type")) {
-                if (getter.returnType() instanceof EnumTypeObjectArchetype enumeration) {
-                    ianaIfType = enumeration;
-                }
+            if (getter.suffix().equals("Type") && getter.returnType() instanceof EnumTypeObjectArchetype enumeration) {
+                ianaIfType = enumeration;
             }
         }
 
