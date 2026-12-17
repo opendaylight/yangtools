@@ -8,8 +8,8 @@
 package org.opendaylight.yangtools.binding.data.codec.api;
 
 import com.google.common.annotations.Beta;
-import java.io.Serial;
-import org.eclipse.jdt.annotation.NonNull;
+import com.google.errorprone.annotations.FormatMethod;
+import com.google.errorprone.annotations.FormatString;
 
 /**
  * Thrown where incorrect nesting of data structures was detected and was caused by user. This typically indicates
@@ -18,19 +18,15 @@ import org.eclipse.jdt.annotation.NonNull;
  */
 @Beta
 public class IncorrectNestingException extends IllegalArgumentException {
-    @Serial
+    @java.io.Serial
     private static final long serialVersionUID = 1L;
 
     public IncorrectNestingException(final String message) {
         super(message);
     }
 
-    public IncorrectNestingException(final String message, final Object... args) {
-        this(message.formatted(args));
-    }
-
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull IncorrectNestingException create(final String message, final Object... args) {
-        return new IncorrectNestingException(message, args);
+    @FormatMethod
+    public IncorrectNestingException(@FormatString final String format, final Object... args) {
+        this(format.formatted(args));
     }
 }
