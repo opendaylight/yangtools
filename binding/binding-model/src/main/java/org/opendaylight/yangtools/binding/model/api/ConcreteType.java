@@ -9,9 +9,7 @@ package org.opendaylight.yangtools.binding.model.api;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.binding.model.ReturnType;
-import org.opendaylight.yangtools.binding.model.ScalarTypes;
 import org.opendaylight.yangtools.binding.model.impl.ConcreteTypeImpl;
-import org.opendaylight.yangtools.yang.common.Decimal64;
 
 /**
  * This interface represents a Java type which is expected to be available via  {@code binding-spec} dependencies. This
@@ -29,18 +27,4 @@ public sealed interface ConcreteType extends ReturnType.OfLeaf permits Decimal64
      * @param newRestrictions the restrictions to apply
      */
     RestrictedType withRestrictions(Restrictions newRestrictions);
-
-    /**
-     * {@return a {@link ConcreteType} for specified type {@link Class}}
-     *
-     * @param typeClass the type class
-     * @deprecated Use the constants in {@link ScalarTypes} instead.
-     */
-    @Deprecated(since = "16.0.0", forRemoval = true)
-    static ConcreteType ofClass(final Class<?> typeClass) {
-        if (typeClass.equals(Decimal64.class)) {
-            throw new IllegalArgumentException("Cannot instantiate on Decimal64, use Decimal64Type instead");
-        }
-        return new ConcreteTypeImpl(typeClass);
-    }
 }
