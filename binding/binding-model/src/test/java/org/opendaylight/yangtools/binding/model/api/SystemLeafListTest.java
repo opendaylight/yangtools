@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.opendaylight.yangtools.binding.model.ScalarTypes;
 import org.opendaylight.yangtools.binding.model.TypeName;
 import org.opendaylight.yangtools.binding.model.UnknownLeafrefType;
+import org.opendaylight.yangtools.binding.model.impl.TypeRefImpl;
 
 @SuppressWarnings("removal")
 class SystemLeafListTest {
@@ -37,7 +38,7 @@ class SystemLeafListTest {
 
     @Test
     void invalidTypeIsRejected() {
-        final var ref = TypeRef.of(TypeName.of("random", "ref"));
+        final var ref = new TypeRefImpl(TypeName.of("random", "ref"));
         final var ex = assertThrows(IllegalArgumentException.class, () -> SystemLeafList.of(ref));
         assertEquals("TypeRef{name=random.ref} is not an allowed type", ex.getMessage());
     }

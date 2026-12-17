@@ -19,6 +19,7 @@ import org.opendaylight.yangtools.binding.model.ReturnType;
 import org.opendaylight.yangtools.binding.model.Type;
 import org.opendaylight.yangtools.binding.model.impl.ConcreteTypeImpl;
 import org.opendaylight.yangtools.binding.model.impl.TypeMethods;
+import org.opendaylight.yangtools.binding.model.impl.TypeRefImpl;
 
 /**
  * {@link ParameterizedType} compatibility with {@link ReturnType} being a system-ordered {@link EntryObjectArchetype}.
@@ -38,7 +39,7 @@ public record SystemEntryObject(EntryObjectArchetype entryObject) implements Ret
 
     @Override
     public List<Type> getActualTypeArguments() {
-        return List.of(TypeRef.of(entryObject.keyName()), entryObject);
+        return List.of(new TypeRefImpl(entryObject.keyName()), entryObject);
     }
 
     @Override
