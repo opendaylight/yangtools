@@ -107,11 +107,6 @@ public final class DataTreeConfiguration implements Immutable {
         return new Builder(treeType);
     }
 
-    @Deprecated(since = "14.0.14", forRemoval = true)
-    public @NonNull Builder copyBuilder() {
-        return toBuilder();
-    }
-
     /**
      * Returns a new {@link Builder} initialized to produce an equivalent configuration to this one.
      *
