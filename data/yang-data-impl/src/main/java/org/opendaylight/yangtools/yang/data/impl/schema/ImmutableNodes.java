@@ -7,21 +7,14 @@
  */
 package org.opendaylight.yangtools.yang.data.impl.schema;
 
+import static org.opendaylight.yangtools.yang.data.spi.node.ImmutableNodes.newContainerBuilder;
+
 import java.io.IOException;
 import org.eclipse.jdt.annotation.NonNull;
-import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
-import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifierWithPredicates;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeWithValue;
-import org.opendaylight.yangtools.yang.data.api.schema.ChoiceNode;
-import org.opendaylight.yangtools.yang.data.api.schema.ContainerNode;
-import org.opendaylight.yangtools.yang.data.api.schema.LeafNode;
-import org.opendaylight.yangtools.yang.data.api.schema.MapEntryNode;
 import org.opendaylight.yangtools.yang.data.api.schema.NormalizedNode;
-import org.opendaylight.yangtools.yang.data.api.schema.SystemMapNode;
-import org.opendaylight.yangtools.yang.data.api.schema.UnkeyedListNode;
-import org.opendaylight.yangtools.yang.data.api.schema.UserMapNode;
 import org.opendaylight.yangtools.yang.data.api.schema.stream.YangInstanceIdentifierWriter;
 import org.opendaylight.yangtools.yang.model.api.EffectiveModelContext;
 import org.opendaylight.yangtools.yang.model.api.SchemaContext;
@@ -33,187 +26,11 @@ import org.opendaylight.yangtools.yang.model.api.SchemaContext;
  */
 @Deprecated(since = "12.0.0", forRemoval = true)
 public final class ImmutableNodes {
-    private static final NormalizedNode.@NonNull BuilderFactory BUILDER_FACTORY =
-        org.opendaylight.yangtools.yang.data.spi.node.ImmutableNodes.builderFactory();
     // FIXME: YANGTOOLS-1074: we do not want this name
     private static final NodeIdentifier SCHEMACONTEXT_NAME = NodeIdentifier.create(SchemaContext.NAME);
 
     private ImmutableNodes() {
         // Hidden on purpose
-    }
-
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static SystemMapNode.@NonNull Builder mapNodeBuilder() {
-        return BUILDER_FACTORY.newSystemMapBuilder();
-    }
-
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static SystemMapNode.@NonNull Builder mapNodeBuilder(final QName name) {
-        return mapNodeBuilder(NodeIdentifier.create(name));
-    }
-
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static SystemMapNode.@NonNull Builder mapNodeBuilder(final NodeIdentifier name) {
-        final var ret = mapNodeBuilder();
-        // FIXME: use fluent once we have specialized enough
-        ret.withNodeIdentifier(name);
-        return ret;
-    }
-
-    /**
-     * Create an immutable map node.
-     *
-     * @param name QName which will be used as node identifier
-     * @return An unordered Map node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull SystemMapNode mapNode(final QName name) {
-        return mapNode(NodeIdentifier.create(name));
-    }
-
-    /**
-     * Create an immutable map node.
-     *
-     * @param name QName which will be used as node identifier
-     * @return An unordered Map node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull SystemMapNode mapNode(final NodeIdentifier name) {
-        return mapNodeBuilder(name).build();
-    }
-
-    /**
-     * Create immutable ordered map node.
-     *
-     * @param name QName which will be used as node identifier
-     * @return An ordered Map node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull UserMapNode orderedMapNode(final QName name) {
-        return orderedMapNode(NodeIdentifier.create(name));
-    }
-
-    /**
-     * Create immutable ordered map node.
-     *
-     * @param name Node identifier
-     * @return An ordered Map node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull UserMapNode orderedMapNode(final NodeIdentifier name) {
-        return BUILDER_FACTORY.newUserMapBuilder().withNodeIdentifier(name).build();
-    }
-
-    /**
-     * Construct immutable leaf node.
-     *
-     * @param name Identifier of leaf node
-     * @param value Value of leaf node
-     * @param <T> Type of leaf node value
-     * @return Leaf node with supplied identifier and value
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static <T> @NonNull LeafNode<T> leafNode(final NodeIdentifier name, final T value) {
-        return org.opendaylight.yangtools.yang.data.spi.node.ImmutableNodes.leafNode(name, value);
-    }
-
-    /**
-     * Construct immutable leaf node.
-     *
-     * @param name QName which will be used as node identifier
-     * @param value Value of leaf node.
-     * @param <T> Type of leaf node value
-     * @return Leaf node with supplied identifier and value
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static <T> @NonNull LeafNode<T> leafNode(final QName name, final T value) {
-        return org.opendaylight.yangtools.yang.data.spi.node.ImmutableNodes.leafNode(name, value);
-    }
-
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static MapEntryNode.@NonNull Builder mapEntryBuilder(final QName nodeName, final QName keyName,
-            final Object keyValue) {
-        final var ret = mapEntryBuilder();
-        // FIXME: use fluent once we have specialized enough
-        ret.withNodeIdentifier(NodeIdentifierWithPredicates.of(nodeName, keyName, keyValue))
-            .withChild(leafNode(keyName, keyValue));
-        return ret;
-    }
-
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static MapEntryNode.@NonNull Builder mapEntryBuilder() {
-        return BUILDER_FACTORY.newMapEntryBuilder();
-    }
-
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull MapEntryNode mapEntry(final QName nodeName, final QName keyName, final Object keyValue) {
-        return mapEntryBuilder(nodeName, keyName, keyValue).build();
-    }
-
-    /**
-     * Create an immutable container node.
-     *
-     * @param name QName which will be used as node identifier
-     * @return A container node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull ContainerNode containerNode(final QName name) {
-        return containerNode(NodeIdentifier.create(name));
-    }
-
-    /**
-     * Create an immutable container node.
-     *
-     * @param name Node identifier
-     * @return A container node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull ContainerNode containerNode(final NodeIdentifier name) {
-        return BUILDER_FACTORY.newContainerBuilder().withNodeIdentifier(name).build();
-    }
-
-    /**
-     * Create an immutable choice node.
-     *
-     * @param name QName which will be used as node identifier
-     * @return A choice node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull ChoiceNode choiceNode(final QName name) {
-        return choiceNode(NodeIdentifier.create(name));
-    }
-
-    /**
-     * Create an immutable choice node.
-     *
-     * @param name Node identifier
-     * @return A choice node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull ChoiceNode choiceNode(final NodeIdentifier name) {
-        return BUILDER_FACTORY.newChoiceBuilder().withNodeIdentifier(name).build();
-    }
-
-    /**
-     * Create an immutable list node.
-     *
-     * @param name QName which will be used as node identifier
-     * @return An unkeyed list node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull UnkeyedListNode listNode(final QName name) {
-        return listNode(NodeIdentifier.create(name));
-    }
-
-    /**
-     * Create an immutable list node.
-     *
-     * @param name Node identifier
-     * @return An unkeyed list node
-     */
-    @Deprecated(since = "12.0.0", forRemoval = true)
-    public static @NonNull UnkeyedListNode listNode(final NodeIdentifier name) {
-        return BUILDER_FACTORY.newUnkeyedListBuilder().withNodeIdentifier(name).build();
     }
 
     /**
@@ -229,7 +46,7 @@ public final class ImmutableNodes {
     public static @NonNull NormalizedNode fromInstanceId(final EffectiveModelContext ctx,
             final YangInstanceIdentifier id) {
         if (id.isEmpty()) {
-            return containerNode(SCHEMACONTEXT_NAME);
+            return newContainerBuilder().withNodeIdentifier(SCHEMACONTEXT_NAME).build();
         }
 
         final var result = new NormalizationResultHolder();
