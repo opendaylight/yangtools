@@ -10,7 +10,6 @@ package org.opendaylight.yangtools.binding.generator.impl.reactor;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.stream.Collectors;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
@@ -118,7 +117,7 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
      * List of children which have not had their original linked. This list starts of as null. When we first attempt
      * linkage, it becomes non-null.
      */
-    private List<Generator> unlinkedChildren;
+    private List<AbstractExplicitGenerator<?, ?>> unlinkedChildren;
 
     @NonNullByDefault
     CompositeGenerator(final S statement) {
@@ -242,10 +241,13 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
         }
 
         if (unlinkedChildren == null) {
-            unlinkedChildren = childGenerators.stream()
-                .filter(AbstractExplicitGenerator.class::isInstance)
-                .map(child -> (AbstractExplicitGenerator<?, ?>) child)
-                .collect(Collectors.toList());
+            final var tmp = new ArrayList<AbstractExplicitGenerator<?, ?>>();
+            for (var child : childGenerators) {
+                if (child instanceof AbstractExplicitGenerator<?, ?> explicit) {
+                    tmp.add(explicit);
+                }
+            }
+            unlinkedChildren = tmp.isEmpty() ? List.of() : tmp;
         }
 
         var progress = LinkageProgress.NONE;
@@ -253,7 +255,8 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
             // Attempt to make progress on child linkage
             final var it = unlinkedChildren.iterator();
             while (it.hasNext()) {
-                if (it.next() instanceof AbstractExplicitGenerator<?, ?> explicit && explicit.linkOriginalGenerator()) {
+                final var explicit = it.next();
+                if (explicit.linkOriginalGenerator()) {
                     progress = LinkageProgress.SOME;
                     it.remove();
 
