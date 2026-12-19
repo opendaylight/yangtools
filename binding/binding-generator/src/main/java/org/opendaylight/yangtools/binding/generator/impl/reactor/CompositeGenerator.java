@@ -237,6 +237,7 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
     final @NonNull LinkageProgress linkOriginalGeneratorRecursive() {
         if (unlinkedComposites == null) {
             // We have unset this list (see below), and there is nothing left to do
+            LOG.info("{} is already linked", this);
             return LinkageProgress.DONE;
         }
 
@@ -248,6 +249,7 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
                 }
             }
             unlinkedChildren = tmp.isEmpty() ? List.of() : tmp;
+            LOG.info("{} initialized unlinked children to {}", this, unlinkedChildren);
         }
 
         var progress = LinkageProgress.NONE;
@@ -266,6 +268,7 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
                             unlinkedComposites = new ArrayList<>();
                         }
                         unlinkedComposites.add(composite);
+                        LOG.info("{} added unlinked composite {}", this, composite);
                     }
                 }
             }
@@ -279,7 +282,9 @@ abstract sealed class CompositeGenerator<S extends EffectiveStatement<?, ?>, R e
         // Process children of any composite children we have.
         final var it = unlinkedComposites.iterator();
         while (it.hasNext()) {
-            final var tmp = it.next().linkOriginalGeneratorRecursive();
+            final var next = it.next();
+            final var tmp = next.linkOriginalGeneratorRecursive();
+            LOG.info("{} returned {} for composite {}", this, tmp, next);
             if (tmp != LinkageProgress.NONE) {
                 progress = LinkageProgress.SOME;
             }

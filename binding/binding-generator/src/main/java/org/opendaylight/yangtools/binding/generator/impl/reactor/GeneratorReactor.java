@@ -384,16 +384,16 @@ public final class GeneratorReactor extends GeneratorContext implements Mutable 
             final var item = it.next();
             final var tmp = function.apply(item);
             if (tmp == LinkageProgress.NONE) {
-                LOG.debug("No progress made linking {}", item);
+                LOG.info("No progress made linking {}", item);
                 continue;
             }
 
             progress = true;
             if (tmp == LinkageProgress.DONE) {
-                LOG.debug("Finished linking {}", item);
+                LOG.info("Finished linking {}", item);
                 it.remove();
             } else {
-                LOG.debug("Progress made linking {}", item);
+                LOG.info("Progress made linking {}", item);
             }
         }
 
