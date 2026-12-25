@@ -25,7 +25,8 @@ public final class LeafListEntryNodeDataWithSchema extends SimpleNodeDataWithSch
     }
 
     @Override
-    public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter) throws IOException {
+    protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+            throws IOException {
         writer.nextDataSchemaNode(getSchema());
 
         writer.startLeafSetEntryNode(new NodeWithValue<>(getSchema().getQName(), getValue()));

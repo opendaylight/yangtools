@@ -31,7 +31,8 @@ public abstract sealed class AbstractMountPointDataWithSchema<T extends DataSche
     }
 
     @Override
-    public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter) throws IOException {
+    protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+            throws IOException {
         super.write(writer, metaWriter);
         if (mountedData != null) {
             mountedData.write(writer);

@@ -24,7 +24,8 @@ public final class ContainerNodeDataWithSchema extends AbstractMountPointDataWit
     }
 
     @Override
-    public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter) throws IOException {
+    protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+            throws IOException {
         writer.nextDataSchemaNode(getSchema());
 
         writer.startContainerNode(provideNodeIdentifier(), childSizeHint());

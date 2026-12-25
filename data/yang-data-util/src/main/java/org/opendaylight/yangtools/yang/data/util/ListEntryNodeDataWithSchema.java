@@ -54,7 +54,7 @@ public abstract sealed class ListEntryNodeDataWithSchema extends AbstractMountPo
         }
 
         @Override
-        public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+        protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
                 throws IOException {
             final var schema = getSchema();
             writer.nextDataSchemaNode(schema);
@@ -87,7 +87,7 @@ public abstract sealed class ListEntryNodeDataWithSchema extends AbstractMountPo
         }
 
         @Override
-        public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+        protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
                 throws IOException {
             writer.nextDataSchemaNode(getSchema());
             writer.startUnkeyedListItem(provideNodeIdentifier(), childSizeHint());

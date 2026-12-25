@@ -213,7 +213,8 @@ public sealed class CompositeNodeDataWithSchema<T extends DataSchemaNode> extend
     }
 
     @Override
-    public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter) throws IOException {
+    protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+            throws IOException {
         // FIXME: we probably want to emit children with the same namespace first
         for (var child : children) {
             child.write(writer, metaWriter);

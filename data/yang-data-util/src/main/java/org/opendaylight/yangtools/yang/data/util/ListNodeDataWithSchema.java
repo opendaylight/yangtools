@@ -25,8 +25,9 @@ public final class ListNodeDataWithSchema extends CompositeNodeDataWithSchema<Li
     }
 
     @Override
-    public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter) throws IOException {
-        final ListSchemaNode schema = getSchema();
+    protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+            throws IOException {
+        final var schema = getSchema();
         writer.nextDataSchemaNode(schema);
         if (schema.getKeyDefinition().isEmpty()) {
             writer.startUnkeyedList(provideNodeIdentifier(), childSizeHint());
@@ -41,7 +42,7 @@ public final class ListNodeDataWithSchema extends CompositeNodeDataWithSchema<Li
 
     @Override
     public ListEntryNodeDataWithSchema newChildEntry() {
-        final ListEntryNodeDataWithSchema child = ListEntryNodeDataWithSchema.forSchema(getSchema());
+        final var child = ListEntryNodeDataWithSchema.forSchema(getSchema());
         addChild(child);
         return child;
     }

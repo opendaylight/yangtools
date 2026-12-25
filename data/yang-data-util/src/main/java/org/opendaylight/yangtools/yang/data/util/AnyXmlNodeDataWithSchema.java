@@ -25,7 +25,7 @@ public final class AnyXmlNodeDataWithSchema extends SimpleNodeDataWithSchema<Any
     }
 
     @Override
-    public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+    protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
             throws IOException {
         writer.nextDataSchemaNode(getSchema());
         if (writer.startAnyxmlNode(provideNodeIdentifier(), DOMSource.class)) {

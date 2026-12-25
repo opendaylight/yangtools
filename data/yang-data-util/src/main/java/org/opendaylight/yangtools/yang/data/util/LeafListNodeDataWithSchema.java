@@ -25,8 +25,9 @@ public final class LeafListNodeDataWithSchema extends CompositeNodeDataWithSchem
     }
 
     @Override
-    public void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter) throws IOException {
-        final LeafListSchemaNode schema = getSchema();
+    protected void write(final NormalizedNodeStreamWriter writer, final MetadataExtension metaWriter)
+            throws IOException {
+        final var schema = getSchema();
         writer.nextDataSchemaNode(schema);
         if (schema.isUserOrdered()) {
             writer.startOrderedLeafSet(provideNodeIdentifier(), childSizeHint());
@@ -39,7 +40,7 @@ public final class LeafListNodeDataWithSchema extends CompositeNodeDataWithSchem
 
     @Override
     public LeafListEntryNodeDataWithSchema newChildEntry() {
-        final LeafListEntryNodeDataWithSchema child = new LeafListEntryNodeDataWithSchema(getSchema());
+        final var child = new LeafListEntryNodeDataWithSchema(getSchema());
         addChild(child);
         return child;
     }
