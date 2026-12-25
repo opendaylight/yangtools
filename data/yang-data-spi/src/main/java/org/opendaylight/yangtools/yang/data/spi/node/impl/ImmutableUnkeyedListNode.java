@@ -26,7 +26,7 @@ abstract sealed class ImmutableUnkeyedListNode extends AbstractUnkeyedListNode {
         }
 
         @Override
-        public ImmutableList<UnkeyedListEntryNode> value() {
+        protected ImmutableList<UnkeyedListEntryNode> value() {
             return ImmutableList.of();
         }
 
