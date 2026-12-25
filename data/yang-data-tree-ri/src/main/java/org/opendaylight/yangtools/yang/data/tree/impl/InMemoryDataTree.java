@@ -190,16 +190,16 @@ public final class InMemoryDataTree extends AbstractDataTreeTip implements DataT
     }
 
     @Override
-    public String toString() {
-        return MoreObjects.toStringHelper(this)
-                .add("object", super.toString())
-                .add("config", treeConfig)
-                .add("state", currentState())
-                .toString();
+    TreeNode getTipRoot() {
+        return currentState().getRoot();
     }
 
     @Override
-    protected TreeNode getTipRoot() {
-        return currentState().getRoot();
+    public String toString() {
+        return MoreObjects.toStringHelper(this)
+            .add("object", super.toString())
+            .add("config", treeConfig)
+            .add("state", currentState())
+            .toString();
     }
 }
