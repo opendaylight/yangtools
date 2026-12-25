@@ -12,7 +12,6 @@ import static java.util.Objects.requireNonNull;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableMap.Builder;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.util.AbstractMap;
@@ -52,8 +51,8 @@ final class LazyBindingMap<K extends Key<V>, V extends EntryObject<?, V, K>> ext
 
     static {
         try {
-            STATE = MethodHandles.lookup().findVarHandle(LazyBindingMap.class, "state",
-                State.class);
+            STATE = MethodHandles.lookup()
+                .findVarHandle(LazyBindingMap.class, "state", State.class);
         } catch (NoSuchFieldException | IllegalAccessException e) {
             throw new ExceptionInInitializerError(e);
         }
@@ -72,7 +71,7 @@ final class LazyBindingMap<K extends Key<V>, V extends EntryObject<?, V, K>> ext
     private final @NonNull MapNode mapNode;
 
     // Used via VarHandle above
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile State<K, V> state;
 
     private LazyBindingMap(final Unordered<K, V> codec, final MapNode mapNode) {

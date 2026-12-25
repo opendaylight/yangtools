@@ -8,7 +8,6 @@
 package org.opendaylight.yangtools.binding.data.codec.impl;
 
 import com.google.common.base.VerifyException;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import org.eclipse.jdt.annotation.NonNull;
@@ -42,7 +41,7 @@ public abstract class CodecEntryObject<P extends DataContainer, T extends EntryO
     }
 
     // Used via VarHandle
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile @Nullable K key;
 
     protected CodecEntryObject(final CommonDataObjectCodecContext<T, ?> context, final DataContainerNode data) {
