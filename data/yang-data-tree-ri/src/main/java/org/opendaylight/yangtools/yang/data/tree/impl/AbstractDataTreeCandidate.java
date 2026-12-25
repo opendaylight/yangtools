@@ -17,7 +17,7 @@ import org.opendaylight.yangtools.yang.data.tree.api.DataTreeCandidateTip;
 abstract class AbstractDataTreeCandidate extends AbstractDataTreeTip implements DataTreeCandidateTip {
     private final YangInstanceIdentifier rootPath;
 
-    protected AbstractDataTreeCandidate(final YangInstanceIdentifier rootPath) {
+    AbstractDataTreeCandidate(final YangInstanceIdentifier rootPath) {
         this.rootPath = requireNonNull(rootPath);
     }
 
