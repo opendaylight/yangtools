@@ -41,15 +41,15 @@ final class ValueNodeModificationStrategy<T extends DataSchemaNode, V extends No
     }
 
     @Override
-    protected ChildTrackingPolicy getChildPolicy() {
+    ChildTrackingPolicy getChildPolicy() {
         return ChildTrackingPolicy.NONE;
     }
 
     @Override
     protected TreeNode applyTouch(final ModifiedNode modification, final TreeNode currentMeta,
             final Version version) {
-        throw new UnsupportedOperationException("Node " + schema + " is leaf type node. "
-            + " Subtree change is not allowed.");
+        throw new UnsupportedOperationException(
+            "Node " + schema + " is leaf type node. Subtree change is not allowed.");
     }
 
     @Override

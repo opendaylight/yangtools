@@ -99,7 +99,7 @@ abstract sealed class AbstractNodeContainerModificationStrategy<T extends DataSc
     }
 
     @Override
-    protected final ChildTrackingPolicy getChildPolicy() {
+    final ChildTrackingPolicy getChildPolicy() {
         return support.childPolicy;
     }
 

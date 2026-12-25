@@ -60,7 +60,7 @@ final class ListModificationStrategy extends SchemaAwareApplyOperation<ListSchem
     }
 
     @Override
-    protected ChildTrackingPolicy getChildPolicy() {
+    ChildTrackingPolicy getChildPolicy() {
         return ChildTrackingPolicy.ORDERED;
     }
 
