@@ -14,7 +14,6 @@ import static java.util.Objects.requireNonNull;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.VerifyException;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.util.ConcurrentModificationException;
@@ -205,7 +204,7 @@ final class InMemoryDataTreeModification extends AbstractCursorAware implements 
     private final @NonNull Version version;
 
     // All access needs to go through STATE variable handle
-    @SuppressFBWarnings(value = "URF_UNREAD_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile State state;
 
     private InMemoryDataTreeModification(final RootApplyStrategy strategyTree,
