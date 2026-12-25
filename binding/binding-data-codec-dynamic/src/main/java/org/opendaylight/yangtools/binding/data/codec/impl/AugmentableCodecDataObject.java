@@ -10,7 +10,6 @@ package org.opendaylight.yangtools.binding.data.codec.impl;
 import static java.util.Objects.requireNonNull;
 
 import com.google.common.collect.ImmutableMap;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.util.Map;
@@ -35,15 +34,15 @@ public abstract class AugmentableCodecDataObject<T extends DataObject & Augmenta
 
     static {
         try {
-            CACHED_AUGMENTATIONS = MethodHandles.lookup().findVarHandle(AugmentableCodecDataObject.class,
-                "cachedAugmentations", ImmutableMap.class);
+            CACHED_AUGMENTATIONS = MethodHandles.lookup()
+                .findVarHandle(AugmentableCodecDataObject.class, "cachedAugmentations", ImmutableMap.class);
         } catch (ReflectiveOperationException e) {
             throw new ExceptionInInitializerError(e);
         }
     }
 
     // Used via VarHandle
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile ImmutableMap<Class<? extends Augmentation<T, ?>>, Augmentation<T, ?>> cachedAugmentations;
 
     protected AugmentableCodecDataObject(final CommonDataObjectCodecContext<T, ?> context,

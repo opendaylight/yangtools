@@ -53,7 +53,7 @@ final class LazyBindingMapLookupState<K extends Key<V>, V extends EntryObject<?,
     private final LazyBindingMap<K, V> map;
 
     // Used via the varhandle above
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile Values<K, V> values;
 
     LazyBindingMapLookupState(final LazyBindingMap<K, V> map) {
