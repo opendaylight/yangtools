@@ -8,7 +8,6 @@
 package org.opendaylight.yangtools.yang.model.ri.stmt.impl.eff;
 
 import com.google.common.collect.ImmutableList;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.invoke.VarHandle;
@@ -56,12 +55,10 @@ public final class TypedefEffectiveStatementImpl extends WithSubstatements<QName
     private final int flags;
 
     // Accessed via TYPE_DEFINITION
-    @SuppressWarnings("UnusedVariable")
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile TypeDefinition<?> typeDefinition;
     // Accessed via TYPE_STATEMENT
-    @SuppressWarnings("UnusedVariable")
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile ProxyTypeEffectiveStatement typeStatement;
 
     public TypedefEffectiveStatementImpl(final @NonNull TypedefStatement declared, final int flags,
