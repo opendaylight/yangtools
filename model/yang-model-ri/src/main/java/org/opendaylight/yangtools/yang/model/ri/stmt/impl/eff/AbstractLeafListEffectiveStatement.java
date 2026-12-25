@@ -8,7 +8,6 @@
 package org.opendaylight.yangtools.yang.model.ri.stmt.impl.eff;
 
 import com.google.common.collect.ImmutableList;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import org.eclipse.jdt.annotation.NonNull;
@@ -32,8 +31,8 @@ abstract class AbstractLeafListEffectiveStatement
 
     static {
         try {
-            TYPE = MethodHandles.lookup().findVarHandle(AbstractLeafListEffectiveStatement.class, "type",
-                TypeDefinition.class);
+            TYPE = MethodHandles.lookup()
+                .findVarHandle(AbstractLeafListEffectiveStatement.class, "type", TypeDefinition.class);
         } catch (NoSuchFieldException | IllegalAccessException e) {
             throw new ExceptionInInitializerError(e);
         }
@@ -42,8 +41,7 @@ abstract class AbstractLeafListEffectiveStatement
     private final @NonNull Object substatements;
     private final int flags;
 
-    @SuppressWarnings("UnusedVariable")
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile TypeDefinition<?> type;
 
     AbstractLeafListEffectiveStatement(final @NonNull LeafListStatement declared, final int flags,
