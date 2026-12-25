@@ -26,7 +26,6 @@ module org.opendaylight.yangtools.yang.data.tree {
 
     // Annotations
     requires static transitive org.eclipse.jdt.annotation;
-    requires static com.github.spotbugs.annotations;
     requires static dagger;
     requires static jakarta.inject;
     requires static javax.inject;
