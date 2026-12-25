@@ -108,10 +108,7 @@ public abstract sealed class AbstractNodeDataWithSchema<T extends DataSchemaNode
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + Objects.hashCode(schema);
-        return result;
+        return 31 + Objects.hashCode(schema);
     }
 
     @Override
@@ -128,5 +125,4 @@ public abstract sealed class AbstractNodeDataWithSchema<T extends DataSchemaNode
         final var other = (AbstractNodeDataWithSchema<?>) obj;
         return schema.equals(other.schema);
     }
-
 }
