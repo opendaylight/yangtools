@@ -18,7 +18,7 @@ public final class InvalidLengthConstraintException extends Exception {
     private static final long serialVersionUID = 1L;
 
     @FormatMethod
-    public InvalidLengthConstraintException(final @NonNull String format, @FormatString final Object... args) {
+    public InvalidLengthConstraintException(@FormatString final @NonNull String format, final Object... args) {
         super(format.formatted(args));
     }
 }
