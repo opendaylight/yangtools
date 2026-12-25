@@ -38,7 +38,7 @@ abstract sealed class ListGenerator extends AugmentableGenerator<ListEffectiveSt
     }
 
     @Override
-    public final void pushToInference(final SchemaInferenceStack dataTree) {
+    final void pushToInference(final SchemaInferenceStack dataTree) {
         dataTree.enterDataTree(statement().argument());
     }
 
