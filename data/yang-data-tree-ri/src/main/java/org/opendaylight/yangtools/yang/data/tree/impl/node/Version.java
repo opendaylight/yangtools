@@ -7,7 +7,6 @@
  */
 package org.opendaylight.yangtools.yang.data.tree.impl.node;
 
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import org.eclipse.jdt.annotation.NonNull;
@@ -40,8 +39,6 @@ public sealed class Version {
         }
 
         @SuppressWarnings("unused")
-        @SuppressFBWarnings(value = "UUF_UNUSED_FIELD",
-            justification = "https://github.com/spotbugs/spotbugs/issues/2749")
         private volatile VersionInfo info;
 
         @Override
