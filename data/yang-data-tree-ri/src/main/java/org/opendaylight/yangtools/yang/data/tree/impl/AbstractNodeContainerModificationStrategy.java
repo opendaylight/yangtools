@@ -150,7 +150,7 @@ abstract sealed class AbstractNodeContainerModificationStrategy<T extends DataSc
     }
 
     @Override
-    protected final void recursivelyVerifyStructure(final NormalizedNode value) {
+    final void recursivelyVerifyStructure(final NormalizedNode value) {
         final var container = (NormalizedNodeContainer<?>) value;
         for (var child : container.body()) {
             final var childOp = childByArg(child.name());
