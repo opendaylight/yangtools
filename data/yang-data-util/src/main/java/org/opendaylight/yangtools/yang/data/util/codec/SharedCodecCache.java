@@ -27,7 +27,7 @@ public final class SharedCodecCache<T> extends CodecCache<T> {
         CacheBuilder.newBuilder().weakKeys().softValues().build();
 
     @Override
-    public T lookupComplex(final TypeDefinitionAware schema) {
+    T lookupComplex(final TypeDefinitionAware schema) {
         return complexCodecs.getIfPresent(schema);
     }
 
