@@ -7,6 +7,8 @@
  */
 package org.opendaylight.yangtools.yang.parser.spi.source;
 
+import com.google.errorprone.annotations.FormatMethod;
+import com.google.errorprone.annotations.FormatString;
 import java.util.Optional;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
@@ -56,7 +58,8 @@ public class SourceException extends StatementSourceException {
      * @param format Format string, according to {@link String#format(String, Object...)}.
      * @param args Format string arguments, according to {@link String#format(String, Object...)}
      */
-    public SourceException(final @NonNull StatementSourceReference source, final @NonNull String format,
+    @FormatMethod
+    public SourceException(final @NonNull StatementSourceReference source, @FormatString final @NonNull String format,
             final Object... args) {
         super(source, format, args);
     }
@@ -70,8 +73,9 @@ public class SourceException extends StatementSourceException {
      * @param format Format string, according to {@link String#format(String, Object...)}.
      * @param args Format string arguments, according to {@link String#format(String, Object...)}
      */
+    @FormatMethod
     public SourceException(final @NonNull StatementSourceReference source, final Throwable cause,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         super(source, cause, format, args);
     }
 
@@ -106,7 +110,9 @@ public class SourceException extends StatementSourceException {
      * @param format Format string, according to {@link String#format(String, Object...)}.
      * @param args Format string arguments, according to {@link String#format(String, Object...)}
      */
-    public SourceException(final @NonNull CommonStmtCtx stmt, final @NonNull String format, final Object... args) {
+    @FormatMethod
+    public SourceException(final @NonNull CommonStmtCtx stmt, @FormatString final @NonNull String format,
+            final Object... args) {
         super(stmt.sourceReference(), format, args);
     }
 
@@ -119,8 +125,9 @@ public class SourceException extends StatementSourceException {
      * @param format Format string, according to {@link String#format(String, Object...)}.
      * @param args Format string arguments, according to {@link String#format(String, Object...)}
      */
+    @FormatMethod
     public SourceException(final @NonNull CommonStmtCtx stmt, final Throwable cause,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         this(stmt.sourceReference(), cause, format, args);
     }
 
@@ -156,8 +163,9 @@ public class SourceException extends StatementSourceException {
      * @param args Format string arguments, according to {@link String#format(String, Object...)}
      * @throws SourceException if the expression evaluates to true.
      */
+    @FormatMethod
     public static void throwIf(final boolean expression, final @NonNull CommonStmtCtx stmt,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         if (expression) {
             throw new SourceException(stmt, format, args);
         }
@@ -173,8 +181,9 @@ public class SourceException extends StatementSourceException {
      * @param args Format string arguments, according to {@link String#format(String, Object...)}
      * @throws SourceException if the expression evaluates to true.
      */
+    @FormatMethod
     public static void throwIf(final boolean expression, final @NonNull StatementSourceReference source,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         if (expression) {
             throw new SourceException(source, format, args);
         }
@@ -191,8 +200,9 @@ public class SourceException extends StatementSourceException {
      * @return Object if it is not null
      * @throws SourceException if object is null
      */
+    @FormatMethod
     public static <T> @NonNull T throwIfNull(final @Nullable T obj, final @NonNull StatementSourceReference source,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         if (obj == null) {
             throw new SourceException(source, format, args);
         }
@@ -210,8 +220,9 @@ public class SourceException extends StatementSourceException {
      * @return Object if it is not null
      * @throws SourceException if object is null
      */
+    @FormatMethod
     public static <T> @NonNull T throwIfNull(final @Nullable T obj, final @NonNull CommonStmtCtx stmt,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         if (obj == null) {
             throw new SourceException(stmt.sourceReference(), format, args);
         }
@@ -229,8 +240,9 @@ public class SourceException extends StatementSourceException {
      * @return Object unwrapped from the opt optional
      * @throws SourceException if the optional is not present
      */
+    @FormatMethod
     public static <T> @NonNull T unwrap(final Optional<T> opt, final @NonNull StatementSourceReference source,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         throwIf(opt.isEmpty(), source, format, args);
         return opt.orElseThrow();
     }
@@ -246,8 +258,9 @@ public class SourceException extends StatementSourceException {
      * @return Object unwrapped from the opt optional
      * @throws SourceException if the optional is not present
      */
+    @FormatMethod
     public static <T> @NonNull T unwrap(final Optional<T> opt, final @NonNull CommonStmtCtx stmt,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         throwIf(opt.isEmpty(), stmt, format, args);
         return opt.orElseThrow();
     }
