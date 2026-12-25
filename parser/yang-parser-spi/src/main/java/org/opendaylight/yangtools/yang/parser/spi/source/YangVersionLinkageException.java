@@ -8,6 +8,8 @@
 package org.opendaylight.yangtools.yang.parser.spi.source;
 
 import com.google.common.annotations.Beta;
+import com.google.errorprone.annotations.FormatMethod;
+import com.google.errorprone.annotations.FormatString;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementSourceReference;
 import org.opendaylight.yangtools.yang.parser.spi.meta.CommonStmtCtx;
@@ -22,12 +24,14 @@ public class YangVersionLinkageException extends SourceException {
     @java.io.Serial
     private static final long serialVersionUID = 1L;
 
-    public YangVersionLinkageException(final @NonNull StatementSourceReference source, final @NonNull String format,
-            final Object... args) {
+    @FormatMethod
+    public YangVersionLinkageException(final @NonNull StatementSourceReference source,
+            @FormatString final @NonNull String format, final Object... args) {
         super(source, format, args);
     }
 
-    public YangVersionLinkageException(final @NonNull CommonStmtCtx stmt, final @NonNull String format,
+    @FormatMethod
+    public YangVersionLinkageException(final @NonNull CommonStmtCtx stmt, @FormatString final @NonNull String format,
             final Object... args) {
         this(stmt.sourceReference(), format, args);
     }
