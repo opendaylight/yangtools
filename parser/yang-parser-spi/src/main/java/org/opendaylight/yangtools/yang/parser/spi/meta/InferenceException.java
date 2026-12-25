@@ -7,6 +7,8 @@
  */
 package org.opendaylight.yangtools.yang.parser.spi.meta;
 
+import com.google.errorprone.annotations.FormatMethod;
+import com.google.errorprone.annotations.FormatString;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.Nullable;
 import org.opendaylight.yangtools.yang.model.api.meta.StatementSourceException;
@@ -29,8 +31,9 @@ public final class InferenceException extends StatementSourceException {
         super(source, message, cause);
     }
 
-    public InferenceException(final @NonNull StatementSourceReference source, final @NonNull String format,
-            final Object... args) {
+    @FormatMethod
+    public InferenceException(final @NonNull StatementSourceReference source,
+            @FormatString final @NonNull String format, final Object... args) {
         super(source, format, args);
     }
 
@@ -42,7 +45,8 @@ public final class InferenceException extends StatementSourceException {
         super(stmt.sourceReference(), message, cause);
     }
 
-    public InferenceException(final @NonNull CommonStmtCtx stmt, final @NonNull String format,
+    @FormatMethod
+    public InferenceException(final @NonNull CommonStmtCtx stmt, @FormatString final @NonNull String format,
             final Object... args) {
         super(stmt.sourceReference(), format, args);
     }
@@ -57,8 +61,9 @@ public final class InferenceException extends StatementSourceException {
      * @param args Format string arguments, according to {@link String#format(String, Object...)}
      * @throws InferenceException if the expression evaluates to true.
      */
+    @FormatMethod
     public static void throwIf(final boolean expression, final @NonNull StatementSourceReference source,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         if (expression) {
             throw new InferenceException(source, format, args);
         }
@@ -74,8 +79,9 @@ public final class InferenceException extends StatementSourceException {
      * @param args Format string arguments, according to {@link String#format(String, Object...)}
      * @throws InferenceException if the expression evaluates to true.
      */
+    @FormatMethod
     public static void throwIf(final boolean expression, final @NonNull CommonStmtCtx stmt,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         if (expression) {
             throw new InferenceException(stmt.sourceReference(), format, args);
         }
@@ -92,8 +98,9 @@ public final class InferenceException extends StatementSourceException {
      * @return Object if it is not null
      * @throws InferenceException if object is null
      */
+    @FormatMethod
     public static <T> @NonNull T throwIfNull(final @Nullable T obj, final @NonNull CommonStmtCtx stmt,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         if (obj == null) {
             throw new InferenceException(stmt.sourceReference(), format, args);
         }
@@ -111,8 +118,9 @@ public final class InferenceException extends StatementSourceException {
      * @return Object if it is not null
      * @throws InferenceException if object is null
      */
+    @FormatMethod
     public static <T> @NonNull T throwIfNull(final @Nullable T obj, final @NonNull StatementSourceReference source,
-            final @NonNull String format, final Object... args) {
+            @FormatString final @NonNull String format, final Object... args) {
         if (obj == null) {
             throw new InferenceException(source, format, args);
         }
