@@ -19,7 +19,6 @@ module org.opendaylight.yangtools.yang.repo.spi {
 
     // Annotations
     requires static transitive org.eclipse.jdt.annotation;
-    requires static com.github.spotbugs.annotations;
     requires static com.google.errorprone.annotations;
     requires static org.gaul.modernizer_maven_annotations;
     requires static org.osgi.annotation.bundle;

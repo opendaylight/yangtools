@@ -7,10 +7,10 @@
  */
 package org.opendaylight.yangtools.binding.data.codec.impl;
 
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import org.eclipse.jdt.annotation.NonNull;
+import org.eclipse.jdt.annotation.Nullable;
 
 /**
  * Abstract base class for lazily-instantiated {@link CodecContextSupplier} instances.
@@ -25,8 +25,8 @@ abstract sealed class LazyCodecContextSupplier<C extends CodecContext> implement
 
     static {
         try {
-            INSTANCE = MethodHandles.lookup().findVarHandle(LazyCodecContextSupplier.class, "instance",
-                CodecContext.class);
+            INSTANCE = MethodHandles.lookup()
+                .findVarHandle(LazyCodecContextSupplier.class, "instance", CodecContext.class);
         } catch (NoSuchFieldException | IllegalAccessException e) {
             throw new ExceptionInInitializerError(e);
         }
@@ -34,8 +34,7 @@ abstract sealed class LazyCodecContextSupplier<C extends CodecContext> implement
 
     // Accessed via INSTANCE
     @SuppressWarnings("unused")
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
-    private volatile C instance;
+    private volatile @Nullable C instance;
 
     @Override
     public final C getCodecContext() {

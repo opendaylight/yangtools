@@ -7,7 +7,6 @@
  */
 package org.opendaylight.yangtools.binding.data.codec.impl;
 
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import org.eclipse.jdt.annotation.NonNull;
@@ -25,14 +24,14 @@ final class StructuralContainerCodecContext<D extends DataObject> extends Contai
 
     static {
         try {
-            EMPTY_OBJECT = MethodHandles.lookup().findVarHandle(StructuralContainerCodecContext.class,
-                "emptyObject", DataObject.class);
+            EMPTY_OBJECT = MethodHandles.lookup()
+                .findVarHandle(StructuralContainerCodecContext.class, "emptyObject", DataObject.class);
         } catch (NoSuchFieldException | IllegalAccessException e) {
             throw new ExceptionInInitializerError(e);
         }
     }
 
-    @SuppressFBWarnings(value = "URF_UNREAD_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile @Nullable D emptyObject = null;
 
     StructuralContainerCodecContext(final Class<D> cls, final ContainerRuntimeType type,
