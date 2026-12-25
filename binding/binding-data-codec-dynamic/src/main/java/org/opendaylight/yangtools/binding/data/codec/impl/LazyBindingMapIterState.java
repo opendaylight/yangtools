@@ -13,9 +13,7 @@ import static org.opendaylight.yangtools.binding.data.codec.impl.LazyBindingList
 import com.google.common.collect.AbstractIterator;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterators;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.invoke.VarHandle;
 import java.util.AbstractSet;
 import java.util.Iterator;
@@ -44,7 +42,7 @@ final class LazyBindingMapIterState<K extends Key<V>, V extends EntryObject<?, V
     private static final VarHandle LOOKUP_MAP;
 
     static {
-        final Lookup lookup = MethodHandles.lookup();
+        final var lookup = MethodHandles.lookup();
         try {
             ENTRY_SET = lookup.findVarHandle(LazyBindingMapIterState.class, "entrySet", EntrySet.class);
             KEY_SET = lookup.findVarHandle(LazyBindingMapIterState.class, "keySet", KeySet.class);
@@ -58,13 +56,13 @@ final class LazyBindingMapIterState<K extends Key<V>, V extends EntryObject<?, V
     private final @NonNull Values<K, V> values;
 
     // Secondary views derived from values, used via varhandles above
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile KeySet<K, V> keySet;
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile EntrySet<K, V> entrySet;
 
     // Lookup map, instantiated on demand, used via varhandle above
-    @SuppressFBWarnings(value = "URF_UNREAD_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile ImmutableMap<K, V> lookupMap;
 
     LazyBindingMapIterState(final LazyBindingMap<K, V> map) {

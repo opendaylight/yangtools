@@ -12,7 +12,6 @@ import static java.util.Objects.requireNonNull;
 import com.google.common.collect.ImmutableCollection;
 import com.google.common.collect.ImmutableSet;
 import edu.umd.cs.findbugs.annotations.CheckReturnValue;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
@@ -63,8 +62,8 @@ abstract sealed class DataContainerCodecContext<D extends DataContainer, R exten
 
     static {
         try {
-            EVENT_STREAM_SERIALIZER = MethodHandles.lookup().findVarHandle(DataContainerCodecContext.class,
-                "eventStreamSerializer", DataContainerSerializer.class);
+            EVENT_STREAM_SERIALIZER = MethodHandles.lookup()
+                .findVarHandle(DataContainerCodecContext.class, "eventStreamSerializer", DataContainerSerializer.class);
         } catch (NoSuchFieldException | IllegalAccessException e) {
             throw new ExceptionInInitializerError(e);
         }
@@ -74,7 +73,7 @@ abstract sealed class DataContainerCodecContext<D extends DataContainer, R exten
     private final @NonNull ChildAddressabilitySummary childAddressabilitySummary;
 
     // Accessed via a VarHandle
-    @SuppressFBWarnings(value = "UUF_UNUSED_FIELD", justification = "https://github.com/spotbugs/spotbugs/issues/2749")
+    @SuppressWarnings("unused")
     private volatile DataContainerSerializer eventStreamSerializer;
 
     DataContainerCodecContext(final P prototype) {

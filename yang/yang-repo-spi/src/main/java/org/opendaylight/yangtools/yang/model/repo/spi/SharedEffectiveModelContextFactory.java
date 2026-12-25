@@ -20,7 +20,6 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.common.util.concurrent.SettableFuture;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.lang.ref.Cleaner;
@@ -31,7 +30,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.Nullable;
@@ -77,8 +75,6 @@ final class SharedEffectiveModelContextFactory implements EffectiveModelContextF
         // - SettableFuture, in which case the model is being computed
         // - Reference, in which case the model is available through the reference (unless cleared)
         @SuppressWarnings("unused")
-        @SuppressFBWarnings(value = "URF_UNREAD_FIELD",
-            justification = "https://github.com/spotbugs/spotbugs/issues/2749")
         private volatile Object state = SettableFuture.create();
 
         @SuppressWarnings("unchecked")
@@ -112,7 +108,7 @@ final class SharedEffectiveModelContextFactory implements EffectiveModelContextF
     private static final Logger LOG = LoggerFactory.getLogger(SharedEffectiveModelContextFactory.class);
     private static final Cleaner CLEANER = Cleaner.create();
 
-    private final ConcurrentMap<Set<SourceIdentifier>, CacheEntry> cache = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Set<SourceIdentifier>, CacheEntry> cache = new ConcurrentHashMap<>();
     private final AssembleSources assembleSources;
     private final SchemaRepository repository;
 
