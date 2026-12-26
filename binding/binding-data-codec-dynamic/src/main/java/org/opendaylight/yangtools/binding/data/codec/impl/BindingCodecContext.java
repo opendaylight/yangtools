@@ -155,7 +155,7 @@ public final class BindingCodecContext extends AbstractBindingNormalizedNodeSeri
     @VisibleForTesting
     static final @NonNull SchemaUnawareCodec NOOP_CODEC = new SchemaUnawareCodec() {
         @Override
-        protected Object serializeImpl(final Object input) {
+        Object serializeImpl(final Object input) {
             return BuiltInType.checkValue(input);
         }
 

@@ -95,7 +95,7 @@ final class EncapsulatedValueCodec extends SchemaUnawareCodec {
 
     @Override
     @SuppressWarnings("checkstyle:illegalCatch")
-    protected Object serializeImpl(final Object input) {
+    Object serializeImpl(final Object input) {
         try {
             return verifyNotNull(getter.invokeExact(input));
         } catch (Throwable e) {

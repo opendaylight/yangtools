@@ -38,7 +38,7 @@ abstract sealed class AbstractOpaqueCodecContext<T extends OpaqueObject<T>> exte
 
     private final AbstractValueCodec<Object, Object> valueCodec = new AbstractValueCodec<>() {
         @Override
-        protected Object serializeImpl(final Object input) {
+        Object serializeImpl(final Object input) {
             final T cast;
             try {
                 cast = getBindingClass().cast(input);

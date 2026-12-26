@@ -80,7 +80,7 @@ abstract sealed class CompositeValueCodec extends AbstractValueCodec<Object, Obj
     abstract @NonNull Object domToBinding(@NonNull Object domValue);
 
     @Override
-    protected Object serializeImpl(final Object input) {
+    Object serializeImpl(final Object input) {
         return bindingToDom(typeObjectCodec.serialize(input));
     }
 
