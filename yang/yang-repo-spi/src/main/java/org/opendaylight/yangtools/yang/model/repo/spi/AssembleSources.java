@@ -74,7 +74,7 @@ final class AssembleSources implements AsyncFunction<List<YangIRSource>, Effecti
         switch (parserMode) {
             case null -> throw new NullPointerException();
             case DEFAULT_MODE -> {
-                res = SourceLinkage.of(ImportResolutionMode.DEFAULT, deps);
+                res = SourceLinker.of(ImportResolutionMode.DEFAULT).link(deps);
                 parserConfig = YangParserConfiguration.DEFAULT;
             }
         }

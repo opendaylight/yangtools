@@ -76,7 +76,7 @@ class DependencyResolverTest {
         assertEquals(ImmutableMultimap.of(), resolved.unsatisfiedImports());
     }
 
-    private static RevisionSourceLinkage resolveResources(final String... resourceNames) throws Exception {
+    private static SourceLinkage resolveResources(final String... resourceNames) throws Exception {
         final var map = new HashMap<SourceIdentifier, SourceInfo>();
         for (var resourceName : resourceNames) {
             final var info = TEXT_TO_IR.transformSource(
@@ -84,6 +84,6 @@ class DependencyResolverTest {
                 .extractSourceInfo();
             map.put(info.sourceId(), info);
         }
-        return new RevisionSourceLinkage(map);
+        return RevisionSourceLinker.INSTANCE.link(map);
     }
 }

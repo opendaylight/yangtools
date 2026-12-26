@@ -8,14 +8,15 @@
 package org.opendaylight.yangtools.yang.model.repo.spi;
 
 import java.util.Collection;
-import java.util.Map;
+import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.yang.model.api.source.SourceDependency;
 import org.opendaylight.yangtools.yang.model.api.source.SourceIdentifier;
-import org.opendaylight.yangtools.yang.model.spi.source.SourceInfo;
 
-final class RevisionSourceLinkage extends SourceLinkage {
-    RevisionSourceLinkage(final Map<SourceIdentifier, SourceInfo> depInfo) {
-        super(depInfo);
+final class RevisionSourceLinker extends SourceLinker {
+    static final @NonNull RevisionSourceLinker INSTANCE = new RevisionSourceLinker();
+
+    private RevisionSourceLinker() {
+        // Hidden on purpose
     }
 
     @Override
