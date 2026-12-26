@@ -23,7 +23,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-import org.eclipse.jdt.annotation.NonNull;
+import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.concepts.AbstractObjectRegistration;
 import org.opendaylight.yangtools.concepts.Registration;
 import org.opendaylight.yangtools.yang.model.api.source.SourceIdentifier;
@@ -164,14 +164,18 @@ public abstract class AbstractSchemaRepository implements SchemaRepository, Sche
                 }
             }
 
-            // Notify first, so translator-type listeners, who react by registering a source
-            // do not cause infinite loop.
+            // notify first, so translator-type listeners, who react by registering a source, do not cause infinite loop
             listener.schemaSourceRegistered(col);
             listeners.add(ret);
         }
         return ret;
     }
 
+    private synchronized void removeListener(final SchemaListenerRegistration reg) {
+        listeners.remove(reg);
+    }
+
+    @NonNullByDefault
     private final class SchemaListenerRegistration extends AbstractObjectRegistration<SchemaSourceListener> {
         SchemaListenerRegistration(final SchemaSourceListener listener) {
             super(listener);
@@ -179,21 +183,20 @@ public abstract class AbstractSchemaRepository implements SchemaRepository, Sche
 
         @Override
         protected void removeRegistration() {
-            synchronized (AbstractSchemaRepository.this) {
-                listeners.remove(this);
-            }
+            removeListener(this);
         }
     }
 
+    @NonNullByDefault
     private final class SchemaSourceRegistration extends AbstractObjectRegistration<PotentialSchemaSource<?>> {
-        private final @NonNull SchemaSourceProvider<?> provider;
+        private final SchemaSourceProvider<?> provider;
 
         SchemaSourceRegistration(final PotentialSchemaSource<?> source, final SchemaSourceProvider<?> provider) {
             super(source);
             this.provider = requireNonNull(provider);
         }
 
-        @NonNull SchemaSourceProvider<?> provider() {
+        SchemaSourceProvider<?> provider() {
             return provider;
         }
 
