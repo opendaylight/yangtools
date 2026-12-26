@@ -40,22 +40,28 @@ final class KarafYangModuleInfoRegistry extends YangModuleInfoRegistry implement
     }
 
     @Override
-    public synchronized void deploymentEvent(final DeploymentEvent event) {
+    public void deploymentEvent(final DeploymentEvent event) {
         LOG.debug("Features service indicates {}", event);
         switch (event) {
-            case DEPLOYMENT_STARTED:
-            case BUNDLES_INSTALLED:
-                updatesEnabled = false;
-                LOG.debug("BindingRuntimeContext updates disabled");
-                break;
-            case BUNDLES_RESOLVED:
-            case DEPLOYMENT_FINISHED:
-            default:
-                updatesEnabled = true;
-                LOG.debug("BindingRuntimeContext updates enabled");
-                if (scannerEnabled) {
-                    delegate.enableScannerAndUpdate();
-                }
+            case DEPLOYMENT_STARTED, BUNDLES_INSTALLED -> disableUpdates();
+            case BUNDLES_RESOLVED, DEPLOYMENT_FINISHED -> enableUpdates();
+            default -> {
+                LOG.warn("Unknown event {}, assuming updates should be enabled", event);
+                enableUpdates();
+            }
+        }
+    }
+
+    private synchronized void disableUpdates() {
+        updatesEnabled = false;
+        LOG.debug("BindingRuntimeContext updates disabled");
+    }
+
+    private synchronized void enableUpdates() {
+        updatesEnabled = true;
+        LOG.debug("BindingRuntimeContext updates enabled");
+        if (scannerEnabled) {
+            delegate.enableScannerAndUpdate();
         }
     }
 
