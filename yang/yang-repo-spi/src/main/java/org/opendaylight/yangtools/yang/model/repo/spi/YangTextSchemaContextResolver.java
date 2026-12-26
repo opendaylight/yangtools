@@ -30,6 +30,7 @@ import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicReference;
 import org.eclipse.jdt.annotation.NonNull;
+import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
 import org.opendaylight.yangtools.concepts.AbstractRegistration;
 import org.opendaylight.yangtools.concepts.Registration;
@@ -96,6 +97,24 @@ public final class YangTextSchemaContextResolver implements AutoCloseable, Schem
     }
 
     /**
+     * Register a URL containing a YANG text.
+     *
+     * @param url YANG text source URL
+     * @return a YangTextSchemaSourceRegistration for this URL
+     * @throws YangSyntaxErrorException When the YANG file is syntactically invalid
+     * @throws IOException when the URL is not readable
+     * @throws SchemaSourceException When parsing encounters general error
+     * @throws NullPointerException if {@code url} is {@code null}
+     */
+    @NonNullByDefault
+    public Registration registerSource(final URL url)
+            throws SchemaSourceException, IOException, YangSyntaxErrorException {
+        final String path = url.getPath();
+        final String fileName = path.substring(path.lastIndexOf('/') + 1);
+        return registerSource(new URLYangTextSource(guessSourceIdentifier(fileName), url, StandardCharsets.UTF_8));
+    }
+
+    /**
      * Register a {@link YangTextSource}.
      *
      * @param source YANG text source
@@ -105,7 +124,8 @@ public final class YangTextSchemaContextResolver implements AutoCloseable, Schem
      * @throws SchemaSourceException When parsing encounters general error
      * @throws NullPointerException if {@code source} is {@code null}
      */
-    public @NonNull Registration registerSource(final @NonNull YangTextSource source)
+    @NonNullByDefault
+    public Registration registerSource(final YangTextSource source)
             throws SchemaSourceException, IOException, YangSyntaxErrorException {
         YangIRSource irSource;
         try {
@@ -172,33 +192,20 @@ public final class YangTextSchemaContextResolver implements AutoCloseable, Schem
             return new AbstractRegistration() {
                 @Override
                 protected void removeRegistration() {
-                    synchronized (YangTextSchemaContextResolver.this) {
-                        requiredSources.remove(parsedId);
-                        LOG.trace("Removed source {} from schema context requirements", parsedId);
-                        version = new Object();
-                        reg.close();
-                        texts.remove(parsedId, text);
-                    }
+                    unregisterSource(parsedId, reg, text);
                 }
             };
         }
     }
 
-    /**
-     * Register a URL containing a YANG text.
-     *
-     * @param url YANG text source URL
-     * @return a YangTextSchemaSourceRegistration for this URL
-     * @throws YangSyntaxErrorException When the YANG file is syntactically invalid
-     * @throws IOException when the URL is not readable
-     * @throws SchemaSourceException When parsing encounters general error
-     * @throws NullPointerException if {@code url} is {@code null}
-     */
-    public @NonNull Registration registerSource(final @NonNull URL url)
-            throws SchemaSourceException, IOException, YangSyntaxErrorException {
-        final String path = url.getPath();
-        final String fileName = path.substring(path.lastIndexOf('/') + 1);
-        return registerSource(new URLYangTextSource(guessSourceIdentifier(fileName), url, StandardCharsets.UTF_8));
+    @NonNullByDefault
+    private synchronized void unregisterSource(final SourceIdentifier parsedId, final Registration reg,
+            final YangTextSource text) {
+        requiredSources.remove(parsedId);
+        LOG.trace("Removed source {} from schema context requirements", parsedId);
+        version = new Object();
+        reg.close();
+        texts.remove(parsedId, text);
     }
 
     /**
@@ -253,7 +260,8 @@ public final class YangTextSchemaContextResolver implements AutoCloseable, Schem
         return local;
     }
 
-    private static SourceIdentifier guessSourceIdentifier(final @NonNull String fileName) {
+    @NonNullByDefault
+    private static SourceIdentifier guessSourceIdentifier(final String fileName) {
         try {
             return SourceIdentifier.ofYangFileName(fileName);
         } catch (IllegalArgumentException e) {
