@@ -8,6 +8,7 @@
 package org.opendaylight.yangtools.yang.model.repo.spi;
 
 import com.google.common.annotations.Beta;
+import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.concepts.Registration;
 import org.opendaylight.yangtools.yang.model.api.source.SourceIdentifier;
 import org.opendaylight.yangtools.yang.model.api.source.SourceRepresentation;
@@ -28,8 +29,8 @@ public interface SchemaSourceRegistry {
      * @param source Schema source details
      * @return A registration handle. Invoking {@link Registration#close()} will cancel the registration.
      */
-    <T extends SourceRepresentation> Registration registerSchemaSource(SchemaSourceProvider<? super T> provider,
-        PotentialSchemaSource<T> source);
+    <T extends SourceRepresentation> @NonNull Registration registerSchemaSource(
+        SchemaSourceProvider<? super T> provider, PotentialSchemaSource<T> source);
 
     /**
      * Register a schema source listener. The listener will be notified as new sources and their representations become
@@ -38,5 +39,5 @@ public interface SchemaSourceRegistry {
      * @param listener Schema source listener
      * @return A registration handle. Invoking {@link Registration#close()} will cancel the registration.
      */
-    Registration registerSchemaSourceListener(SchemaSourceListener listener);
+    @NonNull Registration registerSchemaSourceListener(SchemaSourceListener listener);
 }
