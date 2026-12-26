@@ -341,13 +341,17 @@ public final class YangTextSchemaContextResolver implements AutoCloseable, Schem
     }
 
     @Override
-    public synchronized @NonNull ListenableFuture<YangTextSource> getSource(final SourceIdentifier sourceIdentifier) {
-        final var ret = texts.get(sourceIdentifier);
+    public ListenableFuture<YangTextSource> getSource(final SourceIdentifier sourceId) {
+        return getSourceLocked(sourceId);
+    }
 
-        LOG.debug("Lookup {} result {}", sourceIdentifier, ret);
+    private synchronized @NonNull ListenableFuture<YangTextSource> getSourceLocked(final SourceIdentifier sourceId) {
+        final var ret = texts.get(sourceId);
+
+        LOG.debug("Lookup {} result {}", sourceId, ret);
         if (ret.isEmpty()) {
             return Futures.immediateFailedFuture(
-                new MissingSchemaSourceException(sourceIdentifier, "URL for " + sourceIdentifier + " not registered"));
+                new MissingSchemaSourceException(sourceId, "URL for " + sourceId + " not registered"));
         }
 
         return Futures.immediateFuture(ret.iterator().next());
@@ -358,13 +362,21 @@ public final class YangTextSchemaContextResolver implements AutoCloseable, Schem
      *
      * @return An immutable point-in-time view of available sources.
      */
-    public synchronized Set<SourceIdentifier> getAvailableSources() {
+    public Set<SourceIdentifier> getAvailableSources() {
+        return getAvailableSourcesLocked();
+    }
+
+    private synchronized Set<SourceIdentifier> getAvailableSourcesLocked() {
         return ImmutableSet.copyOf(texts.keySet());
     }
 
     @Beta
-    public synchronized Collection<YangTextSource> getSourceTexts(final SourceIdentifier sourceIdentifier) {
-        return ImmutableSet.copyOf(texts.get(sourceIdentifier));
+    public Collection<YangTextSource> getSourceTexts(final SourceIdentifier sourceId) {
+        return getSourceTextsLocked(sourceId);
+    }
+
+    private synchronized Collection<YangTextSource> getSourceTextsLocked(final SourceIdentifier sourceId) {
+        return ImmutableSet.copyOf(texts.get(sourceId));
     }
 
     @Beta
@@ -383,7 +395,7 @@ public final class YangTextSchemaContextResolver implements AutoCloseable, Schem
         try {
             return future.get();
         } catch (InterruptedException e) {
-            throw new IllegalStateException("Interrupted while waiting for SchemaContext assembly", e);
+            throw new IllegalStateException("Interrupted while waiting for ScheentifiermaContext assembly", e);
         } catch (ExecutionException e) {
             if (e.getCause() instanceof SchemaResolutionException sre) {
                 throw sre;
