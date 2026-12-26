@@ -27,10 +27,10 @@ final class LeafSetNodeCodecContext extends ValueNodeCodecContext.WithCodec {
     }
 
     @Override
-    protected ImmutableCollection<?> deserializeObject(final NormalizedNode normalizedNode) {
-        if (normalizedNode instanceof LeafSetNode<?>) {
+    ImmutableCollection<?> deserializeObject(final NormalizedNode normalizedNode) {
+        if (normalizedNode instanceof LeafSetNode<?> leafSetNode) {
             @SuppressWarnings("unchecked")
-            final var domValues = ((LeafSetNode<Object>) normalizedNode).body();
+            final var domValues = ((LeafSetNode<Object>) leafSetNode).body();
             final var codec = getValueCodec();
             final var builder = builderFactory.apply(domValues.size());
             for (var valueNode : domValues) {

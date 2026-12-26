@@ -95,7 +95,7 @@ abstract sealed class AbstractOpaqueCodecContext<T extends OpaqueObject<T>> exte
     }
 
     @Override
-    protected final @NonNull Object deserializeObject(final NormalizedNode normalizedNode) {
+    final @NonNull Object deserializeObject(final NormalizedNode normalizedNode) {
         return deserialize(normalizedNode);
     }
 

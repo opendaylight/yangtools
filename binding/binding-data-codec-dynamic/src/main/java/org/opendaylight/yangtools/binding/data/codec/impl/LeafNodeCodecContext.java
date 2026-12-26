@@ -64,7 +64,7 @@ sealed class LeafNodeCodecContext extends ValueNodeCodecContext.WithCodec {
     }
 
     @Override
-    protected Object deserializeObject(final NormalizedNode normalizedNode) {
+    final Object deserializeObject(final NormalizedNode normalizedNode) {
         return normalizedNode != null ? getValueCodec().deserialize(normalizedNode.body()) : null;
     }
 
