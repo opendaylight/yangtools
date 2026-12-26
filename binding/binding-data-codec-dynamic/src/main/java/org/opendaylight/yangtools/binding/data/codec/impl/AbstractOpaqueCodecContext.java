@@ -56,7 +56,7 @@ abstract sealed class AbstractOpaqueCodecContext<T extends OpaqueObject<T>> exte
         }
 
         @Override
-        protected Object deserializeImpl(final Object input) {
+        Object deserializeImpl(final Object input) {
             checkArgument(input instanceof NormalizedNode, "Unexpected input %s", input);
             return deserializeObject((NormalizedNode) input);
         }

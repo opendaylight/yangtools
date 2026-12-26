@@ -160,7 +160,7 @@ public final class BindingCodecContext extends AbstractBindingNormalizedNodeSeri
         }
 
         @Override
-        protected Object deserializeImpl(final Object input) {
+        Object deserializeImpl(final Object input) {
             return BuiltInType.checkValue(input);
         }
     };

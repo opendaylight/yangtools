@@ -73,7 +73,7 @@ abstract sealed class CompositeValueCodec extends AbstractValueCodec<Object, Obj
     }
 
     @Override
-    protected Object deserializeImpl(final Object input) {
+    Object deserializeImpl(final Object input) {
         return typeObjectCodec.deserialize(domToBinding(input));
     }
 

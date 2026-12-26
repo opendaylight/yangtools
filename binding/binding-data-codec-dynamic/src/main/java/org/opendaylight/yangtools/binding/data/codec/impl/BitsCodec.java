@@ -21,10 +21,8 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ExecutionException;
@@ -32,7 +30,6 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.binding.BitsTypeObject;
 import org.opendaylight.yangtools.binding.contract.Naming;
 import org.opendaylight.yangtools.yang.model.api.type.BitsTypeDefinition;
-import org.opendaylight.yangtools.yang.model.api.type.BitsTypeDefinition.Bit;
 
 // FIXME: 'SchemaUnawareCodec' is not correct: we use BitsTypeDefinition in construction
 final class BitsCodec extends SchemaUnawareCodec {
@@ -65,23 +62,22 @@ final class BitsCodec extends SchemaUnawareCodec {
     static @NonNull BitsCodec of(final Class<?> returnType, final BitsTypeDefinition rootType)
             throws ExecutionException {
         return CACHE.get(returnType.asSubclass(BitsTypeObject.class), () -> {
-            final Map<String, Method> getters = new LinkedHashMap<>();
-            final Set<String> ctorArgs = new TreeSet<>();
+            final var getters = new LinkedHashMap<String, Method>();
+            final var ctorArgs = new TreeSet<String>();
 
-            for (Bit bit : rootType.getBits()) {
-                final Method valueGetter = returnType.getMethod(Naming.GETTER_PREFIX
-                    + Naming.getClassName(bit.getName()));
+            for (var bit : rootType.getBits()) {
+                final var valueGetter = returnType.getMethod(Naming.GETTER_PREFIX + Naming.getClassName(bit.getName()));
                 ctorArgs.add(bit.getName());
                 getters.put(bit.getName(), valueGetter);
             }
             Constructor<?> constructor = null;
-            for (Constructor<?> cst : returnType.getConstructors()) {
+            for (var cst : returnType.getConstructors()) {
                 if (!cst.getParameterTypes()[0].equals(returnType)) {
                     constructor = cst;
                 }
             }
 
-            final MethodHandle ctor = MethodHandles.publicLookup().unreflectConstructor(constructor)
+            final var ctor = MethodHandles.publicLookup().unreflectConstructor(constructor)
                     .asSpreader(Boolean[].class, ctorArgs.size()).asType(CONSTRUCTOR_INVOKE_TYPE);
             return new BitsCodec(ctor, ctorArgs, getters);
         });
@@ -89,10 +85,10 @@ final class BitsCodec extends SchemaUnawareCodec {
 
     @Override
     @SuppressWarnings("checkstyle:illegalCatch")
-    protected Object deserializeImpl(final Object input) {
+    Object deserializeImpl(final Object input) {
         checkArgument(input instanceof Set);
         @SuppressWarnings("unchecked")
-        final Set<String> casted = (Set<String>) input;
+        final var casted = (Set<String>) input;
 
         /*
          * We can do this walk based on field set sorted by name, since constructor arguments in Java Binding are
@@ -100,7 +96,7 @@ final class BitsCodec extends SchemaUnawareCodec {
          *
          * This means we will construct correct array for construction of bits object.
          */
-        final Boolean[] args = new Boolean[ctorArgs.size()];
+        final var args = new Boolean[ctorArgs.size()];
         int currentArg = 0;
         for (String value : ctorArgs) {
             args[currentArg++] = casted.contains(value);
@@ -115,8 +111,8 @@ final class BitsCodec extends SchemaUnawareCodec {
 
     @Override
     protected Set<String> serializeImpl(final Object input) {
-        final Collection<String> result = new ArrayList<>(getters.size());
-        for (Entry<String, Method> valueGet : getters.entrySet()) {
+        final var result = new ArrayList<String>(getters.size());
+        for (var valueGet : getters.entrySet()) {
             final Boolean value;
             try {
                 value = (Boolean) valueGet.getValue().invoke(input);

@@ -84,7 +84,7 @@ final class EncapsulatedValueCodec extends SchemaUnawareCodec {
 
     @Override
     @SuppressWarnings({ "null", "checkstyle:illegalCatch" })
-    protected Object deserializeImpl(final Object input) {
+    Object deserializeImpl(final Object input) {
         try {
             return constructor.invokeExact(input);
         } catch (Throwable e) {
