@@ -24,13 +24,13 @@ abstract class AbstractDataTreeTip implements DataTreeTip {
      */
     abstract TreeNode getTipRoot();
 
-    abstract YangInstanceIdentifier getRootPath();
+    abstract YangInstanceIdentifier rootPath();
 
     @Override
     public final void validate(final DataTreeModification modification) throws DataValidationFailedException {
         final var mod = accessMod(modification);
         try {
-            mod.validate(getRootPath(), getTipRoot());
+            mod.validate(rootPath(), getTipRoot());
         } catch (IllegalStateException e) {
             // API-compat conversion
             throw new IllegalArgumentException(e.getMessage(), e);
@@ -41,7 +41,7 @@ abstract class AbstractDataTreeTip implements DataTreeTip {
     public final DataTreeCandidateTip prepare(final DataTreeModification modification) {
         final var mod = accessMod(modification);
         try {
-            return mod.prepare(getRootPath(), getTipRoot());
+            return mod.prepare(rootPath(), getTipRoot());
         } catch (IllegalStateException e) {
             // API-compat conversion
             throw new IllegalArgumentException(e.getMessage(), e);

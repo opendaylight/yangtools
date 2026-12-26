@@ -186,12 +186,17 @@ public final class InMemoryDataTree extends AbstractDataTreeTip implements DataT
 
     @Override
     public YangInstanceIdentifier getRootPath() {
-        return treeConfig.getRootPath();
+        return rootPath();
     }
 
     @Override
     TreeNode getTipRoot() {
         return currentState().getRoot();
+    }
+
+    @Override
+    YangInstanceIdentifier rootPath() {
+        return treeConfig.getRootPath();
     }
 
     @Override

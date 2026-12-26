@@ -22,6 +22,11 @@ abstract class AbstractDataTreeCandidate extends AbstractDataTreeTip implements 
     }
 
     @Override
+    final YangInstanceIdentifier rootPath() {
+        return rootPath;
+    }
+
+    @Override
     public final YangInstanceIdentifier getRootPath() {
         return rootPath;
     }
