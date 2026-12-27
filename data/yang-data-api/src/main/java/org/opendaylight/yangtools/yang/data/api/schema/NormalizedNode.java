@@ -11,7 +11,6 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.concepts.Mutable;
 import org.opendaylight.yangtools.concepts.PrettyTree;
-import org.opendaylight.yangtools.concepts.PrettyTreeAware;
 import org.opendaylight.yangtools.yang.common.Ordering;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.PathArgument;
 
@@ -47,7 +46,7 @@ import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.PathArgum
  *               boundary -- like RFC8528. Hence we cannot really have a reasonably-structured concept of unverified
  *               data. Nevertheless, this interface should be named 'NormalizedData'.
  */
-public sealed interface NormalizedNode extends NormalizedData, PrettyTreeAware
+public sealed interface NormalizedNode extends NormalizedData
         permits AbstractNormalizedNode, DataContainerChild, NormalizedNodeContainer, ValueNode {
     @Override
     Class<? extends NormalizedNode> contract();
