@@ -56,7 +56,7 @@ final class ImmutableSystemMapNode extends AbstractSystemMapNode {
 
     @Override
     public Collection<MapEntryNode> wrappedValue() {
-        return UnmodifiableCollection.create(value());
+        return UnmodifiableCollection.of(value());
     }
 
     @Override
