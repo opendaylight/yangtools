@@ -20,7 +20,6 @@ import org.slf4j.LoggerFactory;
  * method. We allow tuning the default indentation at runtime, but choose a fixed string table size.
  */
 final class PrettyTreeIndent {
-    private static final Logger LOG = LoggerFactory.getLogger(PrettyTreeIndent.class);
     private static final int DEFAULT_INDENT = 4;
     /**
      * Size of indent table. The idea is to strike a balance between memory footprint and the number of operations we
@@ -33,31 +32,26 @@ final class PrettyTreeIndent {
     static {
         int indent = Integer.getInteger("org.opendaylight.yangtools.concepts.pretty-tree-indent", DEFAULT_INDENT);
         if (indent < 1) {
-            LOG.warn("Invalid pretty-tree-indent {}, using {} instead", indent, DEFAULT_INDENT);
+            logger().warn("Invalid pretty-tree-indent {}, using {} instead", indent, DEFAULT_INDENT);
             indent = DEFAULT_INDENT;
         } else if (indent != DEFAULT_INDENT) {
-            LOG.info("Using pretty-tree-indent {}", indent);
+            logger().info("Using pretty-tree-indent {}", indent);
         }
 
-        final String one = " ".repeat(indent);
-        final String[] strings = new String[INDENT_STRINGS_SIZE];
+        final var one = " ".repeat(indent);
+        final var strings = new String[INDENT_STRINGS_SIZE];
         for (int i = 0; i < INDENT_STRINGS_SIZE; i++) {
             strings[i] = one.repeat(i).intern();
         }
         INDENT_STRINGS = strings;
     }
 
-    private PrettyTreeIndent() {
-        // Hidden on purpose
+    private static Logger logger() {
+        return LoggerFactory.getLogger(PrettyTreeIndent.class);
     }
 
-    static void indent(final StringBuilder sb, final int depth) {
-        int remaining = depth;
-        while (remaining >= INDENT_STRINGS_SIZE) {
-            sb.append(INDENT_STRINGS[INDENT_STRINGS_SIZE - 1]);
-            remaining -= INDENT_STRINGS_SIZE;
-        }
-        sb.append(INDENT_STRINGS[remaining]);
+    private PrettyTreeIndent() {
+        // hidden on purpose
     }
 
     static void indent(final Appendable appendable, final int depth) throws IOException {
@@ -67,5 +61,14 @@ final class PrettyTreeIndent {
             remaining -= INDENT_STRINGS_SIZE;
         }
         appendable.append(INDENT_STRINGS[remaining]);
+    }
+
+    static void indent(final StringBuilder sb, final int depth) {
+        int remaining = depth;
+        while (remaining >= INDENT_STRINGS_SIZE) {
+            sb.append(INDENT_STRINGS[INDENT_STRINGS_SIZE - 1]);
+            remaining -= INDENT_STRINGS_SIZE;
+        }
+        sb.append(INDENT_STRINGS[remaining]);
     }
 }
