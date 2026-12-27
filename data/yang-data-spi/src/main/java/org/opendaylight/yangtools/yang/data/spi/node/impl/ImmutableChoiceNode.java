@@ -12,7 +12,6 @@ import static java.util.Objects.requireNonNull;
 import java.util.Collection;
 import java.util.Map;
 import org.eclipse.jdt.annotation.NonNull;
-import org.opendaylight.yangtools.util.ImmutableOffsetMap;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
 import org.opendaylight.yangtools.yang.data.api.schema.AbstractChoiceNode;
 import org.opendaylight.yangtools.yang.data.api.schema.ChoiceNode;
@@ -26,8 +25,7 @@ final class ImmutableChoiceNode extends AbstractChoiceNode {
 
     ImmutableChoiceNode(final NodeIdentifier name, final Map<NodeIdentifier, Object> children) {
         this.name = requireNonNull(name);
-        // FIXME: move this to caller
-        this.children = ImmutableOffsetMap.unorderedCopyOf(children);
+        this.children = requireNonNull(children);
     }
 
     @Override
