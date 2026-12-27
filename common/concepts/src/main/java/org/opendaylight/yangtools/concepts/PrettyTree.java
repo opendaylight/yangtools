@@ -7,11 +7,9 @@
  */
 package org.opendaylight.yangtools.concepts;
 
-import static com.google.common.base.Preconditions.checkArgument;
-
 import java.io.IOException;
 import java.util.function.Supplier;
-import org.eclipse.jdt.annotation.NonNull;
+import org.eclipse.jdt.annotation.NonNullByDefault;
 
 /**
  * A capture of a tree-like construct, which can be formatted into a pretty-printed tree. The string can be acquired
@@ -27,16 +25,17 @@ import org.eclipse.jdt.annotation.NonNull;
  *   </code>
  * </pre>
  */
+@NonNullByDefault
 public abstract class PrettyTree implements PrettyString, Supplier<String> {
     @Override
-    public @NonNull String get() {
+    public String get() {
         final var sb = new StringBuilder();
         appendTo(sb, 0);
         return sb.toString();
     }
 
     @Override
-    public final @NonNull String toString() {
+    public final String toString() {
         return get();
     }
 
@@ -48,9 +47,8 @@ public abstract class PrettyTree implements PrettyString, Supplier<String> {
      * @throws NullPointerException if {@code sb} is null
      * @throws IllegalArgumentException if {@code depth} is negative
      */
-    protected static final void appendIndent(final @NonNull StringBuilder sb, final int depth) {
-        checkArgument(depth >= 0, "Invalid depth %s", depth);
-        PrettyTreeIndent.indent(sb, depth);
+    protected static final void appendIndent(final StringBuilder sb, final int depth) {
+        PrettyTreeIndent.indent(sb, checkDepth(depth));
     }
 
     /**
@@ -62,8 +60,14 @@ public abstract class PrettyTree implements PrettyString, Supplier<String> {
      * @throws IllegalArgumentException if {@code depth} is negative
      * @throws IOException if an I/O error occurs
      */
-    protected static final void appendIndent(final @NonNull Appendable appendable, final int depth) throws IOException {
-        checkArgument(depth >= 0, "Invalid depth %s", depth);
-        PrettyTreeIndent.indent(appendable, depth);
+    protected static final void appendIndent(final Appendable appendable, final int depth) throws IOException {
+        PrettyTreeIndent.indent(appendable, checkDepth(depth));
+    }
+
+    private static int checkDepth(final int depth) {
+        if (depth < 0) {
+            throw new IllegalArgumentException("Invalid depth " + depth);
+        }
+        return depth;
     }
 }
