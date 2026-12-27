@@ -9,7 +9,6 @@ package org.opendaylight.yangtools.yang.data.api.schema;
 
 import static java.util.Objects.requireNonNull;
 
-import com.google.common.annotations.Beta;
 import java.io.IOException;
 import java.util.Base64;
 import java.util.Locale;
@@ -19,11 +18,10 @@ import org.opendaylight.yangtools.concepts.PrettyTree;
 import org.opendaylight.yangtools.concepts.PrettyTreeAware;
 import org.opendaylight.yangtools.yang.common.QNameModule;
 
-@Beta
-public final class NormalizedNodePrettyTree extends PrettyTree implements Immutable {
+final class NormalizedNodePrettyTree extends PrettyTree implements Immutable {
     private final @NonNull NormalizedNode node;
 
-    public NormalizedNodePrettyTree(final @NonNull NormalizedNode node) {
+    NormalizedNodePrettyTree(final @NonNull NormalizedNode node) {
         this.node = requireNonNull(node);
     }
 

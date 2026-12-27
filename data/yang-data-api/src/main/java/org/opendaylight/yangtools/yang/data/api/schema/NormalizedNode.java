@@ -10,6 +10,7 @@ package org.opendaylight.yangtools.yang.data.api.schema;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.opendaylight.yangtools.concepts.Mutable;
+import org.opendaylight.yangtools.concepts.PrettyTree;
 import org.opendaylight.yangtools.concepts.PrettyTreeAware;
 import org.opendaylight.yangtools.yang.common.Ordering;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.PathArgument;
@@ -53,6 +54,11 @@ public sealed interface NormalizedNode extends NormalizedData, PrettyTreeAware
 
     @Override
     PathArgument name();
+
+    @Override
+    default PrettyTree prettyTree() {
+        return new NormalizedNodePrettyTree(this);
+    }
 
     /**
      * A builder of {@link NormalizedNode}s.
