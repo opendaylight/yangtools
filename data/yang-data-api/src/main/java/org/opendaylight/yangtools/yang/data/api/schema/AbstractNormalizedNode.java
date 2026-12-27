@@ -12,7 +12,6 @@ import com.google.common.base.MoreObjects;
 import com.google.common.base.MoreObjects.ToStringHelper;
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.concepts.Immutable;
-import org.opendaylight.yangtools.concepts.PrettyTree;
 
 /**
  * Abstract base class for {@link NormalizedNode} implementations.
@@ -22,11 +21,6 @@ import org.opendaylight.yangtools.concepts.PrettyTree;
 public abstract sealed class AbstractNormalizedNode<T extends NormalizedNode> implements NormalizedNode, Immutable
         permits AbstractNormalizedValueNode, AbstractChoiceNode, AbstractContainerNode, AbstractMapEntryNode,
                 AbstractUnkeyedListEntryNode {
-    @Override
-    public final PrettyTree prettyTree() {
-        return new NormalizedNodePrettyTree(this);
-    }
-
     @Override
     public final boolean equals(final Object obj) {
         if (this == obj) {
