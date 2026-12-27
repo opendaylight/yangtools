@@ -58,7 +58,7 @@ final class ImmutableUserMapNode extends AbstractUserMapNode {
 
     @Override
     public Collection<MapEntryNode> wrappedValue() {
-        return UnmodifiableCollection.create(value());
+        return UnmodifiableCollection.of(value());
     }
 
     @Override

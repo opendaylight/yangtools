@@ -69,6 +69,6 @@ final class ImmutableUserLeafSetNode<T> extends AbstractUserLeafSetNode<T> {
 
     @Override
     protected Collection<LeafSetEntryNode<T>> wrappedValue() {
-        return UnmodifiableCollection.create(value());
+        return UnmodifiableCollection.of(value());
     }
 }
