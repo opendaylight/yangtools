@@ -16,7 +16,7 @@ import org.opendaylight.yangtools.yang.model.api.EffectiveModelContext;
  * {@code data} and {@code metadata} attached to it. This interface captures the former, with two specializations:
  * {@link NormalizedNode} and {@link NormalizedYangData}.
  */
-public interface NormalizedData {
+public sealed interface NormalizedData permits NormalizedContainer, NormalizedNode {
     /**
      * Return the contract governing this {@link NormalizedData} instance.
      *
