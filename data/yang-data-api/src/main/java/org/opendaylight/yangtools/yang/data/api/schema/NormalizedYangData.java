@@ -12,6 +12,7 @@ import java.util.List;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
 import org.opendaylight.yangtools.concepts.Mutable;
+import org.opendaylight.yangtools.concepts.PrettyTree;
 import org.opendaylight.yangtools.yang.common.YangDataName;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
 
@@ -28,6 +29,11 @@ public non-sealed interface NormalizedYangData extends DataContainer {
 
     @Override
     YangDataName name();
+
+    @Override
+    default PrettyTree prettyTree() {
+        return new NormalizedYangDataPrettyTree(this);
+    }
 
     /**
      * {@return the single DataContainerChild}

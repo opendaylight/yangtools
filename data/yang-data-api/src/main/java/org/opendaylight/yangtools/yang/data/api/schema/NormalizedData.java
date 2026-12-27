@@ -9,6 +9,7 @@ package org.opendaylight.yangtools.yang.data.api.schema;
 
 import org.eclipse.jdt.annotation.NonNull;
 import org.opendaylight.yangtools.concepts.Identifier;
+import org.opendaylight.yangtools.concepts.PrettyTreeAware;
 import org.opendaylight.yangtools.yang.model.api.EffectiveModelContext;
 
 /**
@@ -16,7 +17,7 @@ import org.opendaylight.yangtools.yang.model.api.EffectiveModelContext;
  * {@code data} and {@code metadata} attached to it. This interface captures the former, with two specializations:
  * {@link NormalizedNode} and {@link NormalizedYangData}.
  */
-public sealed interface NormalizedData permits NormalizedContainer, NormalizedNode {
+public sealed interface NormalizedData extends PrettyTreeAware permits NormalizedContainer, NormalizedNode {
     /**
      * Return the contract governing this {@link NormalizedData} instance.
      *
