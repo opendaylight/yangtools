@@ -12,7 +12,6 @@ import static java.util.Objects.requireNonNull;
 import java.util.Collection;
 import java.util.Map;
 import org.eclipse.jdt.annotation.NonNull;
-import org.opendaylight.yangtools.util.ImmutableOffsetMap;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifierWithPredicates;
 import org.opendaylight.yangtools.yang.data.api.schema.AbstractMapEntryNode;
@@ -27,8 +26,7 @@ final class ImmutableMapEntryNode extends AbstractMapEntryNode {
 
     ImmutableMapEntryNode(final NodeIdentifierWithPredicates name, final Map<NodeIdentifier, Object> children) {
         this.name = requireNonNull(name);
-        // FIXME: move this to caller
-        this.children = ImmutableOffsetMap.unorderedCopyOf(children);
+        this.children = requireNonNull(children);
     }
 
     @Override

@@ -12,6 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import org.eclipse.jdt.annotation.NonNull;
+import org.opendaylight.yangtools.util.ImmutableOffsetMap;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifierWithPredicates;
@@ -100,6 +101,6 @@ public final class ImmutableMapEntryNodeBuilder
             }
         }
 
-        return new ImmutableMapEntryNode(getNodeIdentifier(), buildValue());
+        return new ImmutableMapEntryNode(getNodeIdentifier(), ImmutableOffsetMap.unorderedCopyOf(buildValue()));
     }
 }

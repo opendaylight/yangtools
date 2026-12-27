@@ -8,6 +8,7 @@
 package org.opendaylight.yangtools.yang.data.spi.node.impl;
 
 import org.eclipse.jdt.annotation.NonNull;
+import org.opendaylight.yangtools.util.ImmutableOffsetMap;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
 import org.opendaylight.yangtools.yang.data.api.schema.ChoiceNode;
 
@@ -35,6 +36,6 @@ public final class ImmutableChoiceNodeBuilder
 
     @Override
     public ChoiceNode build() {
-        return new ImmutableChoiceNode(getNodeIdentifier(), buildValue());
+        return new ImmutableChoiceNode(getNodeIdentifier(), ImmutableOffsetMap.unorderedCopyOf(buildValue()));
     }
 }

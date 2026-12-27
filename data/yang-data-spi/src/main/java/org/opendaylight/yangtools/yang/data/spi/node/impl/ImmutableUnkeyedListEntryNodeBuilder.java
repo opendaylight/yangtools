@@ -8,6 +8,7 @@
 package org.opendaylight.yangtools.yang.data.spi.node.impl;
 
 import org.eclipse.jdt.annotation.NonNull;
+import org.opendaylight.yangtools.util.ImmutableOffsetMap;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
 import org.opendaylight.yangtools.yang.data.api.schema.UnkeyedListEntryNode;
 
@@ -35,6 +36,6 @@ public final class ImmutableUnkeyedListEntryNodeBuilder
 
     @Override
     public UnkeyedListEntryNode build() {
-        return new ImmutableUnkeyedListEntryNode(getNodeIdentifier(), buildValue());
+        return new ImmutableUnkeyedListEntryNode(getNodeIdentifier(), ImmutableOffsetMap.unorderedCopyOf(buildValue()));
     }
 }
