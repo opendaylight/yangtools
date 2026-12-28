@@ -86,37 +86,19 @@ final class BuilderImplTemplate extends BaseTemplate {
             bb.str("private final ").str(importedName(getter.type())).sp().str(getter.fieldName()).eS();
         }
 
+        // generate constructor
         bb
             .nl()
             .str(simpleName).str("(final ").str(builderName).str(" base)").oB();
 
-        if (targetType instanceof AugmentableArchetype) {
-            bb.str("super(base.augmentations()");
-            if (props instanceof BuilderTemplate.WithKey) {
-                bb.str(", extractKey(base)");
-            }
-            bb.eol(");");
-        }
-
         switch (props) {
             case BuilderTemplate.WithKey with -> {
-                bb.eol("final var key = key();");
-                for (var getter : with.keyGetters()) {
-                    bb.str("this.").str(getter.fieldName()).str(" = key.").str(getter.name()).eol("();");
-                }
                 appendCopyNonKeys(bb, with.implGetters());
-                // TODO: this is generating a utility static method for use in the (only) constructor. We should be
-                //       inlining this code into the constructor once JEP-482 Flexible Constructor Bodies available. We
-                //       should construct the key into a 'key' local variable, so that generateCopyKeys() below can
-                //       reference it
+
                 bb
-                    .cB()
-                    .nl()
-                    .str("private static ").str(importedNonNull(with.key())).str(" extractKey(").str(builderName)
-                        .str(" base)").oB()
-                        .eol("final var key = base.key;")
-                        .eol("return key != null ? key")
-                        .str("    : new ").str(importedName(with.key())).str("(");
+                    .eol("var key = base.key();")
+                    .str("if (key == null)").oB()
+                        .str("key = new ").str(importedName(with.key())).str("(");
 
                 // Note: keys have at least one component
                 final var it = with.keyGetters().iterator();
@@ -132,12 +114,22 @@ final class BuilderImplTemplate extends BaseTemplate {
                 bb
                     .eol(");")
                     .cB();
+
+                for (var getter : with.keyGetters()) {
+                    bb.str("this.").str(getter.fieldName()).str(" = key.").str(getter.name()).eol("();");
+                }
             }
-            case BuilderTemplate.WithoutKey without -> {
-                appendCopyNonKeys(bb, without.allGetters());
-                bb.cB();
-            }
+            case BuilderTemplate.WithoutKey without -> appendCopyNonKeys(bb, without.allGetters());
         }
+
+        if (targetType instanceof AugmentableArchetype) {
+            bb.str("super(base.augmentations()");
+            if (props instanceof BuilderTemplate.WithKey) {
+                bb.str(", key");
+            }
+            bb.eol(");");
+        }
+        bb.cB();
 
         // generate getters
         final var getters = props.allGetters();

@@ -454,15 +454,12 @@ public class YT1812Test extends BaseCompilationTest {
                     private final String _foo;
 
                     CurrentImpl(final CurrentBuilder base) {
-                        super(base.augmentations(), extractKey(base));
-                        final var key = key();
+                        var key = base.key();
+                        if (key == null) {
+                            key = new CurrentKey(base._foo);
+                        }
                         this._foo = key.getFoo();
-                    }
-
-                    private static @NonNull CurrentKey extractKey(CurrentBuilder base) {
-                        final var key = base.key;
-                        return key != null ? key
-                            : new CurrentKey(base._foo);
+                        super(base.augmentations(), key);
                     }
 
                     @Override
@@ -753,15 +750,12 @@ public class YT1812Test extends BaseCompilationTest {
                     private final String _foo;
 
                     DeprecatedImpl(final DeprecatedBuilder base) {
-                        super(base.augmentations(), extractKey(base));
-                        final var key = key();
+                        var key = base.key();
+                        if (key == null) {
+                            key = new DeprecatedKey(base._foo);
+                        }
                         this._foo = key.getFoo();
-                    }
-
-                    private static @NonNull DeprecatedKey extractKey(DeprecatedBuilder base) {
-                        final var key = base.key;
-                        return key != null ? key
-                            : new DeprecatedKey(base._foo);
+                        super(base.augmentations(), key);
                     }
 
                     @Override
@@ -1054,15 +1048,12 @@ public class YT1812Test extends BaseCompilationTest {
                     private final String _foo;
 
                     ObsoleteImpl(final ObsoleteBuilder base) {
-                        super(base.augmentations(), extractKey(base));
-                        final var key = key();
+                        var key = base.key();
+                        if (key == null) {
+                            key = new ObsoleteKey(base._foo);
+                        }
                         this._foo = key.getFoo();
-                    }
-
-                    private static @NonNull ObsoleteKey extractKey(ObsoleteBuilder base) {
-                        final var key = base.key;
-                        return key != null ? key
-                            : new ObsoleteKey(base._foo);
+                        super(base.augmentations(), key);
                     }
 
                     @Override

@@ -29,8 +29,8 @@ public abstract class AbstractEntryObject<P extends DataContainer, T extends Ent
 
     protected AbstractEntryObject(final Map<Class<? extends Augmentation<T, ?>>, Augmentation<T, ?>> augmentations,
             final K key) {
-        super(augmentations);
         this.key = requireNonNull(key);
+        super(augmentations);
     }
 
     @Override
