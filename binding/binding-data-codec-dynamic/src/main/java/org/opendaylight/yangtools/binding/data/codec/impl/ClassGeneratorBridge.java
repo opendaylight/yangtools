@@ -7,9 +7,8 @@
  */
 package org.opendaylight.yangtools.binding.data.codec.impl;
 
-import static com.google.common.base.Verify.verifyNotNull;
+import static java.util.Objects.requireNonNull;
 
-import com.google.common.annotations.Beta;
 import java.util.function.Supplier;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
@@ -19,7 +18,6 @@ import org.opendaylight.yangtools.yang.common.QName;
  * Bridge for initializing generated instance constants during class loading time. This class is public only due to
  * implementation restrictions and can change at any time.
  */
-@Beta
 public final class ClassGeneratorBridge {
     /**
      * Base class for possible services that are being bridged. This interface, as well as its implementations, must be
@@ -31,7 +29,7 @@ public final class ClassGeneratorBridge {
      * implemented.
      */
     sealed interface BridgeProvider permits GetterGenerator, CodecContextSupplierProvider, LocalNameProvider {
-        // Marker interface only
+        // nothing else
     }
 
     /**
@@ -66,7 +64,7 @@ public final class ClassGeneratorBridge {
     private static final ScopedValue<@NonNull BridgeProvider> CURRENT_PROVIDER = ScopedValue.newInstance();
 
     private ClassGeneratorBridge() {
-        // Hidden on purpose
+        // hidden on purpose
     }
 
     /**
@@ -76,6 +74,7 @@ public final class ClassGeneratorBridge {
      * @return the {@link CodecContextSupplier}
      */
     @NonNullByDefault
+    @SuppressWarnings("exports")
     public static CodecContextSupplier resolveCodecContextSupplier(final String methodName) {
         return ((CodecContextSupplierProvider) CURRENT_PROVIDER.get()).resolveCodecContextSupplier(methodName);
     }
@@ -99,19 +98,17 @@ public final class ClassGeneratorBridge {
      * @param loader the class loader
      * @return the class
      */
-    static <T> Class<T> loadWithProvider(final @NonNull BridgeProvider provider,
+    static <T> @NonNull Class<T> loadWithProvider(final @NonNull BridgeProvider provider,
             final @NonNull Supplier<Class<T>> loader) {
-        return ScopedValue.where(CURRENT_PROVIDER, verifyNotNull(provider)).call(() -> {
+        return ScopedValue.where(CURRENT_PROVIDER, requireNonNull(provider)).call(() -> {
             final var result = loader.get();
 
-            /*
-             * This a bit of magic to support NodeContextSupplier constants. These constants need to be resolved while
-             * we have the information needed to find them -- that information is being held in this instance and we
-             * leak it to a thread-local variable held by CodecDataObjectBridge.
-             *
-             * By default the JVM will defer class initialization to first use, which unfortunately is too late for us,
-             * and hence we need to force class to initialize.
-             */
+            // This a bit of magic to support NodeContextSupplier constants. These constants need to be resolved while
+            // we have the information needed to find them -- that information is being held in this instance and we
+            // leak it to a thread-local variable held by CodecDataObjectBridge.
+            //
+            // By default the JVM will defer class initialization to first use, which unfortunately is too late for us,
+            // and hence we need to force class to initialize.
             try {
                 Class.forName(result.getName(), true, result.getClassLoader());
             } catch (ClassNotFoundException e) {
