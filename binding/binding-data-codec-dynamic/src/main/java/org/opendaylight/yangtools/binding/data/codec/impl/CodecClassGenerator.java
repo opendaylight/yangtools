@@ -9,6 +9,8 @@ package org.opendaylight.yangtools.binding.data.codec.impl;
 
 import static java.util.Objects.requireNonNull;
 
+import java.lang.classfile.ClassFile;
+import java.lang.constant.ClassDesc;
 import java.util.function.Supplier;
 import net.bytebuddy.ByteBuddy;
 import net.bytebuddy.description.type.TypeDefinition;
@@ -49,6 +51,12 @@ abstract sealed class CodecClassGenerator<T extends CodecDataObject<?>> implemen
     public final GeneratorResult<T> generateClass(final BindingClassLoader loader, final String fqcn,
             final Class<?> bindingInterface) {
         LOG.trace("Generating class {}", fqcn);
+
+        ClassFile.of().build(ClassDesc.of(fqcn), clb -> clb
+            .withFlags(ClassFile.ACC_PUBLIC)
+            .withSuperclass(null)
+            .withInterfaceSymbols(ClassDesc.of(bindingInterface.getName())));
+
 
         final var bindingDef = TypeDefinition.Sort.describe(bindingInterface);
         @SuppressWarnings("unchecked")
