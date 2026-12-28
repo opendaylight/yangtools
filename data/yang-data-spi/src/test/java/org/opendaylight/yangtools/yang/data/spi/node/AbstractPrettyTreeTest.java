@@ -5,7 +5,7 @@
  * terms of the Eclipse Public License v1.0 which accompanies this distribution,
  * and is available at http://www.eclipse.org/legal/epl-v10.html
  */
-package org.opendaylight.yangtools.yang.data.tree.impl;
+package org.opendaylight.yangtools.yang.data.spi.node;
 
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
@@ -21,39 +21,35 @@ import org.opendaylight.yangtools.yang.data.api.schema.UnkeyedListEntryNode;
 import org.opendaylight.yangtools.yang.data.api.schema.UnkeyedListNode;
 import org.opendaylight.yangtools.yang.data.api.schema.UserLeafSetNode;
 import org.opendaylight.yangtools.yang.data.api.schema.UserMapNode;
-import org.opendaylight.yangtools.yang.data.spi.node.ImmutableNodes;
 
 abstract class AbstractPrettyTreeTest {
-    protected static final QName ROOT_QNAME = QName.create(
+    static final QName ROOT_QNAME = QName.create(
             "urn:opendaylight:controller:sal:dom:store:test", "2014-03-13", "root");
-    protected static final QName ANOTHER_QNAME = QName.create(
-            "urn:opendaylight:controller:sal:dom:store:another", "another");
+    static final QName ANOTHER_QNAME = QName.create("urn:opendaylight:controller:sal:dom:store:another", "another");
 
-    protected static final QName LIST_A_QNAME = QName.create(ROOT_QNAME, "list-a");
-    protected static final QName LEAF_A_QNAME = QName.create(ROOT_QNAME, "leaf-a");
-    protected static final QName LIST_B_QNAME = QName.create(ROOT_QNAME, "list-b");
-    protected static final QName LEAF_B_QNAME = QName.create(ROOT_QNAME, "leaf-b");
+    static final QName LIST_A_QNAME = QName.create(ROOT_QNAME, "list-a");
+    static final QName LEAF_A_QNAME = QName.create(ROOT_QNAME, "leaf-a");
+    static final QName LIST_B_QNAME = QName.create(ROOT_QNAME, "list-b");
+    static final QName LEAF_B_QNAME = QName.create(ROOT_QNAME, "leaf-b");
 
-    protected static final QName CHOICE_QNAME = QName.create(ROOT_QNAME, "choice");
-    protected static final QName AUGMENT_QNAME = QName.create(ROOT_QNAME, "augment");
+    static final QName CHOICE_QNAME = QName.create(ROOT_QNAME, "choice");
+    static final QName AUGMENT_QNAME = QName.create(ROOT_QNAME, "augment");
 
-    protected static final QName LIST_ANOTHER_NAMESPACE_QNAME = QName.create(ANOTHER_QNAME,
-            "list-from-another-namespace");
-    protected static final QName LEAF_ANOTHER_NAMESPACE_QNAME = QName.create(ANOTHER_QNAME,
-            "leaf-from-another-namespace");
+    static final QName LIST_ANOTHER_NAMESPACE_QNAME = QName.create(ANOTHER_QNAME, "list-from-another-namespace");
+    static final QName LEAF_ANOTHER_NAMESPACE_QNAME = QName.create(ANOTHER_QNAME, "leaf-from-another-namespace");
 
-    protected static final QName LEAF_QNAME = QName.create(ROOT_QNAME, "leaf");
-    protected static final QName LEAF_SET_QNAME = QName.create(ROOT_QNAME, "leaf-set");
+    static final QName LEAF_QNAME = QName.create(ROOT_QNAME, "leaf");
+    static final QName LEAF_SET_QNAME = QName.create(ROOT_QNAME, "leaf-set");
 
-    protected static final QName USER_LEAF_SET_QNAME = QName.create(ROOT_QNAME, "user-leaf-set");
-    protected static final QName USER_MAP_QNAME = QName.create(ROOT_QNAME, "user-map");
-    protected static final QName USER_MAP_ENTRY_QNAME = QName.create(ROOT_QNAME, "user-map-entry");
+    static final QName USER_LEAF_SET_QNAME = QName.create(ROOT_QNAME, "user-leaf-set");
+    static final QName USER_MAP_QNAME = QName.create(ROOT_QNAME, "user-map");
+    static final QName USER_MAP_ENTRY_QNAME = QName.create(ROOT_QNAME, "user-map-entry");
 
-    protected static final QName UNKEYED_LIST_QNAME = QName.create(ROOT_QNAME, "unkeyed-list");
-    protected static final QName UNKEYED_LIST_ENTRY_QNAME = QName.create(ROOT_QNAME, "unkeyed-list-entry");
-    protected static final QName UNKEYED_LIST_LEAF_QNAME = QName.create(ROOT_QNAME, "unkeyed-list-leaf");
+    static final QName UNKEYED_LIST_QNAME = QName.create(ROOT_QNAME, "unkeyed-list");
+    static final QName UNKEYED_LIST_ENTRY_QNAME = QName.create(ROOT_QNAME, "unkeyed-list-entry");
+    static final QName UNKEYED_LIST_LEAF_QNAME = QName.create(ROOT_QNAME, "unkeyed-list-leaf");
 
-    protected static final QName ANY_DATA_QNAME = QName.create(ROOT_QNAME, "any-data");
+    static final QName ANY_DATA_QNAME = QName.create(ROOT_QNAME, "any-data");
 
     /**
      * Return a test node.
@@ -88,7 +84,7 @@ abstract class AbstractPrettyTreeTest {
      *
      * @return A test node
      */
-    protected static ContainerNode createContainerNode() {
+    static final ContainerNode createContainerNode() {
         return ImmutableNodes.newContainerBuilder()
             .withNodeIdentifier(new NodeIdentifier(ROOT_QNAME))
             .withChild(createMapNode())
@@ -103,7 +99,7 @@ abstract class AbstractPrettyTreeTest {
             .build();
     }
 
-    protected static MapNode createMapNode() {
+    static final MapNode createMapNode() {
         return ImmutableNodes.newSystemMapBuilder()
             .withNodeIdentifier(new NodeIdentifier(LIST_A_QNAME))
             .withChild(createMapEntry(LIST_A_QNAME, LEAF_A_QNAME, "foo"))
@@ -118,7 +114,7 @@ abstract class AbstractPrettyTreeTest {
             .build();
     }
 
-    protected static MapEntryNode createMapEntryNode() {
+    static final MapEntryNode createMapEntryNode() {
         return ImmutableNodes.newMapEntryBuilder()
             .withNodeIdentifier(NodeIdentifierWithPredicates.of(LIST_A_QNAME, LEAF_A_QNAME, "bar"))
             .withChild(ImmutableNodes.leafNode(LEAF_A_QNAME, "bar"))
@@ -130,18 +126,18 @@ abstract class AbstractPrettyTreeTest {
             .build();
     }
 
-    protected static ChoiceNode createChoiceNode() {
+    static final ChoiceNode createChoiceNode() {
         return ImmutableNodes.newChoiceBuilder()
-                .withNodeIdentifier(NodeIdentifier.create(CHOICE_QNAME))
-                .withChild(createAugmentedLeafNode())
-                .build();
+            .withNodeIdentifier(NodeIdentifier.create(CHOICE_QNAME))
+            .withChild(createAugmentedLeafNode())
+            .build();
     }
 
-    protected static LeafNode<String> createAugmentedLeafNode() {
+    static final LeafNode<String> createAugmentedLeafNode() {
         return ImmutableNodes.leafNode(AUGMENT_QNAME, "Augmented leaf value");
     }
 
-    protected static ContainerNode createContainerFromAnotherNamespace() {
+    static final ContainerNode createContainerFromAnotherNamespace() {
         return ImmutableNodes.newContainerBuilder()
             .withNodeIdentifier(new NodeIdentifier(ANOTHER_QNAME))
             .withChild(ImmutableNodes.newSystemMapBuilder()
@@ -152,11 +148,11 @@ abstract class AbstractPrettyTreeTest {
             .build();
     }
 
-    protected static LeafNode<String> createLeafNode() {
+    static final LeafNode<String> createLeafNode() {
         return ImmutableNodes.leafNode(LEAF_QNAME, "Leaf value");
     }
 
-    protected static LeafSetNode<String> createLeafSetNode() {
+    static final LeafSetNode<String> createLeafSetNode() {
         final var value = "Leaf set value";
         return ImmutableNodes.<String>newSystemLeafSetBuilder()
             .withNodeIdentifier(NodeIdentifier.create(LEAF_SET_QNAME))
@@ -164,7 +160,7 @@ abstract class AbstractPrettyTreeTest {
             .build();
     }
 
-    protected static UserLeafSetNode<String> createUserLeafSetNode() {
+    static final UserLeafSetNode<String> createUserLeafSetNode() {
         final var value = "User leaf set value";
         return ImmutableNodes.<String>newUserLeafSetBuilder()
             .withNodeIdentifier(NodeIdentifier.create(USER_LEAF_SET_QNAME))
@@ -172,32 +168,32 @@ abstract class AbstractPrettyTreeTest {
             .build();
     }
 
-    protected static UserMapNode createUserMapNode() {
+    static final UserMapNode createUserMapNode() {
         return ImmutableNodes.newUserMapBuilder()
             .withNodeIdentifier(NodeIdentifier.create(USER_MAP_QNAME))
             .withChild(createUserMapEntryNode())
             .build();
     }
 
-    protected static MapEntryNode createUserMapEntryNode() {
+    static final MapEntryNode createUserMapEntryNode() {
         return createMapEntry(USER_MAP_QNAME, USER_MAP_ENTRY_QNAME, "User map entry value");
     }
 
-    protected static UnkeyedListNode createUnkeyedListNode() {
+    static final UnkeyedListNode createUnkeyedListNode() {
         return ImmutableNodes.newUnkeyedListBuilder()
             .withNodeIdentifier(NodeIdentifier.create(UNKEYED_LIST_QNAME))
             .withChild(createUnkeyedListEntryNode())
             .build();
     }
 
-    protected static UnkeyedListEntryNode createUnkeyedListEntryNode() {
+    static final UnkeyedListEntryNode createUnkeyedListEntryNode() {
         return ImmutableNodes.newUnkeyedListEntryBuilder()
             .withNodeIdentifier(NodeIdentifier.create(UNKEYED_LIST_ENTRY_QNAME))
             .withChild(ImmutableNodes.leafNode(UNKEYED_LIST_LEAF_QNAME, "Unkeyed list leaf value"))
             .build();
     }
 
-    protected static AnydataNode<String> createAnyDataNode() {
+    static final AnydataNode<String> createAnyDataNode() {
         return ImmutableNodes.newAnydataBuilder(String.class)
             .withNodeIdentifier(NodeIdentifier.create(ANY_DATA_QNAME))
             .withValue("Any data value")
