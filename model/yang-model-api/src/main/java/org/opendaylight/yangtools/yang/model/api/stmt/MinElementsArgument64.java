@@ -32,9 +32,9 @@ record MinElementsArgument64(long lowerLong) implements MinElementsArgument {
     @Override
     public int compareTo(final MinElementsArgument other) {
         return switch (other) {
-            case MinElementsArgument32 arg -> 1;
+            case MinElementsArgument32 _ -> 1;
             case MinElementsArgument64 arg -> Long.compare(lowerLong, arg.lowerLong);
-            case MinElementsArgumentBig arg -> -1;
+            case MinElementsArgumentBig _ -> -1;
         };
     }
 

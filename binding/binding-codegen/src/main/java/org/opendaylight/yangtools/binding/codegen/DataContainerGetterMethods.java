@@ -264,7 +264,7 @@ final class DataContainerGetterMethods implements BlockFragment {
                     case RoutingContextAnnotation routingContext -> {
                         bb.str("(value = ").str(template.importedName(routingContext.value())).str(".class)");
                     }
-                    case OverrideAnnotation unused -> {
+                    case OverrideAnnotation _ -> {
                         // no-op
                     }
                 }

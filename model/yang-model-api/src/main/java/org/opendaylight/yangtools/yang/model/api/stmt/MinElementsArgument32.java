@@ -38,9 +38,7 @@ record MinElementsArgument32(int lowerInt) implements MinElementsArgument {
         // Note: we could do a single instanceof check, but we this provides null-hostility and exhaustiveness
         return switch (other) {
             case MinElementsArgument32 arg -> Integer.compare(lowerInt, arg.lowerInt);
-            // TODO: use _ when we have Java 22+
-            case MinElementsArgument64 arg -> -1;
-            case MinElementsArgumentBig arg -> -1;
+            case MinElementsArgument64 _, MinElementsArgumentBig _ -> -1;
         };
     }
 

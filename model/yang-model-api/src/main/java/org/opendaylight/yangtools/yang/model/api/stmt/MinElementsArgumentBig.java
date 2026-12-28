@@ -33,9 +33,7 @@ record MinElementsArgumentBig(BigInteger lowerBig) implements MinElementsArgumen
     public int compareTo(final MinElementsArgument other) {
         // Note: we could do a single instanceof check, but we this provides null-hostility and exhaustiveness
         return switch (other) {
-            // TODO: use _ when we have Java 22+
-            case MinElementsArgument32 arg -> 1;
-            case MinElementsArgument64 arg -> 1;
+            case MinElementsArgument32 _, MinElementsArgument64 _ -> 1;
             case MinElementsArgumentBig arg -> lowerBig.compareTo(arg.lowerBig);
         };
     }

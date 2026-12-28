@@ -171,18 +171,18 @@ final class DataContainerStreamerGenerator<T extends DataContainerStreamer<?>> i
         this.archetype = requireNonNull(archetype);
         this.type = requireNonNull(type);
         startEvent = switch (archetype) {
-            case AugmentationArchetype unused ->
+            case AugmentationArchetype _ ->
                 // startAugmentationNode(Foo.class)
                 new StackManipulation.Compound(ClassConstant.of(Sort.describe(type).asErasure()),
                     START_AUGMENTATION_NODE);
-            case CaseObjectArchetype unused -> classUnknownSizeMethod(START_CASE, type);
-            case EntryObjectArchetype unused -> START_MAP_ENTRY_NODE;
-            case ItemObjectArchetype unused -> START_UNKEYED_LIST_ITEM;
-            case AugmentableArchetype.OfNotification unused -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
-            case ContainerObjectArchetype unused -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
-            case NotificationBodyArchetype unused -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
-            case RpcInputArchetype unused -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
-            case RpcOutputArchetype unused -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
+            case CaseObjectArchetype _ -> classUnknownSizeMethod(START_CASE, type);
+            case EntryObjectArchetype _ -> START_MAP_ENTRY_NODE;
+            case ItemObjectArchetype _ -> START_UNKEYED_LIST_ITEM;
+            case AugmentableArchetype.OfNotification _ -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
+            case ContainerObjectArchetype _ -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
+            case NotificationBodyArchetype _ -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
+            case RpcInputArchetype _ -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
+            case RpcOutputArchetype _ -> classUnknownSizeMethod(START_CONTAINER_NODE, type);
             default -> throw new UnsupportedOperationException("Unsupported type " + archetype);
         };
         final var stmt = archetype.statement();
@@ -275,8 +275,8 @@ final class DataContainerStreamerGenerator<T extends DataContainerStreamer<?>> i
         return switch (schema) {
             case AnydataEffectiveStatement stmt -> qnameChildStream(STREAM_ANYDATA, getter, stmt.argument());
             case AnyxmlEffectiveStatement stmt -> qnameChildStream(STREAM_ANYXML, getter, stmt.argument());
-            case ChoiceEffectiveStatement unused -> choiceChildStream(getter);
-            case ContainerEffectiveStatement stmt -> containerChildStream(getter);
+            case ChoiceEffectiveStatement _ -> choiceChildStream(getter);
+            case ContainerEffectiveStatement _ -> containerChildStream(getter);
             case LeafEffectiveStatement stmt -> qnameChildStream(STREAM_LEAF, getter, stmt.argument());
             case LeafListEffectiveStatement stmt ->
                 qnameChildStream(switch (stmt.effectiveOrdering()) {
