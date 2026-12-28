@@ -10,6 +10,7 @@
  */
 module org.opendaylight.yangtools.concepts {
     exports org.opendaylight.yangtools.concepts;
+    exports org.opendaylight.yangtools.concepts.spring;
 
     requires transitive com.google.common;
     requires org.slf4j;
@@ -17,5 +18,7 @@ module org.opendaylight.yangtools.concepts {
     // Annotations
     requires static transitive org.eclipse.jdt.annotation;
     requires static com.github.spotbugs.annotations;
+    requires static jakarta.validation;
     requires static org.osgi.annotation.bundle;
+    requires static spring.boot;
 }

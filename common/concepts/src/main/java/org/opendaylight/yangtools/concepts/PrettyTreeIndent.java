@@ -7,6 +7,7 @@
  */
 package org.opendaylight.yangtools.concepts;
 
+import com.google.common.annotations.VisibleForTesting;
 import java.io.IOException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,7 +21,9 @@ import org.slf4j.LoggerFactory;
  * method. We allow tuning the default indentation at runtime, but choose a fixed string table size.
  */
 final class PrettyTreeIndent {
-    private static final int DEFAULT_INDENT = 4;
+    @VisibleForTesting
+    static final int DEFAULT_INDENT = 4;
+
     /**
      * Size of indent table. The idea is to strike a balance between memory footprint and the number of operations we
      * perform in {@link #indent(StringBuilder, int)}. Indentation up to {@value #INDENT_STRINGS_SIZE} result in a

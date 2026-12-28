@@ -1,0 +1,1 @@
+Import-Package: !jakarta.validation.*, !org.springframework.*, *
