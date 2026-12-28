@@ -11,6 +11,7 @@ import static java.util.Objects.requireNonNull;
 
 import com.google.common.util.concurrent.ForwardingListenableFuture.SimpleForwardingListenableFuture;
 import com.google.common.util.concurrent.ListenableFuture;
+import java.lang.ScopedValue.Carrier;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
@@ -23,25 +24,22 @@ import org.eclipse.jdt.annotation.Nullable;
 
 /**
  * An implementation of ListeningExecutorService that attempts to detect deadlock scenarios that could occur if clients
- * invoke the returned Future's <code>get</code> methods synchronously.
+ * invoke the returned Future's {@code get} methods synchronously.
  *
  * <p>Deadlock scenarios are most apt to occur with a backing single-threaded executor where setting of the Future's
  * result is executed on the single thread. Here's a scenario:
  * <ul>
- * <li>Client code is currently executing in an executor's single thread.</li>
- * <li>The client submits another task to the same executor.</li>
- * <li>The client calls <code>get()</code> synchronously on the returned Future</li>
+ *   <li>Client code is currently executing in an executor's single thread.</li>
+ *   <li>The client submits another task to the same executor.</li>
+ *   <li>The client calls {@code get()} synchronously on the returned Future</li>
  * </ul>
  * The second submitted task will never execute since the single thread is currently executing the client code which
  * is blocked waiting for the submitted task to complete. Thus, deadlock has occurred.
  *
- * <p>This class prevents this scenario via the use of a ThreadLocal variable. When a task is invoked, the ThreadLocal
- * is set and, when a task completes, the ThreadLocal is cleared. Futures returned from this class override
- * the {@code get} methods to check if the ThreadLocal is set. If it is, an ExecutionException is thrown with a custom
+ * <p>This class prevents this scenario via the use of a {@link ScopedValue} variable. When a task is invoked,
+ * the variable is set and, when a task completes, the variable is cleared. Futures returned from this class override
+ * the {@code get} methods to check if the veriable is set. If it is, an ExecutionException is thrown with a custom
  * cause.
- *
- * <p>Note that the ThreadLocal is not removed automatically, so some state may be left hanging off of threads which
- * have encountered this class. If you need to clean that state up, use {@link #cleanStateForCurrentThread()}.
  *
  * @author Thomas Pantelis
  * @author Robert Varga
@@ -52,7 +50,7 @@ public class DeadlockDetectingListeningExecutorService extends AsyncNotifyingLis
      * tasks may be submitted to underlay and some to overlay service -- and the two cases need to
      * be discerned reliably.
      */
-    private final @NonNull SettableBooleanThreadLocal deadlockDetector = new SettableBooleanThreadLocal();
+    private final @NonNull ScopedValue<@Nullable Void> deadlockDetector = ScopedValue.newInstance();
     private final @NonNull Supplier<Exception> deadlockExceptionFunction;
 
     /**
@@ -80,7 +78,7 @@ public class DeadlockDetectingListeningExecutorService extends AsyncNotifyingLis
             final @NonNull Supplier<Exception> deadlockExceptionSupplier,
             final @Nullable Executor listenableFutureExecutor) {
         super(delegate, listenableFutureExecutor);
-        this.deadlockExceptionFunction = requireNonNull(deadlockExceptionSupplier);
+        deadlockExceptionFunction = requireNonNull(deadlockExceptionSupplier);
     }
 
     @Override
@@ -103,75 +101,47 @@ public class DeadlockDetectingListeningExecutorService extends AsyncNotifyingLis
         return wrapListenableFuture(super.submit(wrapRunnable(task), result));
     }
 
-    /**
-     * Remove the state this instance may have attached to the calling thread. If no state
-     * was attached this method does nothing.
-     */
-    public void cleanStateForCurrentThread() {
-        deadlockDetector.remove();
-    }
-
-    private @NonNull SettableBoolean primeDetector() {
-        final SettableBoolean b = deadlockDetector.get();
-        if (b.isSet()) {
+    private @NonNull Carrier primeDetector() {
+        if (deadlockDetector.isBound()) {
             throw new IllegalStateException("Detector for " + this + " has already been primed");
         }
-        b.set();
-        return b;
+        return ScopedValue.where(deadlockDetector, null);
+    }
+
+    private void checkDeadLockDetector() throws ExecutionException {
+        if (deadlockDetector.isBound()) {
+            throw new ExecutionException("A potential deadlock was detected.", deadlockExceptionFunction.get());
+        }
     }
 
     private @NonNull Runnable wrapRunnable(final @Nullable Runnable task) {
         requireNonNull(task);
-        return () -> {
-            final SettableBoolean b = primeDetector();
-            try {
-                task.run();
-            } finally {
-                b.reset();
-            }
-        };
+        return () -> primeDetector().run(task);
     }
 
     private <T> @NonNull Callable<T> wrapCallable(final @NonNull Callable<T> task) {
         requireNonNull(task);
-        return () -> {
-            final SettableBoolean b = primeDetector();
-            try {
-                return task.call();
-            } finally {
-                b.reset();
-            }
-        };
+        return () -> primeDetector().call(task::call);
     }
 
     private <T> @NonNull ListenableFuture<T> wrapListenableFuture(final @NonNull ListenableFuture<T> delegate) {
-        /*
-         * This creates a forwarding Future that overrides calls to get(...) to check, via the
-         * ThreadLocal, if the caller is doing a blocking call on a thread from this executor. If
-         * so, we detect this as a deadlock and throw an ExecutionException even though it may not
-         * be a deadlock if there are more than 1 thread in the pool. Either way, there's bad
-         * practice somewhere, either on the client side for doing a blocking call or in the
-         * framework's threading model.
-         */
-        return new SimpleForwardingListenableFuture<T>(delegate) {
+        // This creates a forwarding Future that overrides calls to get(...) to check, via the ScopedValue,
+        // if the caller is doing a blocking call on a thread from this executor. If so, we detect this as a deadlock
+        // and throw an ExecutionException even though it may not be a deadlock if there are more than 1 thread
+        // in the pool. Either way, there's bad practice somewhere, either on the client side for doing a blocking call
+        // or in the framework's threading model.
+        return new SimpleForwardingListenableFuture<>(delegate) {
             @Override
             public T get() throws InterruptedException, ExecutionException {
-                checkDeadLockDetectorTL();
+                checkDeadLockDetector();
                 return super.get();
             }
 
             @Override
-            public T get(final long timeout, final TimeUnit unit) throws InterruptedException, ExecutionException,
-                    TimeoutException {
-                checkDeadLockDetectorTL();
+            public T get(final long timeout, final TimeUnit unit)
+                    throws InterruptedException, ExecutionException, TimeoutException {
+                checkDeadLockDetector();
                 return super.get(timeout, unit);
-            }
-
-            void checkDeadLockDetectorTL() throws ExecutionException {
-                if (deadlockDetector.get().isSet()) {
-                    throw new ExecutionException("A potential deadlock was detected.",
-                            deadlockExceptionFunction.get());
-                }
             }
         };
     }

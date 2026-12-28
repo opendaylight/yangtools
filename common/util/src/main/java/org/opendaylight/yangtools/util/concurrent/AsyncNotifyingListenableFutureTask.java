@@ -22,22 +22,18 @@ import org.slf4j.LoggerFactory;
 
 /**
  * A {@link FutureTask} that also implements the {@link ListenableFuture} interface similar to
- * guava's {@link ListenableFutureTask}. This class differs from ListenableFutureTask in that it
+ * Guava's {@link ListenableFutureTask}. This class differs from ListenableFutureTask in that it
  * allows an {@link Executor} to be specified on construction that is used to execute listener
  * callback Runnables, registered via {@link #addListener}, asynchronously when this task completes.
  * This is useful when you want to guarantee listener executions are off-loaded onto another thread
  * to avoid blocking the thread that completed this task, as a common use case is to pass an
- * executor that runs tasks in the same thread as the caller (ie MoreExecutors#sameThreadExecutor)
+ * executor that runs tasks in the same thread as the caller (i.e. MoreExecutors#sameThreadExecutor)
  * to {@link #addListener}.
  *
  * <p>Note: the Executor specified on construction does not replace the Executor specified in
  * {@link #addListener}. The latter Executor is still used however, if it is detected that the
  * listener Runnable would execute in the thread that completed this task, the listener
  * is executed on Executor specified on construction.
- *
- * <p>Also note that the use of this task may attach some (small) amount of state to the threads
- * interacting with it. That state will not be detached automatically, but you can use
- *  {@link #cleanStateForCurrentThread()} to clean it up.
  *
  * @author Thomas Pantelis
  * @author Robert Varga
@@ -72,10 +68,10 @@ public class AsyncNotifyingListenableFutureTask<V> extends FutureTask<V> impleme
             // runs tasks in the same thread as the caller submitting the task
             // (e.g. {@link com.google.common.util.concurrent.MoreExecutors#sameThreadExecutor}) and the
             // listener is executed from the #done method, then the DelegatingRunnable will detect this
-            // via the ThreadLocal and submit the listener Runnable to the listenerExecutor.
+            // via the ScopedValue and submit the listener Runnable to the listenerExecutor.
             //
             // On the other hand, if this task is already complete, the call to ExecutionList#add in
-            // superclass will execute the listener Runnable immediately and, since the ThreadLocal won't be set,
+            // superclass will execute the listener Runnable immediately and, since the ScopedValue will not be bound,
             // the DelegatingRunnable will run the listener Runnable inline.
             super.addListener(new DelegatingRunnable(listener, listenerExecutor), executor);
         }
@@ -92,7 +88,7 @@ public class AsyncNotifyingListenableFutureTask<V> extends FutureTask<V> impleme
 
         @Override
         public void run() {
-            if (ON_TASK_COMPLETION_THREAD_TL.get().isSet()) {
+            if (ON_TASK_COMPLETION_THREAD.isBound()) {
                 // We're running on the task completion thread so off-load to the executor.
                 LOG.trace("Submitting ListenenableFuture Runnable from thread {} to executor {}",
                         Thread.currentThread().getName(), executor);
@@ -109,9 +105,9 @@ public class AsyncNotifyingListenableFutureTask<V> extends FutureTask<V> impleme
     private static final Logger LOG = LoggerFactory.getLogger(AsyncNotifyingListenableFutureTask.class);
 
     /**
-     * ThreadLocal used to detect if the task completion thread is running the listeners.
+     * A ScopedValue used to detect if the task completion thread is running the listeners.
      */
-    private static final SettableBooleanThreadLocal ON_TASK_COMPLETION_THREAD_TL = new SettableBooleanThreadLocal();
+    private static final ScopedValue<@Nullable Void> ON_TASK_COMPLETION_THREAD = ScopedValue.newInstance();
 
     /**
      *  The execution list to hold our listeners.
@@ -166,25 +162,10 @@ public class AsyncNotifyingListenableFutureTask<V> extends FutureTask<V> impleme
     }
 
     /**
-     * Remove the state which may have attached to the calling thread. If no state
-     * was attached this method does nothing.
-     */
-    public static void cleanStateForCurrentThread() {
-        ON_TASK_COMPLETION_THREAD_TL.remove();
-    }
-
-    /**
      * Called by the base class when the future result is set. We invoke our listeners.
      */
     @Override
     protected void done() {
-        final SettableBoolean b = ON_TASK_COMPLETION_THREAD_TL.get();
-        b.set();
-
-        try {
-            executionList.execute();
-        } finally {
-            b.reset();
-        }
+        ScopedValue.where(ON_TASK_COMPLETION_THREAD, null).run(executionList::execute);
     }
 }
