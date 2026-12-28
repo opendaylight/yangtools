@@ -10,11 +10,11 @@ package org.opendaylight.yangtools.yang.data.spi.node;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.mock;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.opendaylight.yangtools.yang.common.QName;
 import org.opendaylight.yangtools.yang.data.api.YangInstanceIdentifier.NodeIdentifier;
@@ -28,96 +28,103 @@ class YT1417Test {
     private static final QName FOO = QName.create("foo", "foo");
     private static final QName BAR = QName.create("foo", "bar");
 
+    @Mock
+    private ContainerNode mockContainer;
+    @Mock
+    private SystemLeafSetNode<String> mockSystemLeafSet;
+    @Mock
+    private UserLeafSetNode<String> mockUserLeafSet;
+
     @Test
     void testContainerNodeEquality() {
-        final var mock = mock(ContainerNode.class);
-        doReturn(new NodeIdentifier(FOO)).when(mock).name();
-        doReturn(1).when(mock).size();
-        doReturn(ImmutableNodes.leafNode(BAR, "abc")).when(mock).childByArg(new NodeIdentifier(BAR));
+        doReturn(new NodeIdentifier(FOO)).when(mockContainer).name();
+        doReturn(1).when(mockContainer).size();
+        doReturn(ImmutableNodes.leafNode(BAR, "abc")).when(mockContainer).childByArg(new NodeIdentifier(BAR));
 
         assertEquals(ImmutableNodes.newContainerBuilder()
             .withNodeIdentifier(new NodeIdentifier(FOO))
             .withChild(ImmutableNodes.leafNode(BAR, "abc"))
-            .build(), mock);
+            .build(), mockContainer);
 
         // Mismatched identifier
         assertNotEquals(ImmutableNodes.newContainerBuilder()
             .withNodeIdentifier(new NodeIdentifier(BAR))
             .withChild(ImmutableNodes.leafNode(BAR, "abc"))
-            .build(), mock);
+            .build(), mockContainer);
 
         // Mismatched child size
         assertNotEquals(ImmutableNodes.newContainerBuilder()
             .withNodeIdentifier(new NodeIdentifier(FOO))
             .withChild(ImmutableNodes.leafNode(FOO, "abc"))
             .withChild(ImmutableNodes.leafNode(BAR, "abc"))
-            .build(), mock);
+            .build(), mockContainer);
 
         // Mismatched child
+        doReturn(null).when(mockContainer).childByArg(new NodeIdentifier(FOO));
         assertNotEquals(ImmutableNodes.newContainerBuilder()
             .withNodeIdentifier(new NodeIdentifier(FOO))
             .withChild(ImmutableNodes.leafNode(FOO, "abc"))
-            .build(), mock);
+            .build(), mockContainer);
     }
 
     @Test
     void testSystemLeafSetNodeEquality() {
-        final var mock = mock(SystemLeafSetNode.class);
-        doReturn(new NodeIdentifier(FOO)).when(mock).name();
-        doReturn(1).when(mock).size();
-        doReturn(ImmutableNodes.leafSetEntry(FOO, "abc")).when(mock).childByArg(new NodeWithValue<>(FOO, "abc"));
+        doReturn(new NodeIdentifier(FOO)).when(mockSystemLeafSet).name();
+        doReturn(1).when(mockSystemLeafSet).size();
+        doReturn(ImmutableNodes.leafSetEntry(FOO, "abc")).when(mockSystemLeafSet)
+            .childByArg(new NodeWithValue<>(FOO, "abc"));
 
         assertEquals(ImmutableNodes.newSystemLeafSetBuilder()
             .withNodeIdentifier(new NodeIdentifier(FOO))
             .withChild(ImmutableNodes.leafSetEntry(FOO, "abc"))
-            .build(), mock);
+            .build(), mockSystemLeafSet);
 
         // Mismatched identifier
         assertNotEquals(ImmutableNodes.newSystemLeafSetBuilder()
             .withNodeIdentifier(new NodeIdentifier(BAR))
             .withChild(ImmutableNodes.leafSetEntry(BAR, "abc"))
-            .build(), mock);
+            .build(), mockSystemLeafSet);
 
         // Mismatched child size
         assertNotEquals(ImmutableNodes.newSystemLeafSetBuilder()
             .withNodeIdentifier(new NodeIdentifier(FOO))
             .withChild(ImmutableNodes.leafSetEntry(FOO, "abc"))
             .withChild(ImmutableNodes.leafSetEntry(FOO, "def"))
-            .build(), mock);
+            .build(), mockSystemLeafSet);
 
         // Mismatched child
+        doReturn(null).when(mockSystemLeafSet).childByArg(new NodeWithValue<>(FOO, "def"));
         assertNotEquals(ImmutableNodes.newSystemLeafSetBuilder()
             .withNodeIdentifier(new NodeIdentifier(FOO))
             .withChild(ImmutableNodes.leafSetEntry(FOO, "def"))
-            .build(), mock);
+            .build(), mockSystemLeafSet);
     }
 
     @Test
     void testUserLeafSetNodeEquality() {
-        final var mock = mock(UserLeafSetNode.class);
-        doReturn(new NodeIdentifier(FOO)).when(mock).name();
+        doReturn(new NodeIdentifier(FOO)).when(mockUserLeafSet).name();
         doReturn(List.of(
             ImmutableNodes.leafSetEntry(FOO, "abc"),
-            ImmutableNodes.leafSetEntry(FOO, "def"))).when(mock).body();
+            ImmutableNodes.leafSetEntry(FOO, "def"))).when(mockUserLeafSet).body();
 
         assertEquals(ImmutableNodes.newUserLeafSetBuilder()
             .withNodeIdentifier(new NodeIdentifier(FOO))
             .withChild(ImmutableNodes.leafSetEntry(FOO, "abc"))
             .withChild(ImmutableNodes.leafSetEntry(FOO, "def"))
-            .build(), mock);
+            .build(), mockUserLeafSet);
 
         // Mismatched identifier
         assertNotEquals(ImmutableNodes.newUserLeafSetBuilder()
             .withNodeIdentifier(new NodeIdentifier(BAR))
             .withChild(ImmutableNodes.leafSetEntry(BAR, "abc"))
             .withChild(ImmutableNodes.leafSetEntry(BAR, "def"))
-            .build(), mock);
+            .build(), mockUserLeafSet);
 
         // Mismatched child order
         assertNotEquals(ImmutableNodes.newUserLeafSetBuilder()
             .withNodeIdentifier(new NodeIdentifier(FOO))
             .withChild(ImmutableNodes.leafSetEntry(FOO, "def"))
             .withChild(ImmutableNodes.leafSetEntry(FOO, "abc"))
-            .build(), mock);
+            .build(), mockUserLeafSet);
     }
 }
