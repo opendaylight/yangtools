@@ -59,6 +59,8 @@ final class BuilderTemplate extends BaseTemplate {
     sealed interface Props {
 
         List<GetterShape> allGetters();
+
+        List<GetterShape> implGetters();
     }
 
     @NonNullByDefault
@@ -81,6 +83,11 @@ final class BuilderTemplate extends BaseTemplate {
     record WithoutKey(List<GetterShape> allGetters) implements Props {
         WithoutKey {
             requireNonNull(allGetters);
+        }
+
+        @Override
+        public List<GetterShape> implGetters() {
+            return allGetters;
         }
     }
 

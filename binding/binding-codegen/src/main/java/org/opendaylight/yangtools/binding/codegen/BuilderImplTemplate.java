@@ -82,44 +82,51 @@ final class BuilderImplTemplate extends BaseTemplate {
         }
 
         // generate instance fields
-        for (var getter : props.allGetters()) {
-            bb.str("private final ").str(importedName(getter.type())).sp().str(getter.fieldName()).eS();
+        final var implGetters = props.implGetters();
+        if (!implGetters.isEmpty()) {
+            for (var getter : implGetters) {
+                bb.str("private final ").str(importedName(getter.type())).sp().str(getter.fieldName()).eS();
+            }
+            bb.newLine();
         }
 
         // generate constructor
         bb
-            .nl()
             .str(simpleName).str("(final ").str(builderName).str(" base)").oB();
 
-        switch (props) {
-            case BuilderTemplate.WithKey with -> {
-                appendCopyNonKeys(bb, with.implGetters());
-
-                bb
-                    .eol("var key = base.key();")
-                    .str("if (key == null)").oB()
-                        .str("key = new ").str(importedName(with.key())).str("(");
-
-                // Note: keys have at least one component
-                final var it = with.keyGetters().iterator();
-                while (true) {
-                    final var getter = it.next();
-                    bb.str("base.").str(getter.fieldName());
-                    if (!it.hasNext()) {
-                        break;
-                    }
-                    bb.cs();
-                }
-
-                bb
-                    .eol(");")
-                    .cB();
-
-                for (var getter : with.keyGetters()) {
-                    bb.str("this.").str(getter.fieldName()).str(" = key.").str(getter.name()).eol("();");
-                }
+        for (var getter : implGetters) {
+            bb.str("this.").str(getter.fieldName()).str(" = ");
+            if (getter.method().statement() instanceof ListEffectiveStatement) {
+                bb.str(importedName(CODEHELPERS)).str(".emptyToNull(base.").str(getter.fieldName()).eol(");");
+            } else {
+                bb.str("base.").str(getter.fieldName()).eS();
             }
-            case BuilderTemplate.WithoutKey without -> appendCopyNonKeys(bb, without.allGetters());
+        }
+
+        final List<GetterShape> keyGetters;
+        if (props instanceof BuilderTemplate.WithKey with) {
+            bb
+                .eol("var key = base.key();")
+                .str("if (key == null)").oB()
+                    .str("key = new ").str(importedName(with.key())).str("(");
+
+            // Note: keys have at least one component
+            keyGetters = with.keyGetters();
+            final var it = keyGetters.iterator();
+            while (true) {
+                final var getter = it.next();
+                bb.str("base.").str(getter.fieldName());
+                if (!it.hasNext()) {
+                    break;
+                }
+                bb.cs();
+            }
+
+            bb
+                .eol(");")
+                .cB();
+        } else {
+            keyGetters = List.of();
         }
 
         if (targetType instanceof AugmentableArchetype) {
@@ -146,13 +153,20 @@ final class BuilderImplTemplate extends BaseTemplate {
                     .at().eol(override)
                     .str("public ").str(importedName(getter.type())).sp().str(getter.name()).str("()").oB()
                         .str("return ");
-                final var fieldName = getter.fieldName();
-                if (getter.isBinary()) {
-                    bb.str(importedName(CODEHELPERS)).str(".copyArray(").str(fieldName).eol(");");
+
+                if (!keyGetters.contains(getter)) {
+                    final var fieldName = getter.fieldName();
+                    if (getter.isBinary()) {
+                        bb.str(importedName(CODEHELPERS)).str(".copyArray(").str(fieldName).eol(");");
+                    } else {
+                        bb.str(fieldName).eS();
+                    }
                 } else {
-                    bb.str(fieldName).eS();
+                    bb.str("key().").str(getter.name()).eol("();");
                 }
-                bb.cB();
+
+                bb
+                    .cB();
 
                 // nonnullFoo() for structural containers
                 if (getter.type() instanceof ContainerObjectArchetype fieldType
@@ -177,16 +191,5 @@ final class BuilderImplTemplate extends BaseTemplate {
         }
 
         return bb.cB();
-    }
-
-    private void appendCopyNonKeys(final BlockBuilder bb, final List<GetterShape> getters) {
-        for (var getter : getters) {
-            bb.str("this.").str(getter.fieldName()).str(" = ");
-            if (getter.method().statement() instanceof ListEffectiveStatement) {
-                bb.str(importedName(CODEHELPERS)).str(".emptyToNull(base.").str(getter.fieldName()).eol(");");
-            } else {
-                bb.str("base.").str(getter.fieldName()).eS();
-            }
-        }
     }
 }
